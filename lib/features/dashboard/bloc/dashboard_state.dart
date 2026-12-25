@@ -1,5 +1,7 @@
 import 'package:equatable/equatable.dart';
 
+import '../../../core/error/failures.dart';
+
 import '../models/dashboard_data_model.dart';
 
 sealed class DashboardState extends Equatable {
@@ -27,10 +29,10 @@ final class DashboardLoaded extends DashboardState {
 }
 
 final class DashboardFailure extends DashboardState {
-  const DashboardFailure(this.message);
+  const DashboardFailure(this.failure);
 
-  final String message;
+  final Failure failure;
 
   @override
-  List<Object?> get props => [message];
+  List<Object?> get props => [failure];
 }

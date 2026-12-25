@@ -1,0 +1,407 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Hindi (`hi`).
+class AppLocalizationsHi extends AppLocalizations {
+  AppLocalizationsHi([String locale = 'hi']) : super(locale);
+
+  @override
+  String get appName => 'जायसवाल क्लब';
+
+  @override
+  String get chooseLanguage => 'अपनी भाषा चुनें';
+
+  @override
+  String get continueLabel => 'आगे बढ़ें';
+
+  @override
+  String get navHome => 'होम';
+
+  @override
+  String get navNotices => 'सूचनाएँ';
+
+  @override
+  String get navGallery => 'गैलरी';
+
+  @override
+  String get navEvents => 'कार्यक्रम';
+
+  @override
+  String get navLogin => 'लॉगिन';
+
+  @override
+  String get navMatrimony => 'विवाह';
+
+  @override
+  String get navMenu => 'मेन्यू';
+
+  @override
+  String get moduleHome => 'होम';
+
+  @override
+  String get modulePublic => 'जानकारी';
+
+  @override
+  String get moduleAuth => 'लॉगिन और प्रोफ़ाइल';
+
+  @override
+  String get moduleMembership => 'सदस्यता';
+
+  @override
+  String get moduleDirectory => 'निर्देशिका';
+
+  @override
+  String get moduleNotifications => 'नोटिफ़िकेशन';
+
+  @override
+  String get moduleDonation => 'दान';
+
+  @override
+  String get moduleReports => 'रिपोर्ट';
+
+  @override
+  String get moduleFeedback => 'सुझाव';
+
+  @override
+  String get moduleBenefits => 'सदस्य लाभ';
+
+  @override
+  String get moduleCampaigns => 'अभियान';
+
+  @override
+  String get moduleSettings => 'सेटिंग';
+
+  @override
+  String get comingSoon => 'यह स्क्रीन अभी बनी नहीं है।';
+
+  @override
+  String get logout => 'लॉगआउट';
+
+  @override
+  String get language => 'भाषा';
+
+  @override
+  String get profile => 'प्रोफ़ाइल';
+
+  @override
+  String welcomeTo(String name) {
+    return '$name में आपका स्वागत है';
+  }
+
+  @override
+  String get signInToContinue => 'आगे बढ़ने के लिए लॉगिन करें';
+
+  @override
+  String get loadingDashboard => 'लोड हो रहा है…';
+
+  @override
+  String welcomeUser(String name) {
+    return 'स्वागत है, $name';
+  }
+
+  @override
+  String get totalMembers => 'कुल सदस्य';
+
+  @override
+  String get activePrograms => 'चालू कार्यक्रम';
+
+  @override
+  String get pendingRequests => 'लंबित अनुरोध';
+
+  @override
+  String get retry => 'फिर कोशिश करें';
+
+  @override
+  String get errorNetwork => 'इंटरनेट नहीं है। अपना नेटवर्क जाँचें।';
+
+  @override
+  String get errorSession => 'सत्र समाप्त हो गया। फिर से लॉगिन करें।';
+
+  @override
+  String get errorStorage => 'सहेजा गया डेटा पढ़ा नहीं जा सका।';
+
+  @override
+  String get errorInvalid => 'जानकारी गलत है। जाँचकर फिर कोशिश करें।';
+
+  @override
+  String get errorServer => 'कुछ गड़बड़ हुई। फिर कोशिश करें।';
+
+  @override
+  String get screenNoticesDetail => 'सूचना विवरण';
+
+  @override
+  String get screenTrustee => 'ट्रस्टी संदेश';
+
+  @override
+  String get screenOfficeBearers => 'पदाधिकारी सूची';
+
+  @override
+  String get screenGalleryPhotos => 'एल्बम की तस्वीरें';
+
+  @override
+  String get screenVideos => 'वीडियो';
+
+  @override
+  String get screenContact => 'संपर्क';
+
+  @override
+  String get screenEventsFilter => 'कार्यक्रम फ़िल्टर';
+
+  @override
+  String get screenEventsDetail => 'कार्यक्रम विवरण';
+
+  @override
+  String get screenEventsPhotos => 'कार्यक्रम की तस्वीरें / वीडियो';
+
+  @override
+  String get screenRegister => 'पंजीकरण';
+
+  @override
+  String get screenProfile => 'प्रोफ़ाइल देखें';
+
+  @override
+  String get screenProfileEdit => 'प्रोफ़ाइल बदलें';
+
+  @override
+  String get screenSettings => 'सेटिंग';
+
+  @override
+  String get screenMembershipPlans => 'सदस्यता प्लान';
+
+  @override
+  String get screenNonMemberFee => 'गैर-सदस्य शुल्क';
+
+  @override
+  String get screenMembershipPay => 'भुगतान विवरण';
+
+  @override
+  String get screenMembershipResult => 'भुगतान परिणाम';
+
+  @override
+  String get screenMembershipStatus => 'सदस्यता स्थिति और रसीद';
+
+  @override
+  String get screenNonMemberAccess => 'गैर-सदस्य प्रवेश';
+
+  @override
+  String get screenMatrimonyMine => 'मेरे बायोडाटा';
+
+  @override
+  String get screenMatrimonyBiodata => 'बायोडाटा जोड़ें / बदलें';
+
+  @override
+  String get screenMatrimonyStatus => 'बायोडाटा स्थिति';
+
+  @override
+  String get screenMatrimonyFilter => 'खोज फ़िल्टर';
+
+  @override
+  String get screenMatrimonyResults => 'खोज परिणाम';
+
+  @override
+  String get screenMatrimonyDetail => 'बायोडाटा विवरण';
+
+  @override
+  String get screenMatrimonyShortlist => 'शॉर्टलिस्ट';
+
+  @override
+  String get screenMyEventsRsvp => 'उपस्थिति उत्तर';
+
+  @override
+  String get screenMyEventsFeedback => 'कार्यक्रम प्रतिक्रिया';
+
+  @override
+  String get screenMyEventsWeek => 'मेरे कार्यक्रम';
+
+  @override
+  String get screenDirectory => 'शहर';
+
+  @override
+  String get screenDirectoryCity => 'शहर विवरण';
+
+  @override
+  String get screenDirectoryOfficer => 'पदाधिकारी प्रोफ़ाइल';
+
+  @override
+  String get screenDirectorySearch => 'निर्देशिका खोज';
+
+  @override
+  String get screenNotifications => 'नोटिफ़िकेशन सूची';
+
+  @override
+  String get screenNotificationsDetail => 'ज़रूरी सूचना';
+
+  @override
+  String get screenDonation => 'दान करें';
+
+  @override
+  String get screenDonationPay => 'दान भुगतान';
+
+  @override
+  String get screenDonationReceipt => 'रसीद';
+
+  @override
+  String get screenDonationHistory => 'दान इतिहास';
+
+  @override
+  String get screenReports => 'रिपोर्ट सारांश';
+
+  @override
+  String get screenReportsDetail => 'रिपोर्ट विवरण';
+
+  @override
+  String get screenFeedback => 'सुझाव फ़ॉर्म';
+
+  @override
+  String get screenFeedbackMine => 'मेरे सुझाव';
+
+  @override
+  String get screenBenefits => 'लाभ सूची';
+
+  @override
+  String get screenBenefitsDetail => 'लाभ विवरण';
+
+  @override
+  String get screenCampaigns => 'अभियान सूची';
+
+  @override
+  String get screenCampaignsDetail => 'अभियान विवरण';
+
+  @override
+  String get screenCampaignsDonate => 'दान दें';
+
+  @override
+  String get screenCampaignsDonors => 'दाता सूची';
+
+  @override
+  String get screenCampaignsUpdates => 'अभियान अपडेट';
+
+  @override
+  String get mobileNumber => 'मोबाइल नंबर';
+
+  @override
+  String get invalidMobile => 'सही 10 अंकों का मोबाइल नंबर लिखें';
+
+  @override
+  String get sendOtp => 'OTP भेजें';
+
+  @override
+  String get enterOtp => '4 अंकों का OTP लिखें';
+
+  @override
+  String get invalidOtp => '4 अंकों का OTP लिखें';
+
+  @override
+  String otpSentTo(String mobile) {
+    return '$mobile पर OTP भेजा गया है';
+  }
+
+  @override
+  String get verifyOtp => 'सत्यापित करें';
+
+  @override
+  String get resendOtp => 'OTP फिर भेजें';
+
+  @override
+  String resendIn(int seconds) {
+    return '$seconds सेकंड बाद OTP फिर भेज सकेंगे';
+  }
+
+  @override
+  String get changeNumber => 'नंबर बदलें';
+
+  @override
+  String get screenSettingsDeleteAccount => 'खाता हटाएँ';
+
+  @override
+  String get developedBy => 'द्वारा विकसित';
+
+  @override
+  String get updateTitle => 'अपडेट ज़रूरी है';
+
+  @override
+  String get updateMessage => 'आगे बढ़ने के लिए ऐप का नया वर्ज़न अपडेट करें।';
+
+  @override
+  String get languageNameGu => 'गुजराती';
+
+  @override
+  String get languageNameHi => 'हिन्दी';
+
+  @override
+  String get languageNameEn => 'अंग्रेज़ी';
+
+  @override
+  String get becomeMember => 'सदस्य बनें / लॉगिन';
+
+  @override
+  String get tileTrustee => 'ट्रस्टी संदेश';
+
+  @override
+  String get tileOfficeBearers => 'पदाधिकारी';
+
+  @override
+  String get tileVideos => 'वीडियो';
+
+  @override
+  String get tileContact => 'संपर्क';
+
+  @override
+  String get tileBiodata => 'सिर्फ़ बायोडाटा';
+
+  @override
+  String get latestNotice => 'ताज़ा सूचना';
+
+  @override
+  String get errorNotRegistered => 'यह मोबाइल नंबर पंजीकृत नहीं है।';
+
+  @override
+  String get errorOtpInvalid => 'OTP गलत है या उसकी अवधि समाप्त हो गई है।';
+
+  @override
+  String get errorOtpUnavailable =>
+      'अभी OTP नहीं भेजा जा सकता। बाद में प्रयास करें।';
+
+  @override
+  String get errorTooMany => 'बहुत अधिक प्रयास हुए। बाद में प्रयास करें।';
+
+  @override
+  String get errorForbidden => 'आपको अनुमति नहीं है। कार्यालय से संपर्क करें।';
+
+  @override
+  String get errorNotFound => 'यह जानकारी अब उपलब्ध नहीं है।';
+
+  @override
+  String get errorConflict => 'यह फ़ोन या ईमेल पहले से उपयोग में है।';
+
+  @override
+  String get errorFileInvalid => 'इस प्रकार की फ़ाइल मान्य नहीं है।';
+
+  @override
+  String get errorFileTooLarge => 'फ़ाइल 10 MB से बड़ी है।';
+
+  @override
+  String get errorReferCode => 'यह रेफ़र कोड मौजूद नहीं है।';
+
+  @override
+  String get errorPhoneNotVerified => 'कृपया मोबाइल नंबर दोबारा सत्यापित करें।';
+
+  @override
+  String get ok => 'ठीक है';
+
+  @override
+  String get cancel => 'रद्द करें';
+
+  @override
+  String get close => 'बंद करें';
+
+  @override
+  String get pressBackToExit => 'बाहर निकलने के लिए फिर से back दबाएँ';
+
+  @override
+  String get logoutConfirmMessage => 'क्या आप सच में लॉगआउट करना चाहते हैं?';
+}

@@ -1,97 +1,184 @@
+import 'dart:async';
+
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/constants/app_constants.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../../shared/widgets/app_button.dart';
 import '../../../shared/widgets/app_text_field.dart';
 
-/// Reusable login form widget with client-side field validation.
-class LoginForm extends StatefulWidget {
-  const LoginForm({super.key, required this.isLoading, required this.onSubmit});
+/// Step 1 of login: the mobile number.
+class MobileForm extends StatefulWidget {
+  const MobileForm({
+    super.key,
+    required this.isLoading,
+    required this.onSubmit,
+  });
 
   final bool isLoading;
-  final void Function(String email, String password) onSubmit;
+  final ValueChanged<String> onSubmit;
 
   @override
-  State<LoginForm> createState() => _LoginFormState();
+  State<MobileForm> createState() => _MobileFormState();
 }
 
-class _LoginFormState extends State<LoginForm> {
+class _MobileFormState extends State<MobileForm> {
   final _formKey = GlobalKey<FormState>();
-  final _emailController = TextEditingController();
-  final _passwordController = TextEditingController();
-  bool _obscurePassword = true;
+  final _mobile = TextEditingController();
 
   @override
   void dispose() {
-    _emailController.dispose();
-    _passwordController.dispose();
+    _mobile.dispose();
     super.dispose();
   }
 
-  void _handleSubmit() {
+  void _submit() {
     if (_formKey.currentState?.validate() ?? false) {
-      widget.onSubmit(_emailController.text.trim(), _passwordController.text);
+      widget.onSubmit(_mobile.text);
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
     return Form(
       key: _formKey,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           AppTextField(
-            controller: _emailController,
-            label: 'Email',
-            hintText: 'you@example.com',
-            prefixIcon: Icons.email_outlined,
-            keyboardType: TextInputType.emailAddress,
-            textInputAction: TextInputAction.next,
-            enabled: !widget.isLoading,
-            validator: (value) {
-              if (value == null || value.trim().isEmpty) {
-                return 'Please enter your email';
-              }
-              if (!value.contains('@')) {
-                return 'Please enter a valid email address';
-              }
-              return null;
-            },
-          ),
-          const SizedBox(height: 16),
-          AppTextField(
-            controller: _passwordController,
-            label: 'Password',
-            prefixIcon: Icons.lock_outline_rounded,
-            obscureText: _obscurePassword,
+            controller: _mobile,
+            label: l.mobileNumber,
+            prefixText: '+91 ',
+            prefixIcon: Icons.phone_android,
+            keyboardType: TextInputType.phone,
             textInputAction: TextInputAction.done,
             enabled: !widget.isLoading,
-            onFieldSubmitted: (_) => _handleSubmit(),
-            suffixIcon: IconButton(
-              onPressed: () {
-                setState(() => _obscurePassword = !_obscurePassword);
-              },
-              icon: Icon(
-                _obscurePassword
-                    ? Icons.visibility_outlined
-                    : Icons.visibility_off_outlined,
-              ),
-            ),
-            validator: (value) {
-              if (value == null || value.isEmpty) {
-                return 'Please enter your password';
-              }
-              if (value.length < 6) {
-                return 'Password must be at least 6 characters';
-              }
-              return null;
-            },
+            inputFormatters: [
+              FilteringTextInputFormatter.digitsOnly,
+              LengthLimitingTextInputFormatter(AppConstants.mobileLength),
+            ],
+            onFieldSubmitted: (_) => _submit(),
+            // Indian mobile numbers are 10 digits and start with 6 to 9.
+            validator: (value) => RegExp(r'^[6-9]\d{9}$').hasMatch(value ?? '')
+                ? null
+                : l.invalidMobile,
           ),
           const SizedBox(height: 24),
           AppButton(
-            label: 'Sign In',
+            label: l.sendOtp,
             isLoading: widget.isLoading,
-            onPressed: _handleSubmit,
+            onPressed: _submit,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Step 2 of login: the OTP, with resend and change-number actions.
+class OtpForm extends StatefulWidget {
+  const OtpForm({
+    super.key,
+    required this.mobile,
+    required this.isLoading,
+    required this.onSubmit,
+    required this.onResend,
+    required this.onChangeNumber,
+  });
+
+  final String mobile;
+  final bool isLoading;
+  final ValueChanged<String> onSubmit;
+  final VoidCallback onResend;
+  final VoidCallback onChangeNumber;
+
+  @override
+  State<OtpForm> createState() => _OtpFormState();
+}
+
+class _OtpFormState extends State<OtpForm> {
+  final _formKey = GlobalKey<FormState>();
+  final _otp = TextEditingController();
+  Timer? _timer;
+  int _wait = AppConstants.otpResendSeconds;
+
+  @override
+  void initState() {
+    super.initState();
+    _startTimer();
+  }
+
+  void _startTimer() {
+    _timer?.cancel();
+    _wait = AppConstants.otpResendSeconds;
+    _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      setState(() => _wait--);
+      if (_wait <= 0) timer.cancel();
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    _otp.dispose();
+    super.dispose();
+  }
+
+  void _submit() {
+    if (_formKey.currentState?.validate() ?? false) {
+      widget.onSubmit(_otp.text);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return Form(
+      key: _formKey,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            l.otpSentTo('+91 ${widget.mobile}'),
+            textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: 16),
+          AppTextField(
+            controller: _otp,
+            label: l.enterOtp,
+            keyboardType: TextInputType.number,
+            textInputAction: TextInputAction.done,
+            enabled: !widget.isLoading,
+            autofocus: true,
+            inputFormatters: [
+              FilteringTextInputFormatter.digitsOnly,
+              LengthLimitingTextInputFormatter(AppConstants.otpLength),
+            ],
+            onFieldSubmitted: (_) => _submit(),
+            validator: (value) =>
+                value?.length == AppConstants.otpLength ? null : l.invalidOtp,
+          ),
+          const SizedBox(height: 24),
+          AppButton(
+            label: l.verifyOtp,
+            isLoading: widget.isLoading,
+            onPressed: _submit,
+          ),
+          const SizedBox(height: 8),
+          TextButton(
+            onPressed: _wait > 0 || widget.isLoading
+                ? null
+                : () {
+                    widget.onResend();
+                    setState(_startTimer);
+                  },
+            child: Text(_wait > 0 ? l.resendIn(_wait) : l.resendOtp),
+          ),
+          TextButton(
+            onPressed: widget.isLoading ? null : widget.onChangeNumber,
+            child: Text(l.changeNumber),
           ),
         ],
       ),

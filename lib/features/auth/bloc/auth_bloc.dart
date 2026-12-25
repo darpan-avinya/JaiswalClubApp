@@ -8,7 +8,8 @@ import 'auth_state.dart';
 class AuthBloc extends Bloc<AuthEvent, AuthState> {
   AuthBloc({required this._authRepository}) : super(const AuthInitial()) {
     on<AuthCheckRequested>(_onAuthCheckRequested);
-    on<AuthLoginSubmitted>(_onAuthLoginSubmitted);
+    on<AuthOtpRequested>(_onAuthOtpRequested);
+    on<AuthOtpSubmitted>(_onAuthOtpSubmitted);
     on<AuthLogoutRequested>(_onAuthLogoutRequested);
     on<AuthSessionExpired>(_onAuthSessionExpired);
   }
@@ -29,24 +30,38 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
           emit(const AuthUnauthenticated());
         }
       case ErrorResult(failure: final failure):
-        emit(AuthFailure(failure.message));
+        emit(AuthFailure(failure));
     }
   }
 
-  Future<void> _onAuthLoginSubmitted(
-    AuthLoginSubmitted event,
+  Future<void> _onAuthOtpRequested(
+    AuthOtpRequested event,
     Emitter<AuthState> emit,
   ) async {
     emit(const AuthLoading());
-    final result = await _authRepository.login(
-      email: event.email,
-      password: event.password,
+    final result = await _authRepository.sendOtp(event.mobile);
+    switch (result) {
+      case Success():
+        emit(AuthOtpSent(event.mobile));
+      case ErrorResult(failure: final failure):
+        emit(AuthFailure(failure));
+    }
+  }
+
+  Future<void> _onAuthOtpSubmitted(
+    AuthOtpSubmitted event,
+    Emitter<AuthState> emit,
+  ) async {
+    emit(const AuthLoading());
+    final result = await _authRepository.verifyOtp(
+      mobile: event.mobile,
+      otp: event.otp,
     );
     switch (result) {
       case Success(data: final user):
         emit(AuthAuthenticated(user));
       case ErrorResult(failure: final failure):
-        emit(AuthFailure(failure.message));
+        emit(AuthFailure(failure));
     }
   }
 

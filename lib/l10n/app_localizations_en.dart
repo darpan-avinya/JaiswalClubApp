@@ -1,0 +1,410 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get appName => 'Jaiswal Club';
+
+  @override
+  String get chooseLanguage => 'Choose your language';
+
+  @override
+  String get continueLabel => 'Continue';
+
+  @override
+  String get navHome => 'Home';
+
+  @override
+  String get navNotices => 'Notices';
+
+  @override
+  String get navGallery => 'Gallery';
+
+  @override
+  String get navEvents => 'Events';
+
+  @override
+  String get navLogin => 'Login';
+
+  @override
+  String get navMatrimony => 'Matrimony';
+
+  @override
+  String get navMenu => 'Menu';
+
+  @override
+  String get moduleHome => 'Home';
+
+  @override
+  String get modulePublic => 'Information';
+
+  @override
+  String get moduleAuth => 'Login and Profile';
+
+  @override
+  String get moduleMembership => 'Membership';
+
+  @override
+  String get moduleDirectory => 'Directory';
+
+  @override
+  String get moduleNotifications => 'Notifications';
+
+  @override
+  String get moduleDonation => 'Donation';
+
+  @override
+  String get moduleReports => 'Reports';
+
+  @override
+  String get moduleFeedback => 'Feedback';
+
+  @override
+  String get moduleBenefits => 'Member Benefits';
+
+  @override
+  String get moduleCampaigns => 'Campaigns';
+
+  @override
+  String get moduleSettings => 'Settings';
+
+  @override
+  String get comingSoon => 'This screen is not built yet.';
+
+  @override
+  String get logout => 'Logout';
+
+  @override
+  String get language => 'Language';
+
+  @override
+  String get profile => 'Profile';
+
+  @override
+  String welcomeTo(String name) {
+    return 'Welcome to $name';
+  }
+
+  @override
+  String get signInToContinue => 'Sign in to continue';
+
+  @override
+  String get loadingDashboard => 'Loading…';
+
+  @override
+  String welcomeUser(String name) {
+    return 'Welcome, $name';
+  }
+
+  @override
+  String get totalMembers => 'Total Members';
+
+  @override
+  String get activePrograms => 'Active Programs';
+
+  @override
+  String get pendingRequests => 'Pending Requests';
+
+  @override
+  String get retry => 'Retry';
+
+  @override
+  String get errorNetwork =>
+      'No internet connection. Please check your network.';
+
+  @override
+  String get errorSession => 'Session expired. Please sign in again.';
+
+  @override
+  String get errorStorage => 'Could not read saved data.';
+
+  @override
+  String get errorInvalid => 'Invalid details. Please check and try again.';
+
+  @override
+  String get errorServer => 'Something went wrong. Please try again.';
+
+  @override
+  String get screenNoticesDetail => 'Notice Detail';
+
+  @override
+  String get screenTrustee => 'Trustee Message';
+
+  @override
+  String get screenOfficeBearers => 'Office-bearer List';
+
+  @override
+  String get screenGalleryPhotos => 'Album Photos';
+
+  @override
+  String get screenVideos => 'Video Links';
+
+  @override
+  String get screenContact => 'Contact Us';
+
+  @override
+  String get screenEventsFilter => 'Event Filter';
+
+  @override
+  String get screenEventsDetail => 'Event Detail';
+
+  @override
+  String get screenEventsPhotos => 'Event Photos / Videos';
+
+  @override
+  String get screenRegister => 'Registration';
+
+  @override
+  String get screenProfile => 'Profile View';
+
+  @override
+  String get screenProfileEdit => 'Edit Profile';
+
+  @override
+  String get screenSettings => 'Settings';
+
+  @override
+  String get screenMembershipPlans => 'Membership Plans';
+
+  @override
+  String get screenNonMemberFee => 'Non-member Fee';
+
+  @override
+  String get screenMembershipPay => 'Payment Summary';
+
+  @override
+  String get screenMembershipResult => 'Payment Result';
+
+  @override
+  String get screenMembershipStatus => 'Membership Status & Receipt';
+
+  @override
+  String get screenNonMemberAccess => 'Non-member Access';
+
+  @override
+  String get screenMatrimonyMine => 'My Biodata List';
+
+  @override
+  String get screenMatrimonyBiodata => 'Add / Edit Biodata';
+
+  @override
+  String get screenMatrimonyStatus => 'Biodata Status';
+
+  @override
+  String get screenMatrimonyFilter => 'Search Filter';
+
+  @override
+  String get screenMatrimonyResults => 'Search Results';
+
+  @override
+  String get screenMatrimonyDetail => 'Biodata Detail';
+
+  @override
+  String get screenMatrimonyShortlist => 'Shortlist';
+
+  @override
+  String get screenMyEventsRsvp => 'RSVP';
+
+  @override
+  String get screenMyEventsFeedback => 'Event Feedback';
+
+  @override
+  String get screenMyEventsWeek => 'My RSVPs / Weekly Strip';
+
+  @override
+  String get screenDirectory => 'City Grid';
+
+  @override
+  String get screenDirectoryCity => 'City Detail';
+
+  @override
+  String get screenDirectoryOfficer => 'Officer Profile';
+
+  @override
+  String get screenDirectorySearch => 'Directory Search';
+
+  @override
+  String get screenNotifications => 'Notification List';
+
+  @override
+  String get screenNotificationsDetail => 'Notification Detail / Urgent Popup';
+
+  @override
+  String get screenDonation => 'Donation Home';
+
+  @override
+  String get screenDonationPay => 'Donation Payment';
+
+  @override
+  String get screenDonationReceipt => 'Receipt';
+
+  @override
+  String get screenDonationHistory => 'Donation History';
+
+  @override
+  String get screenReports => 'Report Dashboard';
+
+  @override
+  String get screenReportsDetail => 'Report Filter / Detail';
+
+  @override
+  String get screenFeedback => 'Feedback Form';
+
+  @override
+  String get screenFeedbackMine => 'My Feedback';
+
+  @override
+  String get screenBenefits => 'Benefits List';
+
+  @override
+  String get screenBenefitsDetail => 'Benefit Detail';
+
+  @override
+  String get screenCampaigns => 'Campaign List';
+
+  @override
+  String get screenCampaignsDetail => 'Campaign Detail';
+
+  @override
+  String get screenCampaignsDonate => 'Donate';
+
+  @override
+  String get screenCampaignsDonors => 'Donor List';
+
+  @override
+  String get screenCampaignsUpdates => 'Campaign Updates';
+
+  @override
+  String get mobileNumber => 'Mobile number';
+
+  @override
+  String get invalidMobile => 'Enter a valid 10 digit mobile number';
+
+  @override
+  String get sendOtp => 'Send OTP';
+
+  @override
+  String get enterOtp => 'Enter 4 digit OTP';
+
+  @override
+  String get invalidOtp => 'Enter the 4 digit OTP';
+
+  @override
+  String otpSentTo(String mobile) {
+    return 'OTP sent to $mobile';
+  }
+
+  @override
+  String get verifyOtp => 'Verify';
+
+  @override
+  String get resendOtp => 'Resend OTP';
+
+  @override
+  String resendIn(int seconds) {
+    return 'Resend OTP in $seconds s';
+  }
+
+  @override
+  String get changeNumber => 'Change number';
+
+  @override
+  String get screenSettingsDeleteAccount => 'Delete Account';
+
+  @override
+  String get developedBy => 'Developed by';
+
+  @override
+  String get updateTitle => 'Update required';
+
+  @override
+  String get updateMessage =>
+      'Please update the app to the latest version to continue.';
+
+  @override
+  String get languageNameGu => 'Gujarati';
+
+  @override
+  String get languageNameHi => 'Hindi';
+
+  @override
+  String get languageNameEn => 'English';
+
+  @override
+  String get becomeMember => 'Become a Member / Login';
+
+  @override
+  String get tileTrustee => 'Trustee Message';
+
+  @override
+  String get tileOfficeBearers => 'Office Bearers';
+
+  @override
+  String get tileVideos => 'Videos';
+
+  @override
+  String get tileContact => 'Contact Us';
+
+  @override
+  String get tileBiodata => 'Biodata Only';
+
+  @override
+  String get latestNotice => 'Latest Notice';
+
+  @override
+  String get errorNotRegistered => 'This mobile number is not registered.';
+
+  @override
+  String get errorOtpInvalid => 'The OTP is wrong or has expired.';
+
+  @override
+  String get errorOtpUnavailable =>
+      'OTP cannot be sent right now. Please try later.';
+
+  @override
+  String get errorTooMany => 'Too many attempts. Please try again later.';
+
+  @override
+  String get errorForbidden =>
+      'You do not have access. Please contact the office.';
+
+  @override
+  String get errorNotFound => 'This item is no longer available.';
+
+  @override
+  String get errorConflict => 'This phone or email is already in use.';
+
+  @override
+  String get errorFileInvalid => 'This file type is not allowed.';
+
+  @override
+  String get errorFileTooLarge => 'The file is larger than 10 MB.';
+
+  @override
+  String get errorReferCode => 'The refer code does not exist.';
+
+  @override
+  String get errorPhoneNotVerified => 'Please verify your mobile number again.';
+
+  @override
+  String get ok => 'OK';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get close => 'Close';
+
+  @override
+  String get pressBackToExit => 'Press back again to exit';
+
+  @override
+  String get logoutConfirmMessage => 'Are you sure you want to logout?';
+}

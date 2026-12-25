@@ -2,16 +2,32 @@ import 'package:dio/dio.dart';
 
 import '../storage/secure_storage_service.dart';
 
-/// Callback invoked when an unauthenticated (401) response is received.
+/// Callback invoked when the session cannot be renewed.
 typedef OnUnauthorizedCallback = void Function();
 
-/// Dio interceptor that attaches the bearer access token to outgoing requests
-/// and clears stored credentials when a 401 response occurs.
+/// Adds the bearer token. When the token is rejected, gets a new one once and
+/// repeats the request; the app has no refresh token.
 class AuthInterceptor extends Interceptor {
-  AuthInterceptor({required this._secureStorage, this.onUnauthorized});
+  AuthInterceptor({
+    required this._secureStorage,
+    required this._renewToken,
+    this.onUnauthorized,
+  });
+
+  static const _retried = 'retried';
 
   final SecureStorageService _secureStorage;
+
+  /// Returns a new token, or `null` if the user has to sign in again. Throws if
+  /// it could not find out, for example when offline.
+  final Future<String?> Function() _renewToken;
   final OnUnauthorizedCallback? onUnauthorized;
+
+  /// Set by the client that owns this interceptor, to repeat requests.
+  late final Dio client;
+
+  /// Shared, so that requests failing together sign in only once.
+  Future<String?>? _renewing;
 
   @override
   Future<void> onRequest(
@@ -30,10 +46,41 @@ class AuthInterceptor extends Interceptor {
     DioException err,
     ErrorInterceptorHandler handler,
   ) async {
-    if (err.response?.statusCode == 401) {
+    final request = err.requestOptions;
+    final body = err.response?.data;
+    // A wrong OTP is also a 401, and must not end the session.
+    final tokenRejected =
+        err.response?.statusCode == 401 &&
+        body is Map &&
+        body['code'] == 'UNAUTHORIZED' &&
+        request.headers.containsKey('Authorization');
+    // The API also answers 401 for unknown paths, so a second rejection of the
+    // same request is passed on without signing the user out.
+    if (!tokenRejected || request.extra[_retried] == true) {
+      return handler.next(err);
+    }
+
+    final String? token;
+    try {
+      token = await (_renewing ??= _renewToken().whenComplete(
+        () => _renewing = null,
+      ));
+    } on Exception {
+      return handler.next(err);
+    }
+    if (token == null) {
       await _secureStorage.clearTokens();
       onUnauthorized?.call();
+      return handler.next(err);
     }
-    handler.next(err);
+
+    request.extra[_retried] = true;
+    final data = request.data;
+    if (data is FormData) request.data = data.clone();
+    try {
+      handler.resolve(await client.fetch<dynamic>(request));
+    } on DioException catch (e) {
+      handler.next(e);
+    }
   }
 }

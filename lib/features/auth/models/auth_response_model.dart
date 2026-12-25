@@ -2,32 +2,25 @@ import 'package:equatable/equatable.dart';
 
 import 'user_model.dart';
 
-/// Response payload returned by the authentication endpoint.
+/// Response payload returned after the OTP is verified.
 class AuthResponseModel extends Equatable {
-  const AuthResponseModel({
-    required this.accessToken,
-    this.refreshToken,
-    required this.user,
-  });
+  const AuthResponseModel({required this.accessToken, required this.user});
 
   final String accessToken;
-  final String? refreshToken;
   final UserModel user;
 
   factory AuthResponseModel.fromJson(Map<String, dynamic> json) {
-    final userJson = json['user'];
-    if (userJson is! Map<String, dynamic>) {
-      throw const FormatException(
-        'Missing or invalid user object in response.',
-      );
+    final token = json['token'];
+    final user = json['user'];
+    if (token is! String || user is! Map<String, dynamic>) {
+      throw const FormatException('Missing token or user in response.');
     }
     return AuthResponseModel(
-      accessToken: (json['access_token'] ?? json['token'] ?? '') as String,
-      refreshToken: json['refresh_token'] as String?,
-      user: UserModel.fromJson(userJson),
+      accessToken: token,
+      user: UserModel.fromJson(user),
     );
   }
 
   @override
-  List<Object?> get props => [accessToken, refreshToken, user];
+  List<Object?> get props => [accessToken, user];
 }

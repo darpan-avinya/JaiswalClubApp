@@ -1,0 +1,912 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_en.dart';
+import 'app_localizations_gu.dart';
+import 'app_localizations_hi.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'l10n/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en'),
+    Locale('gu'),
+    Locale('hi'),
+  ];
+
+  /// No description provided for @appName.
+  ///
+  /// In en, this message translates to:
+  /// **'Jaiswal Club'**
+  String get appName;
+
+  /// No description provided for @chooseLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your language'**
+  String get chooseLanguage;
+
+  /// No description provided for @continueLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get continueLabel;
+
+  /// No description provided for @navHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get navHome;
+
+  /// No description provided for @navNotices.
+  ///
+  /// In en, this message translates to:
+  /// **'Notices'**
+  String get navNotices;
+
+  /// No description provided for @navGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Gallery'**
+  String get navGallery;
+
+  /// No description provided for @navEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'Events'**
+  String get navEvents;
+
+  /// No description provided for @navLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Login'**
+  String get navLogin;
+
+  /// No description provided for @navMatrimony.
+  ///
+  /// In en, this message translates to:
+  /// **'Matrimony'**
+  String get navMatrimony;
+
+  /// No description provided for @navMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Menu'**
+  String get navMenu;
+
+  /// No description provided for @moduleHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get moduleHome;
+
+  /// No description provided for @modulePublic.
+  ///
+  /// In en, this message translates to:
+  /// **'Information'**
+  String get modulePublic;
+
+  /// No description provided for @moduleAuth.
+  ///
+  /// In en, this message translates to:
+  /// **'Login and Profile'**
+  String get moduleAuth;
+
+  /// No description provided for @moduleMembership.
+  ///
+  /// In en, this message translates to:
+  /// **'Membership'**
+  String get moduleMembership;
+
+  /// No description provided for @moduleDirectory.
+  ///
+  /// In en, this message translates to:
+  /// **'Directory'**
+  String get moduleDirectory;
+
+  /// No description provided for @moduleNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get moduleNotifications;
+
+  /// No description provided for @moduleDonation.
+  ///
+  /// In en, this message translates to:
+  /// **'Donation'**
+  String get moduleDonation;
+
+  /// No description provided for @moduleReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports'**
+  String get moduleReports;
+
+  /// No description provided for @moduleFeedback.
+  ///
+  /// In en, this message translates to:
+  /// **'Feedback'**
+  String get moduleFeedback;
+
+  /// No description provided for @moduleBenefits.
+  ///
+  /// In en, this message translates to:
+  /// **'Member Benefits'**
+  String get moduleBenefits;
+
+  /// No description provided for @moduleCampaigns.
+  ///
+  /// In en, this message translates to:
+  /// **'Campaigns'**
+  String get moduleCampaigns;
+
+  /// No description provided for @moduleSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get moduleSettings;
+
+  /// No description provided for @comingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'This screen is not built yet.'**
+  String get comingSoon;
+
+  /// No description provided for @logout.
+  ///
+  /// In en, this message translates to:
+  /// **'Logout'**
+  String get logout;
+
+  /// No description provided for @language.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get language;
+
+  /// No description provided for @profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get profile;
+
+  /// No description provided for @welcomeTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to {name}'**
+  String welcomeTo(String name);
+
+  /// No description provided for @signInToContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to continue'**
+  String get signInToContinue;
+
+  /// No description provided for @loadingDashboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading…'**
+  String get loadingDashboard;
+
+  /// No description provided for @welcomeUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome, {name}'**
+  String welcomeUser(String name);
+
+  /// No description provided for @totalMembers.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Members'**
+  String get totalMembers;
+
+  /// No description provided for @activePrograms.
+  ///
+  /// In en, this message translates to:
+  /// **'Active Programs'**
+  String get activePrograms;
+
+  /// No description provided for @pendingRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending Requests'**
+  String get pendingRequests;
+
+  /// No description provided for @retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get retry;
+
+  /// No description provided for @errorNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet connection. Please check your network.'**
+  String get errorNetwork;
+
+  /// No description provided for @errorSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Session expired. Please sign in again.'**
+  String get errorSession;
+
+  /// No description provided for @errorStorage.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not read saved data.'**
+  String get errorStorage;
+
+  /// No description provided for @errorInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid details. Please check and try again.'**
+  String get errorInvalid;
+
+  /// No description provided for @errorServer.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get errorServer;
+
+  /// No description provided for @screenNoticesDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Notice Detail'**
+  String get screenNoticesDetail;
+
+  /// No description provided for @screenTrustee.
+  ///
+  /// In en, this message translates to:
+  /// **'Trustee Message'**
+  String get screenTrustee;
+
+  /// No description provided for @screenOfficeBearers.
+  ///
+  /// In en, this message translates to:
+  /// **'Office-bearer List'**
+  String get screenOfficeBearers;
+
+  /// No description provided for @screenGalleryPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Album Photos'**
+  String get screenGalleryPhotos;
+
+  /// No description provided for @screenVideos.
+  ///
+  /// In en, this message translates to:
+  /// **'Video Links'**
+  String get screenVideos;
+
+  /// No description provided for @screenContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact Us'**
+  String get screenContact;
+
+  /// No description provided for @screenEventsFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Event Filter'**
+  String get screenEventsFilter;
+
+  /// No description provided for @screenEventsDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Event Detail'**
+  String get screenEventsDetail;
+
+  /// No description provided for @screenEventsPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Event Photos / Videos'**
+  String get screenEventsPhotos;
+
+  /// No description provided for @screenRegister.
+  ///
+  /// In en, this message translates to:
+  /// **'Registration'**
+  String get screenRegister;
+
+  /// No description provided for @screenProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile View'**
+  String get screenProfile;
+
+  /// No description provided for @screenProfileEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Profile'**
+  String get screenProfileEdit;
+
+  /// No description provided for @screenSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get screenSettings;
+
+  /// No description provided for @screenMembershipPlans.
+  ///
+  /// In en, this message translates to:
+  /// **'Membership Plans'**
+  String get screenMembershipPlans;
+
+  /// No description provided for @screenNonMemberFee.
+  ///
+  /// In en, this message translates to:
+  /// **'Non-member Fee'**
+  String get screenNonMemberFee;
+
+  /// No description provided for @screenMembershipPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment Summary'**
+  String get screenMembershipPay;
+
+  /// No description provided for @screenMembershipResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment Result'**
+  String get screenMembershipResult;
+
+  /// No description provided for @screenMembershipStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Membership Status & Receipt'**
+  String get screenMembershipStatus;
+
+  /// No description provided for @screenNonMemberAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Non-member Access'**
+  String get screenNonMemberAccess;
+
+  /// No description provided for @screenMatrimonyMine.
+  ///
+  /// In en, this message translates to:
+  /// **'My Biodata List'**
+  String get screenMatrimonyMine;
+
+  /// No description provided for @screenMatrimonyBiodata.
+  ///
+  /// In en, this message translates to:
+  /// **'Add / Edit Biodata'**
+  String get screenMatrimonyBiodata;
+
+  /// No description provided for @screenMatrimonyStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Biodata Status'**
+  String get screenMatrimonyStatus;
+
+  /// No description provided for @screenMatrimonyFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Search Filter'**
+  String get screenMatrimonyFilter;
+
+  /// No description provided for @screenMatrimonyResults.
+  ///
+  /// In en, this message translates to:
+  /// **'Search Results'**
+  String get screenMatrimonyResults;
+
+  /// No description provided for @screenMatrimonyDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Biodata Detail'**
+  String get screenMatrimonyDetail;
+
+  /// No description provided for @screenMatrimonyShortlist.
+  ///
+  /// In en, this message translates to:
+  /// **'Shortlist'**
+  String get screenMatrimonyShortlist;
+
+  /// No description provided for @screenMyEventsRsvp.
+  ///
+  /// In en, this message translates to:
+  /// **'RSVP'**
+  String get screenMyEventsRsvp;
+
+  /// No description provided for @screenMyEventsFeedback.
+  ///
+  /// In en, this message translates to:
+  /// **'Event Feedback'**
+  String get screenMyEventsFeedback;
+
+  /// No description provided for @screenMyEventsWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'My RSVPs / Weekly Strip'**
+  String get screenMyEventsWeek;
+
+  /// No description provided for @screenDirectory.
+  ///
+  /// In en, this message translates to:
+  /// **'City Grid'**
+  String get screenDirectory;
+
+  /// No description provided for @screenDirectoryCity.
+  ///
+  /// In en, this message translates to:
+  /// **'City Detail'**
+  String get screenDirectoryCity;
+
+  /// No description provided for @screenDirectoryOfficer.
+  ///
+  /// In en, this message translates to:
+  /// **'Officer Profile'**
+  String get screenDirectoryOfficer;
+
+  /// No description provided for @screenDirectorySearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Directory Search'**
+  String get screenDirectorySearch;
+
+  /// No description provided for @screenNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification List'**
+  String get screenNotifications;
+
+  /// No description provided for @screenNotificationsDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification Detail / Urgent Popup'**
+  String get screenNotificationsDetail;
+
+  /// No description provided for @screenDonation.
+  ///
+  /// In en, this message translates to:
+  /// **'Donation Home'**
+  String get screenDonation;
+
+  /// No description provided for @screenDonationPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Donation Payment'**
+  String get screenDonationPay;
+
+  /// No description provided for @screenDonationReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt'**
+  String get screenDonationReceipt;
+
+  /// No description provided for @screenDonationHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Donation History'**
+  String get screenDonationHistory;
+
+  /// No description provided for @screenReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Report Dashboard'**
+  String get screenReports;
+
+  /// No description provided for @screenReportsDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Report Filter / Detail'**
+  String get screenReportsDetail;
+
+  /// No description provided for @screenFeedback.
+  ///
+  /// In en, this message translates to:
+  /// **'Feedback Form'**
+  String get screenFeedback;
+
+  /// No description provided for @screenFeedbackMine.
+  ///
+  /// In en, this message translates to:
+  /// **'My Feedback'**
+  String get screenFeedbackMine;
+
+  /// No description provided for @screenBenefits.
+  ///
+  /// In en, this message translates to:
+  /// **'Benefits List'**
+  String get screenBenefits;
+
+  /// No description provided for @screenBenefitsDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Benefit Detail'**
+  String get screenBenefitsDetail;
+
+  /// No description provided for @screenCampaigns.
+  ///
+  /// In en, this message translates to:
+  /// **'Campaign List'**
+  String get screenCampaigns;
+
+  /// No description provided for @screenCampaignsDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Campaign Detail'**
+  String get screenCampaignsDetail;
+
+  /// No description provided for @screenCampaignsDonate.
+  ///
+  /// In en, this message translates to:
+  /// **'Donate'**
+  String get screenCampaignsDonate;
+
+  /// No description provided for @screenCampaignsDonors.
+  ///
+  /// In en, this message translates to:
+  /// **'Donor List'**
+  String get screenCampaignsDonors;
+
+  /// No description provided for @screenCampaignsUpdates.
+  ///
+  /// In en, this message translates to:
+  /// **'Campaign Updates'**
+  String get screenCampaignsUpdates;
+
+  /// No description provided for @mobileNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile number'**
+  String get mobileNumber;
+
+  /// No description provided for @invalidMobile.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid 10 digit mobile number'**
+  String get invalidMobile;
+
+  /// No description provided for @sendOtp.
+  ///
+  /// In en, this message translates to:
+  /// **'Send OTP'**
+  String get sendOtp;
+
+  /// No description provided for @enterOtp.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter 4 digit OTP'**
+  String get enterOtp;
+
+  /// No description provided for @invalidOtp.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 4 digit OTP'**
+  String get invalidOtp;
+
+  /// No description provided for @otpSentTo.
+  ///
+  /// In en, this message translates to:
+  /// **'OTP sent to {mobile}'**
+  String otpSentTo(String mobile);
+
+  /// No description provided for @verifyOtp.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify'**
+  String get verifyOtp;
+
+  /// No description provided for @resendOtp.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend OTP'**
+  String get resendOtp;
+
+  /// No description provided for @resendIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend OTP in {seconds} s'**
+  String resendIn(int seconds);
+
+  /// No description provided for @changeNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Change number'**
+  String get changeNumber;
+
+  /// No description provided for @screenSettingsDeleteAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Account'**
+  String get screenSettingsDeleteAccount;
+
+  /// No description provided for @developedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Developed by'**
+  String get developedBy;
+
+  /// No description provided for @updateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Update required'**
+  String get updateTitle;
+
+  /// No description provided for @updateMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Please update the app to the latest version to continue.'**
+  String get updateMessage;
+
+  /// No description provided for @languageNameGu.
+  ///
+  /// In en, this message translates to:
+  /// **'Gujarati'**
+  String get languageNameGu;
+
+  /// No description provided for @languageNameHi.
+  ///
+  /// In en, this message translates to:
+  /// **'Hindi'**
+  String get languageNameHi;
+
+  /// No description provided for @languageNameEn.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get languageNameEn;
+
+  /// No description provided for @becomeMember.
+  ///
+  /// In en, this message translates to:
+  /// **'Become a Member / Login'**
+  String get becomeMember;
+
+  /// No description provided for @tileTrustee.
+  ///
+  /// In en, this message translates to:
+  /// **'Trustee Message'**
+  String get tileTrustee;
+
+  /// No description provided for @tileOfficeBearers.
+  ///
+  /// In en, this message translates to:
+  /// **'Office Bearers'**
+  String get tileOfficeBearers;
+
+  /// No description provided for @tileVideos.
+  ///
+  /// In en, this message translates to:
+  /// **'Videos'**
+  String get tileVideos;
+
+  /// No description provided for @tileContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact Us'**
+  String get tileContact;
+
+  /// No description provided for @tileBiodata.
+  ///
+  /// In en, this message translates to:
+  /// **'Biodata Only'**
+  String get tileBiodata;
+
+  /// No description provided for @latestNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest Notice'**
+  String get latestNotice;
+
+  /// No description provided for @errorNotRegistered.
+  ///
+  /// In en, this message translates to:
+  /// **'This mobile number is not registered.'**
+  String get errorNotRegistered;
+
+  /// No description provided for @errorOtpInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'The OTP is wrong or has expired.'**
+  String get errorOtpInvalid;
+
+  /// No description provided for @errorOtpUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'OTP cannot be sent right now. Please try later.'**
+  String get errorOtpUnavailable;
+
+  /// No description provided for @errorTooMany.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Please try again later.'**
+  String get errorTooMany;
+
+  /// No description provided for @errorForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'You do not have access. Please contact the office.'**
+  String get errorForbidden;
+
+  /// No description provided for @errorNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This item is no longer available.'**
+  String get errorNotFound;
+
+  /// No description provided for @errorConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone or email is already in use.'**
+  String get errorConflict;
+
+  /// No description provided for @errorFileInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'This file type is not allowed.'**
+  String get errorFileInvalid;
+
+  /// No description provided for @errorFileTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'The file is larger than 10 MB.'**
+  String get errorFileTooLarge;
+
+  /// No description provided for @errorReferCode.
+  ///
+  /// In en, this message translates to:
+  /// **'The refer code does not exist.'**
+  String get errorReferCode;
+
+  /// No description provided for @errorPhoneNotVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Please verify your mobile number again.'**
+  String get errorPhoneNotVerified;
+
+  /// No description provided for @ok.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get ok;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @close.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get close;
+
+  /// No description provided for @pressBackToExit.
+  ///
+  /// In en, this message translates to:
+  /// **'Press back again to exit'**
+  String get pressBackToExit;
+
+  /// No description provided for @logoutConfirmMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to logout?'**
+  String get logoutConfirmMessage;
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['en', 'gu', 'hi'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'en':
+      return AppLocalizationsEn();
+    case 'gu':
+      return AppLocalizationsGu();
+    case 'hi':
+      return AppLocalizationsHi();
+  }
+
+  throw FlutterError(
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}

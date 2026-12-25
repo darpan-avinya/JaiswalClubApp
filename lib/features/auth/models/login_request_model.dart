@@ -1,16 +1,16 @@
 import 'package:equatable/equatable.dart';
 
-/// Request payload for user sign-in.
+/// Request payload for verifying the OTP sent to a mobile number.
 class LoginRequestModel extends Equatable {
-  const LoginRequestModel({required this.email, required this.password});
+  const LoginRequestModel({required this.mobile, required this.otp});
 
-  final String email;
-  final String password;
+  final String mobile;
+  final String otp;
 
   Map<String, dynamic> toJson() {
-    return {'email': email, 'password': password};
+    return {'phone': mobile, 'otp': otp, 'purpose': 'login'};
   }
 
   @override
-  List<Object?> get props => [email, password];
+  List<Object?> get props => [mobile, otp];
 }

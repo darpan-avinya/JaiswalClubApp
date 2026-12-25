@@ -7,23 +7,52 @@ import 'auth_interceptor.dart';
 
 /// Centralized HTTP client backed by [Dio].
 class DioClient {
-  DioClient({required AuthInterceptor authInterceptor, String? baseUrl})
-    : _dio = Dio(
-        BaseOptions(
-          baseUrl: baseUrl ?? AppConstants.baseUrl,
-          connectTimeout: AppConstants.connectTimeout,
-          receiveTimeout: AppConstants.receiveTimeout,
-          sendTimeout: AppConstants.sendTimeout,
-          headers: const {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json',
-          },
-        ),
-      ) {
+  DioClient({
+    required AuthInterceptor authInterceptor,
+    String? Function()? languageCode,
+    String? baseUrl,
+    HttpClientAdapter? adapter,
+  }) : _dio = Dio(
+         BaseOptions(
+           baseUrl: baseUrl ?? AppConstants.baseUrl,
+           connectTimeout: AppConstants.connectTimeout,
+           receiveTimeout: AppConstants.receiveTimeout,
+           sendTimeout: AppConstants.sendTimeout,
+           headers: const {
+             'Content-Type': 'application/json',
+             'Accept': 'application/json',
+           },
+         ),
+       ) {
+    if (adapter != null) _dio.httpClientAdapter = adapter;
+    authInterceptor.client = _dio;
     _dio.interceptors.add(authInterceptor);
+    // Ask the API to answer in the language chosen in the app.
+    _dio.interceptors.add(
+      InterceptorsWrapper(
+        onRequest: (options, handler) {
+          final code = languageCode?.call();
+          if (code != null) options.headers['Accept-Language'] = code;
+          handler.next(options);
+        },
+      ),
+    );
+    // Callers get the `data` of `{success, message, data}` directly.
+    _dio.interceptors.add(
+      InterceptorsWrapper(
+        onResponse: (response, handler) {
+          final body = response.data;
+          if (body is Map<String, dynamic> && body.containsKey('success')) {
+            response.data = body['data'];
+          }
+          handler.next(response);
+        },
+      ),
+    );
     if (kDebugMode) {
       _dio.interceptors.add(
-        LogInterceptor(requestBody: true, responseBody: true, error: true),
+        // Headers and bodies stay out of logs: they carry tokens and OTPs.
+        LogInterceptor(requestHeader: false, responseHeader: false),
       );
     }
   }
@@ -141,23 +170,27 @@ class DioClient {
         return const NetworkException();
       case DioExceptionType.badResponse:
         final statusCode = exception.response?.statusCode;
-        final message = _extractErrorMessage(exception.response?.data);
-        if (statusCode == 401 || statusCode == 403) {
-          return UnauthorizedException(
-            message: message ?? 'Session expired. Please sign in again.',
+        final body = exception.response?.data;
+        final map = body is Map<String, dynamic> ? body : const {};
+        final message = map['message'] as String? ?? '';
+        final code = map['code'] as String?;
+        return switch (statusCode) {
+          401 || 403 => UnauthorizedException(
+            message: message,
             statusCode: statusCode,
-          );
-        }
-        if (statusCode == 422 || statusCode == 400) {
-          return ValidationException(
-            message: message ?? 'Invalid request data.',
+            code: code,
+          ),
+          400 || 422 => ValidationException(
+            message: message,
             statusCode: statusCode,
-          );
-        }
-        return ServerException(
-          message: message ?? 'Server error occurred.',
-          statusCode: statusCode,
-        );
+            code: code,
+          ),
+          _ => ServerException(
+            message: message,
+            statusCode: statusCode,
+            code: code,
+          ),
+        };
       case DioExceptionType.cancel:
         return const ServerException(message: 'Request was cancelled.');
       case DioExceptionType.badCertificate:
@@ -167,15 +200,5 @@ class DioClient {
           message: 'An unexpected network error occurred.',
         );
     }
-  }
-
-  String? _extractErrorMessage(dynamic data) {
-    if (data is Map<String, dynamic>) {
-      final message = data['message'] ?? data['error'] ?? data['detail'];
-      if (message is String && message.isNotEmpty) {
-        return message;
-      }
-    }
-    return null;
   }
 }

@@ -1,3 +1,4 @@
+import '../../../core/config/app_config.dart';
 import '../../../core/error/exceptions.dart';
 import '../../../core/error/failures.dart';
 import '../../../core/error/result.dart';
@@ -20,9 +21,22 @@ class AuthRepositoryImpl implements AuthRepository {
   final NetworkInfo _networkInfo;
 
   @override
-  Future<Result<UserModel>> login({
-    required String email,
-    required String password,
+  Future<Result<void>> sendOtp(String mobile) async {
+    if (!await _networkInfo.isConnected) {
+      return const ErrorResult(NetworkFailure(message: ''));
+    }
+    try {
+      await _remoteDataSource.sendOtp(mobile);
+      return const Success(null);
+    } on AppException catch (e) {
+      return ErrorResult(Failure.fromException(e));
+    }
+  }
+
+  @override
+  Future<Result<UserModel>> verifyOtp({
+    required String mobile,
+    required String otp,
   }) async {
     if (!await _networkInfo.isConnected) {
       return const ErrorResult(
@@ -34,12 +48,9 @@ class AuthRepositoryImpl implements AuthRepository {
 
     try {
       final authResponse = await _remoteDataSource.login(
-        LoginRequestModel(email: email, password: password),
+        LoginRequestModel(mobile: mobile, otp: otp),
       );
-      await _localDataSource.saveTokens(
-        accessToken: authResponse.accessToken,
-        refreshToken: authResponse.refreshToken,
-      );
+      await _localDataSource.saveToken(authResponse.accessToken);
       await _localDataSource.saveUser(authResponse.user);
       return Success(authResponse.user);
     } on AppException catch (e) {
@@ -53,6 +64,11 @@ class AuthRepositoryImpl implements AuthRepository {
       final token = await _localDataSource.getAccessToken();
       if (token == null || token.isEmpty) {
         return const Success(null);
+      }
+
+      final cached = _localDataSource.getCachedUser();
+      if (AppConfig.useMockData && cached != null) {
+        return Success(cached);
       }
 
       if (await _networkInfo.isConnected) {

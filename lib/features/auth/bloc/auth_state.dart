@@ -1,5 +1,7 @@
 import 'package:equatable/equatable.dart';
 
+import '../../../core/error/failures.dart';
+
 import '../models/user_model.dart';
 
 sealed class AuthState extends Equatable {
@@ -17,6 +19,15 @@ final class AuthLoading extends AuthState {
   const AuthLoading();
 }
 
+final class AuthOtpSent extends AuthState {
+  const AuthOtpSent(this.mobile);
+
+  final String mobile;
+
+  @override
+  List<Object?> get props => [mobile];
+}
+
 final class AuthAuthenticated extends AuthState {
   const AuthAuthenticated(this.user);
 
@@ -31,10 +42,10 @@ final class AuthUnauthenticated extends AuthState {
 }
 
 final class AuthFailure extends AuthState {
-  const AuthFailure(this.message);
+  const AuthFailure(this.failure);
 
-  final String message;
+  final Failure failure;
 
   @override
-  List<Object?> get props => [message];
+  List<Object?> get props => [failure];
 }

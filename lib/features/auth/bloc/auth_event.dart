@@ -12,15 +12,25 @@ final class AuthCheckRequested extends AuthEvent {
   const AuthCheckRequested();
 }
 
-/// Dispatched when the user submits the login form.
-final class AuthLoginSubmitted extends AuthEvent {
-  const AuthLoginSubmitted({required this.email, required this.password});
+/// Dispatched to send (or resend) an OTP to [mobile].
+final class AuthOtpRequested extends AuthEvent {
+  const AuthOtpRequested(this.mobile);
 
-  final String email;
-  final String password;
+  final String mobile;
 
   @override
-  List<Object?> get props => [email, password];
+  List<Object?> get props => [mobile];
+}
+
+/// Dispatched when the user submits the OTP.
+final class AuthOtpSubmitted extends AuthEvent {
+  const AuthOtpSubmitted({required this.mobile, required this.otp});
+
+  final String mobile;
+  final String otp;
+
+  @override
+  List<Object?> get props => [mobile, otp];
 }
 
 /// Dispatched when the user triggers sign-out.

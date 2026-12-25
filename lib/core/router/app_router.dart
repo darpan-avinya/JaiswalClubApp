@@ -1,64 +1,309 @@
 import 'dart:async';
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../features/auth/bloc/auth_bloc.dart';
 import '../../features/auth/bloc/auth_state.dart';
 import '../../features/auth/screens/login_screen.dart';
 import '../../features/auth/screens/splash_screen.dart';
+import '../../features/auth/widgets/logout_button.dart';
 import '../../features/dashboard/bloc/dashboard_bloc.dart';
 import '../../features/dashboard/screens/dashboard_screen.dart';
+import '../../features/home/bloc/guest_home_cubit.dart';
+import '../../features/home/screens/guest_home_screen.dart';
+import '../../features/language/screens/language_screen.dart';
+import '../../features/placeholder/screens/placeholder_screen.dart';
+import '../../features/shell/tab_shell.dart';
+import '../../features/startup/bloc/startup_cubit.dart';
+import '../../l10n/app_localizations.dart';
+import '../../shared/widgets/back_to_home_scope.dart';
+import '../access/access.dart';
 import '../di/injection_container.dart';
+import '../localization/locale_cubit.dart';
+import 'pending_screens.dart';
 import 'route_names.dart';
 
 /// Centralized GoRouter configuration driven by [AuthBloc] state.
 abstract final class AppRouter {
-  static GoRouter createRouter(AuthBloc authBloc) {
+  static GoRouter createRouter(
+    AuthBloc authBloc,
+    LocaleCubit localeCubit,
+    StartupCubit startup,
+  ) {
     return GoRouter(
       initialLocation: RouteNames.splash,
-      refreshListenable: _GoRouterRefreshStream(authBloc.stream),
-      redirect: (context, state) {
-        final authState = authBloc.state;
-        final location = state.matchedLocation;
-        final isSplash = location == RouteNames.splash;
-        final isLogin = location == RouteNames.login;
-
-        if (authState is AuthAuthenticated) {
-          return (isSplash || isLogin) ? RouteNames.dashboard : null;
-        }
-
-        if (authState is AuthUnauthenticated) {
-          return isLogin ? null : RouteNames.login;
-        }
-
-        if (authState is AuthFailure) {
-          return isSplash ? RouteNames.login : null;
-        }
-
-        return null;
-      },
+      refreshListenable: Listenable.merge([
+        _GoRouterRefreshStream(authBloc.stream),
+        _GoRouterRefreshStream(startup.stream),
+      ]),
+      redirect: (context, state) => redirectFor(
+        authBloc.state,
+        hasLanguage: localeCubit.state != null,
+        location: state.matchedLocation,
+        appReady: startup.state == StartupStatus.ready,
+      ),
       routes: [
         GoRoute(
           path: RouteNames.splash,
-          name: RouteNames.splashName,
-          builder: (context, state) => const SplashScreen(),
+          builder: (context, state) => BlocBuilder<StartupCubit, StartupStatus>(
+            bloc: startup,
+            builder: (context, status) => SplashScreen(
+              updateRequired: status == StartupStatus.updateRequired,
+            ),
+          ),
+        ),
+        GoRoute(
+          path: RouteNames.language,
+          builder: (context, state) => const LanguageScreen(),
         ),
         GoRoute(
           path: RouteNames.login,
-          name: RouteNames.loginName,
           builder: (context, state) => const LoginScreen(),
         ),
-        GoRoute(
-          path: RouteNames.dashboard,
-          name: RouteNames.dashboardName,
-          builder: (context, state) => BlocProvider<DashboardBloc>(
-            create: (_) => sl<DashboardBloc>(),
-            child: const DashboardScreen(),
+        _guestShell(),
+        _memberShell(),
+        for (final screen in pendingScreens)
+          GoRoute(
+            path: screen.path,
+            builder: (context, state) => PlaceholderScreen(
+              title: screen.module(AppLocalizations.of(context)),
+              subtitle: screen.name(AppLocalizations.of(context)),
+            ),
           ),
+      ],
+    );
+  }
+
+  /// Returns where to go instead of [location], or `null` to stay.
+  @visibleForTesting
+  static String? redirectFor(
+    AuthState auth, {
+    required bool hasLanguage,
+    required String location,
+    bool appReady = true,
+  }) {
+    final atSplash = location == RouteNames.splash;
+    // Version check still running, or this version is no longer accepted.
+    if (!appReady) return atSplash ? null : RouteNames.splash;
+    // Stay on the splash screen until the saved session has been checked.
+    if (auth is AuthInitial || (auth is AuthLoading && atSplash)) {
+      return atSplash ? null : RouteNames.splash;
+    }
+    // A sign-in or sign-out is in progress; decide when it finishes.
+    if (auth is AuthLoading) return null;
+
+    final user = auth is AuthAuthenticated ? auth.user : null;
+    final home = switch (user) {
+      null => RouteNames.guestHome,
+      _ when Access.member.allows(user) => RouteNames.memberHome,
+      _ => RouteNames.matrimony,
+    };
+
+    if (atSplash) return hasLanguage ? home : RouteNames.language;
+    if (location == RouteNames.login) return user == null ? null : home;
+    if (accessFor(location).allows(user)) return null;
+    return user == null ? RouteNames.login : home;
+  }
+
+  @visibleForTesting
+  static Access accessFor(String location) {
+    const tabs = {
+      RouteNames.memberHome: Access.member,
+      RouteNames.matrimony: Access.matrimony,
+      RouteNames.memberEvents: Access.member,
+      RouteNames.menu: Access.matrimony,
+    };
+    for (final screen in pendingScreens) {
+      if (screen.path == location) return screen.access;
+    }
+    return tabs[location] ?? Access.public;
+  }
+
+  static StatefulShellRoute _guestShell() {
+    return StatefulShellRoute.indexedStack(
+      builder: (context, state, shell) {
+        final l = AppLocalizations.of(context);
+        return _GuestShell(shell: shell, l10n: l);
+      },
+      branches: [
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: RouteNames.guestHome,
+              builder: (context, state) => BlocProvider<GuestHomeCubit>(
+                // A new language means new content from the server.
+                key: ValueKey(Localizations.localeOf(context)),
+                create: (_) => sl<GuestHomeCubit>()..load(),
+                child: const GuestHomeScreen(),
+              ),
+            ),
+          ],
+        ),
+        _tab(RouteNames.guestNotices, (l) => l.navNotices, ['/notices/detail']),
+        _tab(RouteNames.guestGallery, (l) => l.navGallery, ['/gallery/photos']),
+        _tab(RouteNames.guestEvents, (l) => l.navEvents, [
+          '/events/filter',
+          '/events/detail',
+          '/events/photos',
+        ]),
+      ],
+    );
+  }
+
+  static StatefulShellRoute _memberShell() {
+    return StatefulShellRoute.indexedStack(
+      builder: (context, state, shell) {
+        final l = AppLocalizations.of(context);
+        final auth = context.watch<AuthBloc>().state;
+        final nonMember =
+            auth is AuthAuthenticated && !Access.member.allows(auth.user);
+        return TabShell(
+          shell: shell,
+          homeIndex: nonMember ? 1 : 0,
+          destinations: [
+            NavigationDestination(
+              icon: const Icon(Icons.home_outlined),
+              label: l.navHome,
+            ),
+            NavigationDestination(
+              icon: const Icon(Icons.favorite_outline),
+              label: l.navMatrimony,
+            ),
+            NavigationDestination(
+              icon: const Icon(Icons.event_outlined),
+              label: l.navEvents,
+            ),
+            NavigationDestination(
+              icon: const Icon(Icons.menu),
+              label: l.navMenu,
+            ),
+          ],
+        );
+      },
+      branches: [
+        // Temporary: the old dashboard stands in until Member Home is built.
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: RouteNames.memberHome,
+              builder: (context, state) => BlocProvider<DashboardBloc>(
+                create: (_) => sl<DashboardBloc>(),
+                child: const DashboardScreen(),
+              ),
+            ),
+          ],
+        ),
+        _tab(RouteNames.matrimony, (l) => l.navMatrimony, [
+          for (final s in pendingScreens)
+            if (s.path.startsWith('/matrimony/')) s.path,
+        ]),
+        _tab(RouteNames.memberEvents, (l) => l.navEvents, [
+          '/events/detail',
+          '/my-events/rsvp',
+          '/my-events/feedback',
+          '/my-events/week',
+        ]),
+        _tab(RouteNames.menu, (l) => l.navMenu, [
+          '/profile',
+          '/directory',
+          '/notifications',
+          '/donation',
+          '/feedback',
+          '/benefits',
+          '/reports',
+          '/campaigns',
+          '/settings',
+          '/settings/delete-account',
+          RouteNames.language,
+        ], logout: true),
+      ],
+    );
+  }
+
+  /// Label of a link to [path]. Menu entries use the module name.
+  static String _linkLabel(AppLocalizations l, String path) {
+    return switch (path) {
+      RouteNames.language => l.language,
+      '/profile' => l.profile,
+      '/directory' => l.moduleDirectory,
+      '/notifications' => l.moduleNotifications,
+      '/donation' => l.moduleDonation,
+      '/feedback' => l.moduleFeedback,
+      '/benefits' => l.moduleBenefits,
+      '/reports' => l.moduleReports,
+      '/campaigns' => l.moduleCampaigns,
+      _ => pendingScreens.firstWhere((s) => s.path == path).name(l),
+    };
+  }
+
+  static StatefulShellBranch _tab(
+    String path,
+    String Function(AppLocalizations) title,
+    List<String> paths, {
+    bool logout = false,
+  }) {
+    return StatefulShellBranch(
+      routes: [
+        GoRoute(
+          path: path,
+          builder: (context, state) {
+            final l = AppLocalizations.of(context);
+            return PlaceholderScreen(
+              title: title(l),
+              links: {for (final p in paths) _linkLabel(l, p): p},
+              actions: [if (logout) const LogoutButton()],
+            );
+          },
         ),
       ],
+    );
+  }
+}
+
+/// Guest tabs plus a Login entry, which opens the login screen on top.
+class _GuestShell extends StatelessWidget {
+  const _GuestShell({required this.shell, required this.l10n});
+
+  final StatefulNavigationShell shell;
+  final AppLocalizations l10n;
+
+  @override
+  Widget build(BuildContext context) {
+    return BackToHomeScope(
+      shell: shell,
+      child: Scaffold(
+        body: shell,
+        bottomNavigationBar: NavigationBar(
+          selectedIndex: shell.currentIndex,
+          destinations: [
+            NavigationDestination(
+              icon: const Icon(Icons.home_outlined),
+              label: l10n.navHome,
+            ),
+            NavigationDestination(
+              icon: const Icon(Icons.campaign_outlined),
+              label: l10n.navNotices,
+            ),
+            NavigationDestination(
+              icon: const Icon(Icons.photo_library_outlined),
+              label: l10n.navGallery,
+            ),
+            NavigationDestination(
+              icon: const Icon(Icons.event_outlined),
+              label: l10n.navEvents,
+            ),
+            NavigationDestination(
+              icon: const Icon(Icons.login),
+              label: l10n.navLogin,
+            ),
+          ],
+          onDestinationSelected: (i) => i == 4
+              ? context.push(RouteNames.login)
+              : shell.goBranch(i, initialLocation: i == shell.currentIndex),
+        ),
+      ),
     );
   }
 }

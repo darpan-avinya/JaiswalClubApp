@@ -1,17 +1,21 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../l10n/app_localizations.dart';
+
 /// Reusable error state view with an optional retry action.
 class AppErrorView extends StatelessWidget {
   const AppErrorView({
     super.key,
     required this.message,
     this.onRetry,
-    this.retryLabel = 'Retry',
+    this.retryLabel,
   });
 
   final String message;
   final VoidCallback? onRetry;
-  final String retryLabel;
+
+  /// Defaults to the translated "Retry".
+  final String? retryLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -40,7 +44,7 @@ class AppErrorView extends StatelessWidget {
               OutlinedButton.icon(
                 onPressed: onRetry,
                 icon: const Icon(Icons.refresh_rounded),
-                label: Text(retryLabel),
+                label: Text(retryLabel ?? AppLocalizations.of(context).retry),
               ),
             ],
           ],

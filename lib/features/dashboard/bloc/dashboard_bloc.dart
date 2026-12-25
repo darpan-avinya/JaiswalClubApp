@@ -24,7 +24,7 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
       case Success(data: final data):
         emit(DashboardLoaded(data));
       case ErrorResult(failure: final failure):
-        emit(DashboardFailure(failure.message));
+        emit(DashboardFailure(failure));
     }
   }
 }

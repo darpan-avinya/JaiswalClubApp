@@ -1,0 +1,189 @@
+import 'dart:convert';
+import 'dart:typed_data';
+
+import 'package:dio/dio.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import 'package:jaiswal_club/core/error/exceptions.dart';
+import 'package:jaiswal_club/core/network/auth_interceptor.dart';
+import 'package:jaiswal_club/core/network/dio_client.dart';
+import 'package:jaiswal_club/core/network/session_renewer.dart';
+import 'package:jaiswal_club/core/storage/secure_storage_service.dart';
+import 'package:jaiswal_club/features/auth/models/user_model.dart';
+import 'package:jaiswal_club/features/auth/repository/auth_remote_data_source.dart';
+import 'package:jaiswal_club/features/home/models/guest_home_model.dart';
+
+/// Answers requests from [reply] instead of the network.
+class _Server implements HttpClientAdapter {
+  _Server(this.reply);
+
+  final (int, Map<String, dynamic>) Function(RequestOptions) reply;
+  final requests = <RequestOptions>[];
+
+  @override
+  Future<ResponseBody> fetch(
+    RequestOptions options,
+    Stream<Uint8List>? requestStream,
+    Future<void>? cancelFuture,
+  ) async {
+    requests.add(options);
+    final (status, body) = reply(options);
+    return ResponseBody.fromString(
+      jsonEncode(body),
+      status,
+      headers: {
+        Headers.contentTypeHeader: [Headers.jsonContentType],
+      },
+    );
+  }
+
+  @override
+  void close({bool force = false}) {}
+}
+
+(int, Map<String, dynamic>) ok(Object? data) =>
+    (200, {'success': true, 'message': 'Success', 'data': data});
+(int, Map<String, dynamic>) fail(int status, String code) =>
+    (status, {'success': false, 'code': code, 'message': 'English text'});
+
+void main() {
+  const storage = SecureStorageService(FlutterSecureStorage());
+  var expired = 0;
+
+  setUp(() {
+    expired = 0;
+    FlutterSecureStorage.setMockInitialValues({'access_token': 'old'});
+  });
+
+  DioClient client(_Server server, {Future<String?> Function()? renew}) =>
+      DioClient(
+        adapter: server,
+        authInterceptor: AuthInterceptor(
+          secureStorage: storage,
+          renewToken: renew ?? () async => null,
+          onUnauthorized: () => expired++,
+        ),
+      );
+
+  test('returns the data inside the response envelope', () async {
+    final server = _Server((_) => ok({'a': 1}));
+    final response = await client(server).get<Map<String, dynamic>>('/x');
+    expect(response.data, {'a': 1});
+    expect(server.requests.single.headers['Authorization'], 'Bearer old');
+  });
+
+  test('keeps the error code of the API', () async {
+    final server = _Server((_) => fail(429, 'TOO_MANY_REQUESTS'));
+    await expectLater(
+      client(server).get<void>('/x'),
+      throwsA(
+        isA<ServerException>().having(
+          (e) => e.code,
+          'code',
+          'TOO_MANY_REQUESTS',
+        ),
+      ),
+    );
+  });
+
+  test('a rejected token is renewed once and the request repeated', () async {
+    final server = _Server(
+      (r) => r.headers['Authorization'] == 'Bearer new'
+          ? ok({'a': 2})
+          : fail(401, 'UNAUTHORIZED'),
+    );
+    final dio = client(
+      server,
+      renew: () async {
+        await storage.saveAccessToken('new');
+        return 'new';
+      },
+    );
+    final response = await dio.get<Map<String, dynamic>>('/x');
+    expect(response.data, {'a': 2});
+    expect(expired, 0);
+  });
+
+  test('signs out only when the token cannot be renewed', () async {
+    final server = _Server((_) => fail(401, 'UNAUTHORIZED'));
+    await expectLater(
+      client(server).get<void>('/x'),
+      throwsA(isA<UnauthorizedException>()),
+    );
+    expect(expired, 1);
+    expect(await storage.getAccessToken(), isNull);
+  });
+
+  test('wrong OTP or unknown path does not sign out', () async {
+    final otp = _Server((_) => fail(401, 'OTP_INVALID'));
+    await expectLater(client(otp).post<void>('/x'), throwsException);
+    final path = _Server((_) => fail(401, 'UNAUTHORIZED'));
+    await expectLater(
+      client(path, renew: () async => 'new').get<void>('/nope'),
+      throwsException,
+    );
+    expect(path.requests, hasLength(2));
+    expect(expired, 0);
+    expect(await storage.getAccessToken(), 'old');
+  });
+
+  test('renewal sends the saved phone and the same device id', () async {
+    final server = _Server((_) => ok({'isNewDevice': false, 'token': 't2'}));
+    final renewer = SessionRenewer(
+      secureStorage: storage,
+      phone: () => '9876543210',
+      dio: Dio()..httpClientAdapter = server,
+    );
+    expect(await renewer.renew(), 't2');
+    final id = await storage.getDeviceId();
+    expect(id.length, 36);
+    expect(server.requests.single.data, {
+      'phone': '9876543210',
+      'deviceId': id,
+    });
+  });
+
+  test('send OTP reports an unregistered number', () async {
+    final server = _Server((_) => fail(404, 'NOT_FOUND'));
+    final source = AuthRemoteDataSourceImpl(client(server), storage);
+    await expectLater(
+      source.sendOtp('9876543210'),
+      throwsA(
+        isA<ServerException>().having((e) => e.code, 'code', 'NOT_REGISTERED'),
+      ),
+    );
+    expect(server.requests.single.data, {
+      'phone': '9876543210',
+      'purpose': 'login',
+    });
+  });
+
+  test('reads the user and home shapes of the API guide', () {
+    final user = UserModel.fromJson({
+      '_id': '3',
+      'userType': 'member',
+      'name': 'Ravi Jaiswal',
+      'phone': '9876500000',
+      'status': 'pending',
+    });
+    expect(user.id, '3');
+    expect(user.mobile, '9876500000');
+    expect(user.type, UserType.member);
+    expect(UserModel.fromJson(user.toJson()), user);
+
+    final home = GuestHomeModel.fromJson({
+      'banners': [
+        {
+          'title': 'Annual Function',
+          'image': {'url': '/api/v1/files/1'},
+        },
+      ],
+      'notices': [
+        {'title': 'General Meeting', 'publishedAt': '2026-12-25T09:11:50.99Z'},
+      ],
+    });
+    expect(home.banners.single.imageUrl, endsWith('/api/v1/files/1'));
+    expect(home.latestNotice?.title, 'General Meeting');
+  });
+}

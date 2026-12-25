@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 import '../constants/app_constants.dart';
@@ -25,36 +27,34 @@ class SecureStorageService {
     }
   }
 
-  Future<void> saveRefreshToken(String token) async {
+  /// Random id of this installation. The server signs a known device in without
+  /// an OTP, so it is as secret as a password and is never derived from the
+  /// phone.
+  Future<String> getDeviceId() async {
     try {
-      await _storage.write(key: AppConstants.refreshTokenKey, value: token);
+      final saved = await _storage.read(key: AppConstants.deviceIdKey);
+      if (saved != null) return saved;
+      final id = _uuid();
+      await _storage.write(key: AppConstants.deviceIdKey, value: id);
+      return id;
     } catch (e) {
-      throw CacheException(message: 'Failed to save refresh token: $e');
+      throw CacheException(message: 'Failed to access device id: $e');
     }
   }
 
-  Future<String?> getRefreshToken() async {
-    try {
-      return await _storage.read(key: AppConstants.refreshTokenKey);
-    } catch (e) {
-      throw CacheException(message: 'Failed to read refresh token: $e');
-    }
-  }
-
-  Future<void> saveTokens({
-    required String accessToken,
-    String? refreshToken,
-  }) async {
-    await saveAccessToken(accessToken);
-    if (refreshToken != null) {
-      await saveRefreshToken(refreshToken);
-    }
+  static String _uuid() {
+    final random = Random.secure();
+    final b = List<int>.generate(16, (_) => random.nextInt(256));
+    b[6] = (b[6] & 0x0f) | 0x40; // version 4
+    b[8] = (b[8] & 0x3f) | 0x80; // variant
+    final h = b.map((x) => x.toRadixString(16).padLeft(2, '0')).join();
+    return '${h.substring(0, 8)}-${h.substring(8, 12)}-'
+        '${h.substring(12, 16)}-${h.substring(16, 20)}-${h.substring(20)}';
   }
 
   Future<void> clearTokens() async {
     try {
       await _storage.delete(key: AppConstants.accessTokenKey);
-      await _storage.delete(key: AppConstants.refreshTokenKey);
     } catch (e) {
       throw CacheException(message: 'Failed to clear tokens: $e');
     }

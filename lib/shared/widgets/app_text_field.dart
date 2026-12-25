@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Reusable Material 3 text form field.
@@ -15,6 +16,9 @@ class AppTextField extends StatelessWidget {
     this.validator,
     this.onFieldSubmitted,
     this.enabled = true,
+    this.inputFormatters,
+    this.prefixText,
+    this.autofocus = false,
   });
 
   final TextEditingController controller;
@@ -28,6 +32,9 @@ class AppTextField extends StatelessWidget {
   final String? Function(String?)? validator;
   final ValueChanged<String>? onFieldSubmitted;
   final bool enabled;
+  final List<TextInputFormatter>? inputFormatters;
+  final String? prefixText;
+  final bool autofocus;
 
   @override
   Widget build(BuildContext context) {
@@ -39,9 +46,12 @@ class AppTextField extends StatelessWidget {
       validator: validator,
       onFieldSubmitted: onFieldSubmitted,
       enabled: enabled,
+      inputFormatters: inputFormatters,
+      autofocus: autofocus,
       decoration: InputDecoration(
         labelText: label,
         hintText: hintText,
+        prefixText: prefixText,
         prefixIcon: prefixIcon != null ? Icon(prefixIcon) : null,
         suffixIcon: suffixIcon,
       ),

@@ -2,12 +2,14 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
-import 'core/constants/app_constants.dart';
 import 'core/di/injection_container.dart';
+import 'core/localization/locale_cubit.dart';
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
 import 'features/auth/bloc/auth_bloc.dart';
 import 'features/auth/bloc/auth_event.dart';
+import 'features/startup/bloc/startup_cubit.dart';
+import 'l10n/app_localizations.dart';
 
 /// Root application widget configuring theme, routing, and global BLoCs.
 class JaiswalClubApp extends StatefulWidget {
@@ -19,32 +21,46 @@ class JaiswalClubApp extends StatefulWidget {
 
 class _JaiswalClubAppState extends State<JaiswalClubApp> {
   late final AuthBloc _authBloc;
+  late final StartupCubit _startup;
   late final GoRouter _router;
 
   @override
   void initState() {
     super.initState();
     _authBloc = sl<AuthBloc>()..add(const AuthCheckRequested());
-    _router = AppRouter.createRouter(_authBloc);
+    _startup = sl<StartupCubit>()..check();
+    _router = AppRouter.createRouter(_authBloc, sl<LocaleCubit>(), _startup);
   }
 
   @override
   void dispose() {
     _router.dispose();
+    _startup.close();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider<AuthBloc>.value(
-      value: _authBloc,
-      child: MaterialApp.router(
-        title: AppConstants.appName,
-        debugShowCheckedModeBanner: false,
-        theme: AppTheme.light,
-        darkTheme: AppTheme.dark,
-        themeMode: ThemeMode.system,
-        routerConfig: _router,
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider<AuthBloc>.value(value: _authBloc),
+        BlocProvider<LocaleCubit>.value(value: sl<LocaleCubit>()),
+      ],
+      child: BlocBuilder<LocaleCubit, Locale?>(
+        builder: (context, locale) => MaterialApp.router(
+          onGenerateTitle: (context) => AppLocalizations.of(context).appName,
+          debugShowCheckedModeBanner: false,
+          theme: AppTheme.light,
+          // The approved design is light only; no dark mode was proposed.
+          themeMode: ThemeMode.light,
+          locale: locale,
+          supportedLocales: AppLocalizations.supportedLocales,
+          localizationsDelegates: const [
+            AppLocalizations.delegate,
+            ...GlobalMaterialLocalizations.delegates,
+          ],
+          routerConfig: _router,
+        ),
       ),
     );
   }

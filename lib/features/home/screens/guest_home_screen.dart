@@ -7,7 +7,7 @@ import '../../../core/localization/failure_message.dart';
 import '../../../core/router/route_names.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../shared/widgets/app_error_view.dart';
-import '../../../shared/widgets/app_loading_indicator.dart';
+import '../../../shared/widgets/app_shimmer.dart';
 import '../bloc/guest_home_cubit.dart';
 import '../models/guest_home_model.dart';
 import '../widgets/banner_slider.dart';
@@ -47,9 +47,9 @@ class GuestHomeScreen extends StatelessWidget {
             // Only the server content waits; shortcuts always work.
             BlocBuilder<GuestHomeCubit, GuestHomeState>(
               builder: (context, state) => switch (state) {
-                GuestHomeLoading() => const SizedBox(
-                  height: 140,
-                  child: AppLoadingIndicator(),
+                GuestHomeLoading() => AppShimmer(
+                  height: BannerSlider.heightOf(context),
+                  borderRadius: BannerSlider.radius,
                 ),
                 GuestHomeFailure(:final failure) => AppErrorView(
                   message: failureMessage(l10n, failure),

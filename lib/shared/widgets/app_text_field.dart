@@ -1,6 +1,8 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'app_field_frame.dart';
+
 /// Reusable Material 3 text form field.
 class AppTextField extends StatelessWidget {
   const AppTextField({
@@ -19,6 +21,8 @@ class AppTextField extends StatelessWidget {
     this.inputFormatters,
     this.prefixText,
     this.autofocus = false,
+    this.maxLines = 1,
+    this.isRequired = false,
   });
 
   final TextEditingController controller;
@@ -35,25 +39,33 @@ class AppTextField extends StatelessWidget {
   final List<TextInputFormatter>? inputFormatters;
   final String? prefixText;
   final bool autofocus;
+  final int maxLines;
+
+  /// Marks the label; checking the value is up to [validator].
+  final bool isRequired;
 
   @override
   Widget build(BuildContext context) {
-    return TextFormField(
-      controller: controller,
-      obscureText: obscureText,
-      keyboardType: keyboardType,
-      textInputAction: textInputAction,
-      validator: validator,
-      onFieldSubmitted: onFieldSubmitted,
-      enabled: enabled,
-      inputFormatters: inputFormatters,
-      autofocus: autofocus,
-      decoration: InputDecoration(
-        labelText: label,
-        hintText: hintText,
-        prefixText: prefixText,
-        prefixIcon: prefixIcon != null ? Icon(prefixIcon) : null,
-        suffixIcon: suffixIcon,
+    return AppFieldFrame(
+      label: label,
+      isRequired: isRequired,
+      child: TextFormField(
+        controller: controller,
+        obscureText: obscureText,
+        keyboardType: keyboardType,
+        textInputAction: textInputAction,
+        validator: validator,
+        onFieldSubmitted: onFieldSubmitted,
+        enabled: enabled,
+        inputFormatters: inputFormatters,
+        autofocus: autofocus,
+        maxLines: maxLines,
+        decoration: InputDecoration(
+          hintText: hintText,
+          prefixText: prefixText,
+          prefixIcon: prefixIcon != null ? Icon(prefixIcon) : null,
+          suffixIcon: suffixIcon,
+        ),
       ),
     );
   }

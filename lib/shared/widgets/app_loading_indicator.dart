@@ -1,6 +1,25 @@
+import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Centered loading indicator with an optional status message.
+/// The one loader of the app, also used inside buttons and fields.
+class AppLoader extends StatelessWidget {
+  const AppLoader({super.key, this.size = 48, this.color});
+
+  final double size;
+
+  /// The theme's primary colour unless given.
+  final Color? color;
+
+  @override
+  Widget build(BuildContext context) {
+    return LoadingAnimationWidget.staggeredDotsWave(
+      color: color ?? Theme.of(context).colorScheme.primary,
+      size: size,
+    );
+  }
+}
+
+/// Centered loader with an optional status message.
 class AppLoadingIndicator extends StatelessWidget {
   const AppLoadingIndicator({super.key, this.message});
 
@@ -12,7 +31,7 @@ class AppLoadingIndicator extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const CircularProgressIndicator(),
+          const AppLoader(),
           if (message != null) ...[
             const SizedBox(height: 16),
             Text(

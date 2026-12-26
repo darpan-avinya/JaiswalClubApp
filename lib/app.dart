@@ -8,6 +8,7 @@ import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
 import 'features/auth/bloc/auth_bloc.dart';
 import 'features/auth/bloc/auth_event.dart';
+import 'features/auth/bloc/auth_state.dart';
 import 'features/startup/bloc/startup_cubit.dart';
 import 'l10n/app_localizations.dart';
 
@@ -39,6 +40,11 @@ class _JaiswalClubAppState extends State<JaiswalClubApp> {
     super.dispose();
   }
 
+  void _sendLanguage() {
+    final code = sl<LocaleCubit>().state?.languageCode;
+    if (code != null) _authBloc.add(AuthLanguageChanged(code));
+  }
+
   @override
   Widget build(BuildContext context) {
     return MultiBlocProvider(
@@ -46,20 +52,36 @@ class _JaiswalClubAppState extends State<JaiswalClubApp> {
         BlocProvider<AuthBloc>.value(value: _authBloc),
         BlocProvider<LocaleCubit>.value(value: sl<LocaleCubit>()),
       ],
-      child: BlocBuilder<LocaleCubit, Locale?>(
-        builder: (context, locale) => MaterialApp.router(
-          onGenerateTitle: (context) => AppLocalizations.of(context).appName,
-          debugShowCheckedModeBanner: false,
-          theme: AppTheme.light,
-          // The approved design is light only; no dark mode was proposed.
-          themeMode: ThemeMode.light,
-          locale: locale,
-          supportedLocales: AppLocalizations.supportedLocales,
-          localizationsDelegates: const [
-            AppLocalizations.delegate,
-            ...GlobalMaterialLocalizations.delegates,
-          ],
-          routerConfig: _router,
+      child: MultiBlocListener(
+        // The server needs the language of a signed-in user for notifications:
+        // sent after sign-in, at app start and when it is changed.
+        listeners: [
+          BlocListener<AuthBloc, AuthState>(
+            listenWhen: (previous, current) =>
+                previous is! AuthAuthenticated && current is AuthAuthenticated,
+            listener: (context, _) => _sendLanguage(),
+          ),
+          BlocListener<LocaleCubit, Locale?>(
+            listener: (context, _) {
+              if (_authBloc.state is AuthAuthenticated) _sendLanguage();
+            },
+          ),
+        ],
+        child: BlocBuilder<LocaleCubit, Locale?>(
+          builder: (context, locale) => MaterialApp.router(
+            onGenerateTitle: (context) => AppLocalizations.of(context).appName,
+            debugShowCheckedModeBanner: false,
+            theme: AppTheme.light,
+            // The approved design is light only; no dark mode was proposed.
+            themeMode: ThemeMode.light,
+            locale: locale,
+            supportedLocales: AppLocalizations.supportedLocales,
+            localizationsDelegates: const [
+              AppLocalizations.delegate,
+              ...GlobalMaterialLocalizations.delegates,
+            ],
+            routerConfig: _router,
+          ),
         ),
       ),
     );

@@ -1,9 +1,11 @@
-import '../../../core/config/app_config.dart';
 import '../../../core/error/exceptions.dart';
 import '../../../core/error/failures.dart';
 import '../../../core/error/result.dart';
 import '../../../core/network/network_info.dart';
+import '../../profile/models/profile_form_data.dart';
+import '../models/auth_response_model.dart';
 import '../models/login_request_model.dart';
+import '../models/otp_info.dart';
 import '../models/user_model.dart';
 import 'auth_local_data_source.dart';
 import 'auth_remote_data_source.dart';
@@ -21,41 +23,52 @@ class AuthRepositoryImpl implements AuthRepository {
   final NetworkInfo _networkInfo;
 
   @override
-  Future<Result<void>> sendOtp(String mobile) async {
+  Future<Result<OtpInfo>> sendOtp(String mobile) =>
+      _online(() => _remoteDataSource.sendOtp(mobile));
+
+  @override
+  Future<Result<UserModel?>> verifyOtp({
+    required String mobile,
+    required String otp,
+    String purpose = OtpInfo.login,
+  }) => _online(() async {
+    final session = await _remoteDataSource.verifyOtp(
+      LoginRequestModel(mobile: mobile, otp: otp, purpose: purpose),
+    );
+    return session == null ? null : _keep(session);
+  });
+
+  @override
+  Future<Result<UserModel>> register({
+    required String mobile,
+    required ProfileFormData data,
+  }) => _online(
+    () async => _keep(await _remoteDataSource.register(mobile, data)),
+  );
+
+  @override
+  Future<Result<void>> setLanguage(String code) =>
+      _online(() => _remoteDataSource.setLanguage(code));
+
+  Future<Result<T>> _online<T>(Future<T> Function() action) async {
     if (!await _networkInfo.isConnected) {
       return const ErrorResult(NetworkFailure(message: ''));
     }
     try {
-      await _remoteDataSource.sendOtp(mobile);
-      return const Success(null);
+      return Success(await action());
     } on AppException catch (e) {
       return ErrorResult(Failure.fromException(e));
     }
   }
 
-  @override
-  Future<Result<UserModel>> verifyOtp({
-    required String mobile,
-    required String otp,
-  }) async {
-    if (!await _networkInfo.isConnected) {
-      return const ErrorResult(
-        NetworkFailure(
-          message: 'No internet connection. Please check your network.',
-        ),
-      );
+  Future<UserModel> _keep(AuthResponseModel session) async {
+    final refreshToken = session.refreshToken;
+    if (refreshToken != null) {
+      await _localDataSource.saveRefreshToken(refreshToken);
     }
-
-    try {
-      final authResponse = await _remoteDataSource.login(
-        LoginRequestModel(mobile: mobile, otp: otp),
-      );
-      await _localDataSource.saveToken(authResponse.accessToken);
-      await _localDataSource.saveUser(authResponse.user);
-      return Success(authResponse.user);
-    } on AppException catch (e) {
-      return ErrorResult(Failure.fromException(e));
-    }
+    await _localDataSource.saveToken(session.accessToken);
+    await _localDataSource.saveUser(session.user);
+    return session.user;
   }
 
   @override
@@ -64,11 +77,6 @@ class AuthRepositoryImpl implements AuthRepository {
       final token = await _localDataSource.getAccessToken();
       if (token == null || token.isEmpty) {
         return const Success(null);
-      }
-
-      final cached = _localDataSource.getCachedUser();
-      if (AppConfig.useMockData && cached != null) {
-        return Success(cached);
       }
 
       if (await _networkInfo.isConnected) {

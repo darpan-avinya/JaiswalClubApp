@@ -873,6 +873,336 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Are you sure you want to logout?'**
   String get logoutConfirmMessage;
+
+  /// No description provided for @motto.
+  ///
+  /// In en, this message translates to:
+  /// **'Unity · Equality · Culture'**
+  String get motto;
+
+  /// No description provided for @enterMobileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter mobile number'**
+  String get enterMobileTitle;
+
+  /// No description provided for @otpOnWhatsApp.
+  ///
+  /// In en, this message translates to:
+  /// **'We will send a 4 digit OTP on WhatsApp'**
+  String get otpOnWhatsApp;
+
+  /// No description provided for @continueAsGuest.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue as Guest'**
+  String get continueAsGuest;
+
+  /// No description provided for @enterOtpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter OTP'**
+  String get enterOtpTitle;
+
+  /// No description provided for @otpAlsoEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Also sent to {email}'**
+  String otpAlsoEmail(String email);
+
+  /// No description provided for @back.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get back;
+
+  /// No description provided for @firstName.
+  ///
+  /// In en, this message translates to:
+  /// **'First name'**
+  String get firstName;
+
+  /// No description provided for @surname.
+  ///
+  /// In en, this message translates to:
+  /// **'Surname'**
+  String get surname;
+
+  /// No description provided for @email.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get email;
+
+  /// No description provided for @dateOfBirth.
+  ///
+  /// In en, this message translates to:
+  /// **'Date of birth'**
+  String get dateOfBirth;
+
+  /// No description provided for @gender.
+  ///
+  /// In en, this message translates to:
+  /// **'Gender'**
+  String get gender;
+
+  /// No description provided for @genderMale.
+  ///
+  /// In en, this message translates to:
+  /// **'Male'**
+  String get genderMale;
+
+  /// No description provided for @genderFemale.
+  ///
+  /// In en, this message translates to:
+  /// **'Female'**
+  String get genderFemale;
+
+  /// No description provided for @genderOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get genderOther;
+
+  /// No description provided for @stateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'State'**
+  String get stateLabel;
+
+  /// No description provided for @cityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'City'**
+  String get cityLabel;
+
+  /// No description provided for @address.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get address;
+
+  /// No description provided for @education.
+  ///
+  /// In en, this message translates to:
+  /// **'Education'**
+  String get education;
+
+  /// No description provided for @profession.
+  ///
+  /// In en, this message translates to:
+  /// **'Profession'**
+  String get profession;
+
+  /// No description provided for @hidePhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide my phone number'**
+  String get hidePhone;
+
+  /// No description provided for @register.
+  ///
+  /// In en, this message translates to:
+  /// **'Register'**
+  String get register;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @requiredField.
+  ///
+  /// In en, this message translates to:
+  /// **'Required'**
+  String get requiredField;
+
+  /// No description provided for @fillRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please fill in the required fields.'**
+  String get fillRequired;
+
+  /// No description provided for @invalidEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email'**
+  String get invalidEmail;
+
+  /// No description provided for @select.
+  ///
+  /// In en, this message translates to:
+  /// **'Select'**
+  String get select;
+
+  /// No description provided for @selectStateFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a state first'**
+  String get selectStateFirst;
+
+  /// No description provided for @noOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'No options available yet'**
+  String get noOptions;
+
+  /// No description provided for @addPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Add photo'**
+  String get addPhoto;
+
+  /// No description provided for @changePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Change photo'**
+  String get changePhoto;
+
+  /// No description provided for @photoNotPicked.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the photo.'**
+  String get photoNotPicked;
+
+  /// No description provided for @registrationDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Registration complete. Waiting for admin approval.'**
+  String get registrationDone;
+
+  /// No description provided for @profileSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile saved'**
+  String get profileSaved;
+
+  /// No description provided for @photoFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Details saved, but the photo could not be uploaded.'**
+  String get photoFailed;
+
+  /// No description provided for @groupLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Group'**
+  String get groupLabel;
+
+  /// No description provided for @groupAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Your group is set automatically.'**
+  String get groupAuto;
+
+  /// No description provided for @groupWomen.
+  ///
+  /// In en, this message translates to:
+  /// **'Women'**
+  String get groupWomen;
+
+  /// No description provided for @groupYouth.
+  ///
+  /// In en, this message translates to:
+  /// **'Youth'**
+  String get groupYouth;
+
+  /// No description provided for @groupElder.
+  ///
+  /// In en, this message translates to:
+  /// **'Elder'**
+  String get groupElder;
+
+  /// No description provided for @statusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for approval'**
+  String get statusPending;
+
+  /// No description provided for @statusActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved member'**
+  String get statusActive;
+
+  /// No description provided for @membershipReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Membership & Receipt'**
+  String get membershipReceipt;
+
+  /// No description provided for @phoneHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden from others'**
+  String get phoneHidden;
+
+  /// No description provided for @developedByName.
+  ///
+  /// In en, this message translates to:
+  /// **'Developed by {name}'**
+  String developedByName(String name);
+
+  /// No description provided for @takePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo'**
+  String get takePhoto;
+
+  /// No description provided for @chooseFromGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from gallery'**
+  String get chooseFromGallery;
+
+  /// No description provided for @permissionNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Permission needed'**
+  String get permissionNeeded;
+
+  /// No description provided for @cameraDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera access is off. To take a photo, allow Camera for Jaiswal Club in your phone Settings, or choose a photo from the gallery.'**
+  String get cameraDenied;
+
+  /// No description provided for @photosDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo access is off. Allow Photos for Jaiswal Club in your phone Settings.'**
+  String get photosDenied;
+
+  /// No description provided for @search.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get search;
+
+  /// No description provided for @noMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'No matches found'**
+  String get noMatches;
+
+  /// No description provided for @pendingMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your registration is complete, but the admin has not approved it yet. Member features open after approval.'**
+  String get pendingMessage;
+
+  /// No description provided for @checkAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Check again'**
+  String get checkAgain;
+
+  /// No description provided for @stillPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Not approved yet. Please try again later.'**
+  String get stillPending;
 }
 
 class _AppLocalizationsDelegate

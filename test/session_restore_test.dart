@@ -8,6 +8,9 @@ import 'package:jaiswal_club/core/error/result.dart';
 import 'package:jaiswal_club/features/auth/models/user_model.dart';
 import 'package:jaiswal_club/features/auth/repository/auth_repository.dart';
 
+import 'support/fake_auth.dart';
+import 'support/test_app.dart';
+
 void main() {
   test('a signed-in user is still signed in after an app restart', () async {
     TestWidgetsFlutterBinding.ensureInitialized();
@@ -21,12 +24,13 @@ void main() {
       buildSignature: '',
     );
 
-    await initDependencies();
+    final server = AuthMockDataSource();
+    await initTestDependencies(auth: server);
     await sl<AuthRepository>().verifyOtp(mobile: '9999999999', otp: '1234');
 
     // A restart builds everything again; only the storage survives.
     await sl.reset();
-    await initDependencies();
+    await initTestDependencies(auth: server);
     addTearDown(sl.reset);
     final result = await sl<AuthRepository>().checkAuthStatus();
 

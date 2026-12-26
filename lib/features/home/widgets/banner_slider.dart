@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/constants/app_constants.dart';
+import '../../../shared/widgets/app_shimmer.dart';
 import '../models/guest_home_model.dart';
 
 /// Auto-advancing banners with page dots.
@@ -10,6 +11,12 @@ class BannerSlider extends StatefulWidget {
   const BannerSlider({super.key, required this.banners});
 
   final List<HomeBanner> banners;
+
+  /// Grows with the system font size so large text is not cut off.
+  static double heightOf(BuildContext context) =>
+      MediaQuery.textScalerOf(context).scale(1) * 40 + 100;
+
+  static const radius = BorderRadius.all(Radius.circular(18));
 
   @override
   State<BannerSlider> createState() => _BannerSliderState();
@@ -56,8 +63,7 @@ class _BannerSliderState extends State<BannerSlider> {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    // Grows with the system font size so large text is not cut off.
-    final height = MediaQuery.textScalerOf(context).scale(1) * 40 + 100;
+    final height = BannerSlider.heightOf(context);
 
     return Column(
       children: [
@@ -105,9 +111,35 @@ class _Banner extends StatelessWidget {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     final url = banner.imageUrl;
+    final text = Padding(
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Text(
+            banner.title,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: theme.textTheme.titleLarge?.copyWith(
+              color: colors.onPrimary,
+            ),
+          ),
+          if (banner.subtitle.isNotEmpty)
+            Text(
+              banner.subtitle,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: colors.onPrimary,
+              ),
+            ),
+        ],
+      ),
+    );
 
     return ClipRRect(
-      borderRadius: BorderRadius.circular(18),
+      borderRadius: BannerSlider.radius,
       child: DecoratedBox(
         decoration: BoxDecoration(
           gradient: LinearGradient(
@@ -136,40 +168,21 @@ class _Banner extends StatelessWidget {
                 ),
               ),
             ),
-            if (url != null)
+            if (url == null)
+              text
+            else
               Image.network(
                 url,
                 fit: BoxFit.cover,
                 color: colors.scrim.withValues(alpha: 0.35),
                 colorBlendMode: BlendMode.darken,
-                errorBuilder: (_, _, _) => const SizedBox.shrink(),
+                // A shimmer the size of the banner until the picture is here.
+                frameBuilder: (_, image, frame, wasSynchronouslyLoaded) =>
+                    frame == null && !wasSynchronouslyLoaded
+                    ? const AppShimmer()
+                    : Stack(fit: StackFit.expand, children: [image, text]),
+                errorBuilder: (_, _, _) => text,
               ),
-            Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    banner.title,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.titleLarge?.copyWith(
-                      color: colors.onPrimary,
-                    ),
-                  ),
-                  if (banner.subtitle.isNotEmpty)
-                    Text(
-                      banner.subtitle,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        color: colors.onPrimary,
-                      ),
-                    ),
-                ],
-              ),
-            ),
           ],
         ),
       ),

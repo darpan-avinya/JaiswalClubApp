@@ -69,24 +69,6 @@ final List<PendingScreen> pendingScreens = [
     Access.public,
   ),
   PendingScreen(
-    '/register',
-    (l) => l.screenRegister,
-    (l) => l.moduleAuth,
-    Access.public,
-  ),
-  PendingScreen(
-    '/profile',
-    (l) => l.screenProfile,
-    (l) => l.moduleAuth,
-    Access.matrimony,
-  ),
-  PendingScreen(
-    '/profile/edit',
-    (l) => l.screenProfileEdit,
-    (l) => l.moduleAuth,
-    Access.matrimony,
-  ),
-  PendingScreen(
     '/settings',
     (l) => l.screenSettings,
     (l) => l.moduleAuth,

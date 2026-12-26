@@ -4,9 +4,16 @@ import 'user_model.dart';
 
 /// Response payload returned after the OTP is verified.
 class AuthResponseModel extends Equatable {
-  const AuthResponseModel({required this.accessToken, required this.user});
+  const AuthResponseModel({
+    required this.accessToken,
+    required this.user,
+    this.refreshToken,
+  });
 
   final String accessToken;
+
+  /// Gets the next access token; see `SessionRenewer`.
+  final String? refreshToken;
   final UserModel user;
 
   factory AuthResponseModel.fromJson(Map<String, dynamic> json) {
@@ -17,10 +24,11 @@ class AuthResponseModel extends Equatable {
     }
     return AuthResponseModel(
       accessToken: token,
+      refreshToken: json['refreshToken'] as String?,
       user: UserModel.fromJson(user),
     );
   }
 
   @override
-  List<Object?> get props => [accessToken, user];
+  List<Object?> get props => [accessToken, refreshToken, user];
 }

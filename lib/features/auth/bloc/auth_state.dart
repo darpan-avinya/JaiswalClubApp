@@ -2,6 +2,7 @@ import 'package:equatable/equatable.dart';
 
 import '../../../core/error/failures.dart';
 
+import '../models/otp_info.dart';
 import '../models/user_model.dart';
 
 sealed class AuthState extends Equatable {
@@ -20,7 +21,18 @@ final class AuthLoading extends AuthState {
 }
 
 final class AuthOtpSent extends AuthState {
-  const AuthOtpSent(this.mobile);
+  const AuthOtpSent(this.mobile, [this.info = const OtpInfo()]);
+
+  final String mobile;
+  final OtpInfo info;
+
+  @override
+  List<Object?> get props => [mobile, info];
+}
+
+/// A new number passed the OTP check and has to register.
+final class AuthPhoneVerified extends AuthState {
+  const AuthPhoneVerified(this.mobile);
 
   final String mobile;
 

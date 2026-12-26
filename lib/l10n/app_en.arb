@@ -156,5 +156,74 @@
   "cancel": "Cancel",
   "close": "Close",
   "pressBackToExit": "Press back again to exit",
-  "logoutConfirmMessage": "Are you sure you want to logout?"
+  "logoutConfirmMessage": "Are you sure you want to logout?",
+  "motto": "Unity · Equality · Culture",
+  "enterMobileTitle": "Enter mobile number",
+  "otpOnWhatsApp": "We will send a 4 digit OTP on WhatsApp",
+  "continueAsGuest": "Continue as Guest",
+  "enterOtpTitle": "Enter OTP",
+  "otpAlsoEmail": "Also sent to {email}",
+  "back": "Back",
+  "firstName": "First name",
+  "surname": "Surname",
+  "email": "Email",
+  "dateOfBirth": "Date of birth",
+  "gender": "Gender",
+  "genderMale": "Male",
+  "genderFemale": "Female",
+  "genderOther": "Other",
+  "stateLabel": "State",
+  "cityLabel": "City",
+  "address": "Address",
+  "education": "Education",
+  "profession": "Profession",
+  "hidePhone": "Hide my phone number",
+  "register": "Register",
+  "save": "Save",
+  "requiredField": "Required",
+  "fillRequired": "Please fill in the required fields.",
+  "invalidEmail": "Enter a valid email",
+  "select": "Select",
+  "selectStateFirst": "Select a state first",
+  "noOptions": "No options available yet",
+  "addPhoto": "Add photo",
+  "changePhoto": "Change photo",
+  "photoNotPicked": "Could not open the photo.",
+  "registrationDone": "Registration complete. Waiting for admin approval.",
+  "profileSaved": "Profile saved",
+  "photoFailed": "Details saved, but the photo could not be uploaded.",
+  "groupLabel": "Group",
+  "groupAuto": "Your group is set automatically.",
+  "groupWomen": "Women",
+  "groupYouth": "Youth",
+  "groupElder": "Elder",
+  "statusPending": "Waiting for approval",
+  "statusActive": "Approved member",
+  "membershipReceipt": "Membership & Receipt",
+  "phoneHidden": "Hidden from others",
+  "@otpAlsoEmail": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "developedByName": "Developed by {name}",
+  "@developedByName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "takePhoto": "Take a photo",
+  "chooseFromGallery": "Choose from gallery",
+  "permissionNeeded": "Permission needed",
+  "cameraDenied": "Camera access is off. To take a photo, allow Camera for Jaiswal Club in your phone Settings, or choose a photo from the gallery.",
+  "photosDenied": "Photo access is off. Allow Photos for Jaiswal Club in your phone Settings.",
+  "search": "Search",
+  "noMatches": "No matches found",
+  "pendingMessage": "Your registration is complete, but the admin has not approved it yet. Member features open after approval.",
+  "checkAgain": "Check again",
+  "stillPending": "Not approved yet. Please try again later."
 }

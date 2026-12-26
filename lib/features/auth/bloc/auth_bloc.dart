@@ -12,9 +12,18 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     on<AuthOtpSubmitted>(_onAuthOtpSubmitted);
     on<AuthLogoutRequested>(_onAuthLogoutRequested);
     on<AuthSessionExpired>(_onAuthSessionExpired);
+    on<AuthUserUpdated>((event, emit) => emit(AuthAuthenticated(event.user)));
+    on<AuthRefreshRequested>(_onAuthRefreshRequested);
+    // A failure is not shown: it is sent again at the next sign-in or start.
+    on<AuthLanguageChanged>(
+      (event, emit) => _authRepository.setLanguage(event.code),
+    );
   }
 
   final AuthRepository _authRepository;
+
+  /// The sign-out still waiting for the server, if any.
+  Future<void>? _signingOut;
 
   Future<void> _onAuthCheckRequested(
     AuthCheckRequested event,
@@ -39,10 +48,12 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     Emitter<AuthState> emit,
   ) async {
     emit(const AuthLoading());
+    // Its clearing of the session must not come after a new sign-in.
+    await _signingOut;
     final result = await _authRepository.sendOtp(event.mobile);
     switch (result) {
-      case Success():
-        emit(AuthOtpSent(event.mobile));
+      case Success(data: final info):
+        emit(AuthOtpSent(event.mobile, info));
       case ErrorResult(failure: final failure):
         emit(AuthFailure(failure));
     }
@@ -53,13 +64,19 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     Emitter<AuthState> emit,
   ) async {
     emit(const AuthLoading());
+    await _signingOut;
     final result = await _authRepository.verifyOtp(
       mobile: event.mobile,
       otp: event.otp,
+      purpose: event.purpose,
     );
     switch (result) {
       case Success(data: final user):
-        emit(AuthAuthenticated(user));
+        emit(
+          user == null
+              ? AuthPhoneVerified(event.mobile)
+              : AuthAuthenticated(user),
+        );
       case ErrorResult(failure: final failure):
         emit(AuthFailure(failure));
     }
@@ -69,9 +86,23 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     AuthLogoutRequested event,
     Emitter<AuthState> emit,
   ) async {
-    emit(const AuthLoading());
-    await _authRepository.logout();
+    // Signed out at once: the server's answer can take long, and the login
+    // screen must not show a loader meanwhile.
+    final signingOut = _signingOut = _authRepository.logout();
     emit(const AuthUnauthenticated());
+    await signingOut;
+  }
+
+  /// Quiet: the screen keeps showing what it has if this fails.
+  Future<void> _onAuthRefreshRequested(
+    AuthRefreshRequested event,
+    Emitter<AuthState> emit,
+  ) async {
+    final result = await _authRepository.checkAuthStatus();
+    if (state is AuthAuthenticated) {
+      if (result case Success(data: final user?)) emit(AuthAuthenticated(user));
+    }
+    event.done?.complete();
   }
 
   void _onAuthSessionExpired(

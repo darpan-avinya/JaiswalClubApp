@@ -27,6 +27,7 @@ abstract final class AppConstants {
 
   // Secure storage keys
   static const String accessTokenKey = 'access_token';
+  static const String refreshTokenKey = 'refresh_token';
   static const String deviceIdKey = 'device_id';
 
   // Local storage (SharedPreferences) keys

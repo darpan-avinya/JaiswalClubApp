@@ -3,7 +3,8 @@ abstract class VersionDataSource {
   Future<String?> getMinimumVersion();
 }
 
-class VersionMockDataSource implements VersionDataSource {
+/// Accepts every version until Firebase Remote Config is set up.
+class NoMinimumVersion implements VersionDataSource {
   @override
-  Future<String?> getMinimumVersion() async => '1.0.0';
+  Future<String?> getMinimumVersion() async => null;
 }

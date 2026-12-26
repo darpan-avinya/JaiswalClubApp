@@ -9,12 +9,14 @@ import '../../features/auth/bloc/auth_state.dart';
 import '../../features/auth/screens/login_screen.dart';
 import '../../features/auth/screens/splash_screen.dart';
 import '../../features/auth/widgets/logout_button.dart';
-import '../../features/dashboard/bloc/dashboard_bloc.dart';
-import '../../features/dashboard/screens/dashboard_screen.dart';
 import '../../features/home/bloc/guest_home_cubit.dart';
 import '../../features/home/screens/guest_home_screen.dart';
+import '../../features/home/screens/member_home_screen.dart';
 import '../../features/language/screens/language_screen.dart';
 import '../../features/placeholder/screens/placeholder_screen.dart';
+import '../../features/profile/bloc/profile_form_cubit.dart';
+import '../../features/profile/screens/profile_form_screen.dart';
+import '../../features/profile/screens/profile_screen.dart';
 import '../../features/shell/tab_shell.dart';
 import '../../features/startup/bloc/startup_cubit.dart';
 import '../../l10n/app_localizations.dart';
@@ -61,6 +63,27 @@ abstract final class AppRouter {
         GoRoute(
           path: RouteNames.login,
           builder: (context, state) => const LoginScreen(),
+        ),
+        GoRoute(
+          path: RouteNames.register,
+          // Only reachable right after the OTP check of a new number.
+          redirect: (context, state) =>
+              state.extra is String ? null : RouteNames.login,
+          builder: (context, state) => BlocProvider(
+            create: (_) => sl<ProfileFormCubit>(),
+            child: ProfileFormScreen(newMobile: state.extra! as String),
+          ),
+        ),
+        GoRoute(
+          path: RouteNames.myProfile,
+          builder: (context, state) => const ProfileScreen(),
+        ),
+        GoRoute(
+          path: RouteNames.editProfile,
+          builder: (context, state) => BlocProvider(
+            create: (_) => sl<ProfileFormCubit>(),
+            child: const ProfileFormScreen(),
+          ),
         ),
         _guestShell(),
         _memberShell(),
@@ -114,6 +137,8 @@ abstract final class AppRouter {
       RouteNames.matrimony: Access.matrimony,
       RouteNames.memberEvents: Access.member,
       RouteNames.menu: Access.matrimony,
+      RouteNames.myProfile: Access.matrimony,
+      RouteNames.editProfile: Access.matrimony,
     };
     for (final screen in pendingScreens) {
       if (screen.path == location) return screen.access;
@@ -183,15 +208,11 @@ abstract final class AppRouter {
         );
       },
       branches: [
-        // Temporary: the old dashboard stands in until Member Home is built.
         StatefulShellBranch(
           routes: [
             GoRoute(
               path: RouteNames.memberHome,
-              builder: (context, state) => BlocProvider<DashboardBloc>(
-                create: (_) => sl<DashboardBloc>(),
-                child: const DashboardScreen(),
-              ),
+              builder: (context, state) => const MemberHomeScreen(),
             ),
           ],
         ),

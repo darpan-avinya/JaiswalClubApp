@@ -404,4 +404,176 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get logoutConfirmMessage => 'क्या आप सच में लॉगआउट करना चाहते हैं?';
+
+  @override
+  String get motto => 'एकता · समानता · संस्कृति';
+
+  @override
+  String get enterMobileTitle => 'मोबाइल नंबर दर्ज करें';
+
+  @override
+  String get otpOnWhatsApp => 'हम WhatsApp पर 4 अंकों का OTP भेजेंगे';
+
+  @override
+  String get continueAsGuest => 'Guest के रूप में जारी रखें';
+
+  @override
+  String get enterOtpTitle => 'OTP दर्ज करें';
+
+  @override
+  String otpAlsoEmail(String email) {
+    return '$email पर भी भेजा गया है';
+  }
+
+  @override
+  String get back => 'वापस';
+
+  @override
+  String get firstName => 'नाम';
+
+  @override
+  String get surname => 'उपनाम';
+
+  @override
+  String get email => 'ईमेल';
+
+  @override
+  String get dateOfBirth => 'जन्म तिथि';
+
+  @override
+  String get gender => 'लिंग';
+
+  @override
+  String get genderMale => 'पुरुष';
+
+  @override
+  String get genderFemale => 'महिला';
+
+  @override
+  String get genderOther => 'अन्य';
+
+  @override
+  String get stateLabel => 'राज्य';
+
+  @override
+  String get cityLabel => 'शहर';
+
+  @override
+  String get address => 'पता';
+
+  @override
+  String get education => 'शिक्षा';
+
+  @override
+  String get profession => 'व्यवसाय';
+
+  @override
+  String get hidePhone => 'मेरा फ़ोन नंबर छिपाएँ';
+
+  @override
+  String get register => 'पंजीकरण करें';
+
+  @override
+  String get save => 'सहेजें';
+
+  @override
+  String get requiredField => 'आवश्यक है';
+
+  @override
+  String get fillRequired => 'आवश्यक जानकारी भरें।';
+
+  @override
+  String get invalidEmail => 'सही ईमेल दर्ज करें';
+
+  @override
+  String get select => 'चुनें';
+
+  @override
+  String get selectStateFirst => 'पहले राज्य चुनें';
+
+  @override
+  String get noOptions => 'अभी कोई विकल्प उपलब्ध नहीं है';
+
+  @override
+  String get addPhoto => 'फ़ोटो जोड़ें';
+
+  @override
+  String get changePhoto => 'फ़ोटो बदलें';
+
+  @override
+  String get photoNotPicked => 'फ़ोटो खोली नहीं जा सकी।';
+
+  @override
+  String get registrationDone => 'पंजीकरण हो गया। Admin की मंज़ूरी बाकी है।';
+
+  @override
+  String get profileSaved => 'प्रोफ़ाइल सहेज ली गई';
+
+  @override
+  String get photoFailed => 'जानकारी सहेजी गई, पर फ़ोटो अपलोड नहीं हुई।';
+
+  @override
+  String get groupLabel => 'समूह';
+
+  @override
+  String get groupAuto => 'आपका समूह अपने-आप तय होता है।';
+
+  @override
+  String get groupWomen => 'महिला';
+
+  @override
+  String get groupYouth => 'युवा';
+
+  @override
+  String get groupElder => 'वरिष्ठ';
+
+  @override
+  String get statusPending => 'मंज़ूरी बाकी';
+
+  @override
+  String get statusActive => 'स्वीकृत सदस्य';
+
+  @override
+  String get membershipReceipt => 'सदस्यता और रसीद';
+
+  @override
+  String get phoneHidden => 'दूसरों से छिपा हुआ';
+
+  @override
+  String developedByName(String name) {
+    return '$name द्वारा विकसित';
+  }
+
+  @override
+  String get takePhoto => 'फ़ोटो लें';
+
+  @override
+  String get chooseFromGallery => 'Gallery से चुनें';
+
+  @override
+  String get permissionNeeded => 'अनुमति चाहिए';
+
+  @override
+  String get cameraDenied =>
+      'Camera की अनुमति बंद है। फ़ोटो लेने के लिए फ़ोन की Settings में Jaiswal Club के लिए Camera चालू करें, या gallery से फ़ोटो चुनें।';
+
+  @override
+  String get photosDenied =>
+      'Photos की अनुमति बंद है। फ़ोन की Settings में Jaiswal Club के लिए Photos चालू करें।';
+
+  @override
+  String get search => 'खोजें';
+
+  @override
+  String get noMatches => 'कुछ नहीं मिला';
+
+  @override
+  String get pendingMessage =>
+      'आपका पंजीकरण हो गया है, पर Admin ने अभी मंज़ूरी नहीं दी है। मंज़ूरी के बाद सदस्य की सुविधाएँ खुलेंगी।';
+
+  @override
+  String get checkAgain => 'फिर से जाँचें';
+
+  @override
+  String get stillPending => 'अभी मंज़ूरी नहीं मिली है। थोड़ी देर बाद जाँचें।';
 }

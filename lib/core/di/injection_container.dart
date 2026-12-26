@@ -6,25 +6,21 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../features/auth/bloc/auth_bloc.dart';
 import '../../features/auth/bloc/auth_event.dart';
 import '../../features/auth/repository/auth_local_data_source.dart';
-import '../../features/auth/repository/auth_mock_data_source.dart';
 import '../../features/auth/repository/auth_remote_data_source.dart';
 import '../../features/auth/repository/auth_repository.dart';
 import '../../features/auth/repository/auth_repository_impl.dart';
-import '../../features/dashboard/bloc/dashboard_bloc.dart';
-import '../../features/dashboard/repository/dashboard_mock_data_source.dart';
-import '../../features/dashboard/repository/dashboard_remote_data_source.dart';
-import '../../features/dashboard/repository/dashboard_repository.dart';
-import '../../features/dashboard/repository/dashboard_repository_impl.dart';
 import '../../features/home/bloc/guest_home_cubit.dart';
 import '../../features/home/repository/home_data_source.dart';
-import '../../features/home/repository/home_mock_data_source.dart';
 import '../../features/home/repository/home_repository.dart';
 import '../../features/startup/bloc/startup_cubit.dart';
 import '../../features/startup/repository/version_data_source.dart';
 import '../../features/startup/repository/version_repository.dart';
-import '../config/app_config.dart';
 import '../constants/app_constants.dart';
 import '../localization/locale_cubit.dart';
+import '../../features/profile/bloc/profile_form_cubit.dart';
+import '../../features/profile/bloc/profile_photo_cubit.dart';
+import '../../features/profile/repository/profile_data_source.dart';
+import '../../features/profile/repository/profile_repository.dart';
 import '../network/auth_interceptor.dart';
 import '../network/dio_client.dart';
 import '../network/network_info.dart';
@@ -60,18 +56,12 @@ Future<void> initDependencies() async {
   sl.registerLazySingleton<LocaleCubit>(
     () => LocaleCubit(sl<LocalStorageService>()),
   );
-  sl.registerLazySingleton<NetworkInfo>(
-    () => AppConfig.useMockData
-        ? const AlwaysConnectedNetworkInfo()
-        : const NetworkInfoImpl(),
-  );
+  sl.registerLazySingleton<NetworkInfo>(() => const NetworkInfoImpl());
   sl.registerLazySingleton<AuthInterceptor>(
     () => AuthInterceptor(
       secureStorage: sl<SecureStorageService>(),
-      renewToken: SessionRenewer(
-        secureStorage: sl<SecureStorageService>(),
-        phone: () => sl<AuthLocalDataSource>().getCachedUser()?.mobile,
-      ).renew,
+      renewToken: SessionRenewer(secureStorage: sl<SecureStorageService>())
+          .renew,
       onUnauthorized: () {
         if (sl.isRegistered<AuthBloc>()) {
           sl<AuthBloc>().add(const AuthSessionExpired());
@@ -87,7 +77,7 @@ Future<void> initDependencies() async {
   );
 
   // Feature: Startup
-  sl.registerLazySingleton<VersionDataSource>(VersionMockDataSource.new);
+  sl.registerLazySingleton<VersionDataSource>(NoMinimumVersion.new);
   sl.registerLazySingleton<VersionRepository>(
     () => VersionRepositoryImpl(
       dataSource: sl<VersionDataSource>(),
@@ -103,9 +93,7 @@ Future<void> initDependencies() async {
 
   // Feature: Guest Home
   sl.registerLazySingleton<HomeDataSource>(
-    () => AppConfig.useMockData
-        ? HomeMockDataSource(() => sl<LocaleCubit>().state?.languageCode)
-        : HomeRemoteDataSource(sl<DioClient>()),
+    () => HomeRemoteDataSource(sl<DioClient>()),
   );
   sl.registerLazySingleton<HomeRepository>(
     () => HomeRepositoryImpl(
@@ -119,9 +107,7 @@ Future<void> initDependencies() async {
 
   // Feature: Auth
   sl.registerLazySingleton<AuthRemoteDataSource>(
-    () => AppConfig.useMockData
-        ? AuthMockDataSource()
-        : AuthRemoteDataSourceImpl(sl<DioClient>(), sl<SecureStorageService>()),
+    () => AuthRemoteDataSourceImpl(sl<DioClient>(), sl<SecureStorageService>()),
   );
   sl.registerLazySingleton<AuthLocalDataSource>(
     () => AuthLocalDataSourceImpl(
@@ -140,19 +126,21 @@ Future<void> initDependencies() async {
     () => AuthBloc(authRepository: sl<AuthRepository>()),
   );
 
-  // Feature: Dashboard
-  sl.registerLazySingleton<DashboardRemoteDataSource>(
-    () => AppConfig.useMockData
-        ? DashboardMockDataSource()
-        : DashboardRemoteDataSourceImpl(sl<DioClient>()),
+  // Feature: Profile
+  sl.registerLazySingleton<ProfileDataSource>(
+    () => ProfileRemoteDataSource(sl<DioClient>()),
   );
-  sl.registerLazySingleton<DashboardRepository>(
-    () => DashboardRepositoryImpl(
-      remoteDataSource: sl<DashboardRemoteDataSource>(),
-      networkInfo: sl<NetworkInfo>(),
+  sl.registerLazySingleton<ProfileRepository>(
+    () => ProfileRepositoryImpl(
+      source: sl<ProfileDataSource>(),
+      local: sl<AuthLocalDataSource>(),
     ),
   );
-  sl.registerFactory<DashboardBloc>(
-    () => DashboardBloc(dashboardRepository: sl<DashboardRepository>()),
+  sl.registerFactory<ProfileFormCubit>(
+    () => ProfileFormCubit(sl<AuthRepository>(), sl<ProfileRepository>()),
+  );
+
+  sl.registerFactory<ProfilePhotoCubit>(
+    () => ProfilePhotoCubit(sl<ProfileRepository>()),
   );
 }

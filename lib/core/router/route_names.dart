@@ -15,4 +15,8 @@ abstract final class RouteNames {
   static const String matrimony = '/matrimony';
   static const String memberEvents = '/my-events';
   static const String menu = '/menu';
+  static const String register = '/register';
+  static const String myProfile = '/profile';
+  static const String editProfile = '/profile/edit';
+  static const String membershipStatus = '/membership/status';
 }

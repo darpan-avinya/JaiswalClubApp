@@ -20,11 +20,3 @@ class NetworkInfoImpl implements NetworkInfo {
     }
   }
 }
-
-/// Used with mock data, which needs no internet.
-class AlwaysConnectedNetworkInfo implements NetworkInfo {
-  const AlwaysConnectedNetworkInfo();
-
-  @override
-  Future<bool> get isConnected async => true;
-}

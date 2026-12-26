@@ -23,6 +23,8 @@ abstract final class AppTheme {
     return _buildTheme(
       colorScheme: colorScheme,
       scaffoldBackgroundColor: palette.background,
+      barColor: palette.bar,
+      onBarColor: palette.onBar,
     );
   }
 
@@ -43,6 +45,8 @@ abstract final class AppTheme {
   static ThemeData _buildTheme({
     required ColorScheme colorScheme,
     required Color scaffoldBackgroundColor,
+    Color? barColor,
+    Color? onBarColor,
   }) {
     return ThemeData(
       useMaterial3: true,
@@ -53,8 +57,9 @@ abstract final class AppTheme {
         centerTitle: false,
         elevation: 0,
         scrolledUnderElevation: 1,
-        backgroundColor: colorScheme.surface,
-        foregroundColor: colorScheme.onSurface,
+        backgroundColor: barColor ?? colorScheme.surface,
+        foregroundColor: onBarColor ?? colorScheme.onSurface,
+        surfaceTintColor: Colors.transparent,
       ),
       cardTheme: CardThemeData(
         elevation: 0,
@@ -88,9 +93,15 @@ abstract final class AppTheme {
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
+        // Every one-line field is the same height, with or without an icon.
+        isDense: true,
+        suffixIconConstraints: const BoxConstraints(
+          minWidth: 36,
+          minHeight: 24,
+        ),
         fillColor: colorScheme.surfaceContainerLowest,
         contentPadding: const EdgeInsets.symmetric(
-          horizontal: 16,
+          horizontal: 12,
           vertical: 14,
         ),
         border: OutlineInputBorder(

@@ -9,6 +9,8 @@ import 'package:jaiswal_club/app.dart';
 import 'package:jaiswal_club/core/constants/app_constants.dart';
 import 'package:jaiswal_club/core/di/injection_container.dart';
 
+import 'support/test_app.dart';
+
 /// Walks the whole skeleton with mock data: first launch to logout.
 void main() {
   testWidgets('language, guest tabs, login, member tabs, logout', (
@@ -23,10 +25,12 @@ void main() {
       buildNumber: '1',
       buildSignature: '',
     );
-    await initDependencies();
+    await initTestDependencies();
     addTearDown(sl.reset);
 
     Future<void> tap(Finder finder) async {
+      // Lets a button enable itself after typing.
+      await tester.pump();
       await tester.tap(finder.first);
       await tester.pumpAndSettle();
     }

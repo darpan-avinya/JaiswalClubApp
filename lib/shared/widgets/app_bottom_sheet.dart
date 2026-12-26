@@ -3,53 +3,72 @@ import 'package:material_ui/material_ui.dart';
 import '../../l10n/app_localizations.dart';
 
 /// The only way to show a bottom sheet: drag handle, title, close button and
-/// scrollable content that stays above the keyboard.
+/// scrollable content that stays above the keyboard. It takes at most 70% of
+/// the screen. [header] stays put above the scrolling content; with [fill] the
+/// sheet keeps that height however little there is to show.
 Future<T?> showAppBottomSheet<T>(
   BuildContext context, {
   required String title,
   required WidgetBuilder builder,
+  Widget? header,
+  bool fill = false,
 }) {
   return showModalBottomSheet<T>(
     context: context,
     useRootNavigator: true,
     isScrollControlled: true,
     useSafeArea: true,
-    builder: (context) => Padding(
-      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
-      child: SafeArea(
-        top: false,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
+    // The height is set below, as it depends on the keyboard.
+    constraints: const BoxConstraints(maxWidth: 640),
+    builder: (context) {
+      final keyboard = MediaQuery.viewInsetsOf(context).bottom;
+      // The theme's drag handle sits above this content and counts too.
+      final limit =
+          MediaQuery.sizeOf(context).height * 0.7 - kMinInteractiveDimension;
+      final content = Column(
+        mainAxisSize: fill ? MainAxisSize.max : MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 0, 8, 8),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    title,
+                    style: Theme.of(context).textTheme.titleLarge,
+                  ),
+                ),
+                IconButton(
+                  tooltip: AppLocalizations.of(context).close,
+                  icon: const Icon(Icons.close),
+                  onPressed: () => Navigator.pop(context),
+                ),
+              ],
+            ),
+          ),
+          if (header != null)
             Padding(
-              padding: const EdgeInsets.fromLTRB(20, 0, 8, 8),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      title,
-                      style: Theme.of(context).textTheme.titleLarge,
-                    ),
-                  ),
-                  IconButton(
-                    tooltip: AppLocalizations.of(context).close,
-                    icon: const Icon(Icons.close),
-                    onPressed: () => Navigator.pop(context),
-                  ),
-                ],
-              ),
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
+              child: header,
             ),
-            Flexible(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
-                child: builder(context),
-              ),
+          Flexible(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+              child: builder(context),
             ),
-          ],
+          ),
+        ],
+      );
+      return ConstrainedBox(
+        // Room for the keyboard is added, so the list does not get tiny.
+        constraints: BoxConstraints(maxHeight: limit + keyboard),
+        child: Padding(
+          padding: EdgeInsets.only(bottom: keyboard),
+          child: SafeArea(top: false, child: content),
         ),
-      ),
-    ),
+      );
+    },
   );
 }
 

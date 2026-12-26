@@ -24,23 +24,26 @@ class PlaceholderScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text(title), actions: actions),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          if (subtitle != null)
-            Text(subtitle!, style: Theme.of(context).textTheme.titleMedium),
-          const SizedBox(height: 4),
-          Text(AppLocalizations.of(context).comingSoon),
-          const SizedBox(height: 16),
-          for (final link in links.entries)
-            Card(
-              child: ListTile(
-                title: Text(link.key),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () => context.push(link.value),
+      body: SafeArea(
+        top: false,
+        child: ListView(
+          padding: const EdgeInsets.all(16),
+          children: [
+            if (subtitle != null)
+              Text(subtitle!, style: Theme.of(context).textTheme.titleMedium),
+            const SizedBox(height: 4),
+            Text(AppLocalizations.of(context).comingSoon),
+            const SizedBox(height: 16),
+            for (final link in links.entries)
+              Card(
+                child: ListTile(
+                  title: Text(link.key),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => context.push(link.value),
+                ),
               ),
-            ),
-        ],
+          ],
+        ),
       ),
     );
   }

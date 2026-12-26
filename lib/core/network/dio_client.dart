@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 
 import '../constants/app_constants.dart';
 import '../error/exceptions.dart';
+import 'api_log_interceptor.dart';
 import 'auth_interceptor.dart';
 
 /// Centralized HTTP client backed by [Dio].
@@ -26,6 +27,8 @@ class DioClient {
        ) {
     if (adapter != null) _dio.httpClientAdapter = adapter;
     authInterceptor.client = _dio;
+    // First, so it sees what really goes out and comes back.
+    if (kDebugMode) _dio.interceptors.add(ApiLogInterceptor());
     _dio.interceptors.add(authInterceptor);
     // Ask the API to answer in the language chosen in the app.
     _dio.interceptors.add(
@@ -49,12 +52,6 @@ class DioClient {
         },
       ),
     );
-    if (kDebugMode) {
-      _dio.interceptors.add(
-        // Headers and bodies stay out of logs: they carry tokens and OTPs.
-        LogInterceptor(requestHeader: false, responseHeader: false),
-      );
-    }
   }
 
   final Dio _dio;

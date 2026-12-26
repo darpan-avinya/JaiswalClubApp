@@ -6,7 +6,7 @@ import '../storage/secure_storage_service.dart';
 typedef OnUnauthorizedCallback = void Function();
 
 /// Adds the bearer token. When the token is rejected, gets a new one once and
-/// repeats the request; the app has no refresh token.
+/// repeats the request.
 class AuthInterceptor extends Interceptor {
   AuthInterceptor({
     required this._secureStorage,
@@ -62,9 +62,14 @@ class AuthInterceptor extends Interceptor {
 
     final String? token;
     try {
-      token = await (_renewing ??= _renewToken().whenComplete(
-        () => _renewing = null,
-      ));
+      final saved = await _secureStorage.getAccessToken();
+      // Another request may have renewed it while this one was on its way.
+      token =
+          saved != null && request.headers['Authorization'] != 'Bearer $saved'
+          ? saved
+          : await (_renewing ??= _renewToken().whenComplete(
+              () => _renewing = null,
+            ));
     } on Exception {
       return handler.next(err);
     }

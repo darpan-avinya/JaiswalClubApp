@@ -407,4 +407,178 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get logoutConfirmMessage => 'Are you sure you want to logout?';
+
+  @override
+  String get motto => 'Unity · Equality · Culture';
+
+  @override
+  String get enterMobileTitle => 'Enter mobile number';
+
+  @override
+  String get otpOnWhatsApp => 'We will send a 4 digit OTP on WhatsApp';
+
+  @override
+  String get continueAsGuest => 'Continue as Guest';
+
+  @override
+  String get enterOtpTitle => 'Enter OTP';
+
+  @override
+  String otpAlsoEmail(String email) {
+    return 'Also sent to $email';
+  }
+
+  @override
+  String get back => 'Back';
+
+  @override
+  String get firstName => 'First name';
+
+  @override
+  String get surname => 'Surname';
+
+  @override
+  String get email => 'Email';
+
+  @override
+  String get dateOfBirth => 'Date of birth';
+
+  @override
+  String get gender => 'Gender';
+
+  @override
+  String get genderMale => 'Male';
+
+  @override
+  String get genderFemale => 'Female';
+
+  @override
+  String get genderOther => 'Other';
+
+  @override
+  String get stateLabel => 'State';
+
+  @override
+  String get cityLabel => 'City';
+
+  @override
+  String get address => 'Address';
+
+  @override
+  String get education => 'Education';
+
+  @override
+  String get profession => 'Profession';
+
+  @override
+  String get hidePhone => 'Hide my phone number';
+
+  @override
+  String get register => 'Register';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get requiredField => 'Required';
+
+  @override
+  String get fillRequired => 'Please fill in the required fields.';
+
+  @override
+  String get invalidEmail => 'Enter a valid email';
+
+  @override
+  String get select => 'Select';
+
+  @override
+  String get selectStateFirst => 'Select a state first';
+
+  @override
+  String get noOptions => 'No options available yet';
+
+  @override
+  String get addPhoto => 'Add photo';
+
+  @override
+  String get changePhoto => 'Change photo';
+
+  @override
+  String get photoNotPicked => 'Could not open the photo.';
+
+  @override
+  String get registrationDone =>
+      'Registration complete. Waiting for admin approval.';
+
+  @override
+  String get profileSaved => 'Profile saved';
+
+  @override
+  String get photoFailed =>
+      'Details saved, but the photo could not be uploaded.';
+
+  @override
+  String get groupLabel => 'Group';
+
+  @override
+  String get groupAuto => 'Your group is set automatically.';
+
+  @override
+  String get groupWomen => 'Women';
+
+  @override
+  String get groupYouth => 'Youth';
+
+  @override
+  String get groupElder => 'Elder';
+
+  @override
+  String get statusPending => 'Waiting for approval';
+
+  @override
+  String get statusActive => 'Approved member';
+
+  @override
+  String get membershipReceipt => 'Membership & Receipt';
+
+  @override
+  String get phoneHidden => 'Hidden from others';
+
+  @override
+  String developedByName(String name) {
+    return 'Developed by $name';
+  }
+
+  @override
+  String get takePhoto => 'Take a photo';
+
+  @override
+  String get chooseFromGallery => 'Choose from gallery';
+
+  @override
+  String get permissionNeeded => 'Permission needed';
+
+  @override
+  String get cameraDenied =>
+      'Camera access is off. To take a photo, allow Camera for Jaiswal Club in your phone Settings, or choose a photo from the gallery.';
+
+  @override
+  String get photosDenied =>
+      'Photo access is off. Allow Photos for Jaiswal Club in your phone Settings.';
+
+  @override
+  String get search => 'Search';
+
+  @override
+  String get noMatches => 'No matches found';
+
+  @override
+  String get pendingMessage =>
+      'Your registration is complete, but the admin has not approved it yet. Member features open after approval.';
+
+  @override
+  String get checkAgain => 'Check again';
+
+  @override
+  String get stillPending => 'Not approved yet. Please try again later.';
 }

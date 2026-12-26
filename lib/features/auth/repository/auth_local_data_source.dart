@@ -8,6 +8,7 @@ import '../models/user_model.dart';
 /// Local data source for persisting authentication tokens and cached user profile.
 abstract class AuthLocalDataSource {
   Future<void> saveToken(String token);
+  Future<void> saveRefreshToken(String token);
   Future<String?> getAccessToken();
   Future<void> saveUser(UserModel user);
   UserModel? getCachedUser();
@@ -26,6 +27,11 @@ class AuthLocalDataSourceImpl implements AuthLocalDataSource {
   @override
   Future<void> saveToken(String token) {
     return _secureStorage.saveAccessToken(token);
+  }
+
+  @override
+  Future<void> saveRefreshToken(String token) {
+    return _secureStorage.saveRefreshToken(token);
   }
 
   @override

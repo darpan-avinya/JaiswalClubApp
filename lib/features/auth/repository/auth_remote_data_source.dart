@@ -3,14 +3,23 @@ import '../../../core/network/api_endpoints.dart';
 import '../../../core/network/dio_client.dart';
 import '../../../core/storage/secure_storage_service.dart';
 import '../models/auth_response_model.dart';
+import '../../profile/models/profile_form_data.dart';
 import '../models/login_request_model.dart';
+import '../models/otp_info.dart';
 import '../models/user_model.dart';
 
 /// Remote data source for authentication API calls.
 abstract class AuthRemoteDataSource {
-  Future<void> sendOtp(String mobile);
-  Future<AuthResponseModel> login(LoginRequestModel request);
+  Future<OtpInfo> sendOtp(String mobile);
+
+  /// The signed-in user, or `null` when a new number has been verified and the
+  /// user has to register.
+  Future<AuthResponseModel?> verifyOtp(LoginRequestModel request);
+  Future<AuthResponseModel> register(String mobile, ProfileFormData data);
   Future<UserModel> getProfile();
+
+  /// The server writes notifications in this language: `en`, `hi` or `gu`.
+  Future<void> setLanguage(String code);
   Future<void> logout();
 }
 
@@ -20,26 +29,19 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   final DioClient _dioClient;
   final SecureStorageService _secureStorage;
 
-  /// Always by OTP, on known devices too. New users register in Module 3.
+  /// Always by OTP, on known devices too. Without a purpose the server answers
+  /// `login` or `register`, depending on the number.
   @override
-  Future<void> sendOtp(String mobile) async {
-    try {
-      await _dioClient.post<void>(
-        ApiEndpoints.sendOtp,
-        data: {'phone': mobile, 'purpose': 'login'},
-      );
-    } on ServerException catch (e) {
-      if (e.statusCode != 404) rethrow;
-      throw const ServerException(
-        message: '',
-        statusCode: 404,
-        code: 'NOT_REGISTERED',
-      );
-    }
+  Future<OtpInfo> sendOtp(String mobile) async {
+    final response = await _dioClient.post<Map<String, dynamic>>(
+      ApiEndpoints.sendOtp,
+      data: {'phone': mobile},
+    );
+    return OtpInfo.fromJson(response.data ?? const {});
   }
 
   @override
-  Future<AuthResponseModel> login(LoginRequestModel request) async {
+  Future<AuthResponseModel?> verifyOtp(LoginRequestModel request) async {
     final response = await _dioClient.post<Map<String, dynamic>>(
       ApiEndpoints.verifyOtp,
       data: {
@@ -47,8 +49,30 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
         'deviceId': await _secureStorage.getDeviceId(),
       },
     );
+    if (request.purpose == OtpInfo.register) return null;
+    return _session(response.data);
+  }
+
+  @override
+  Future<AuthResponseModel> register(
+    String mobile,
+    ProfileFormData data,
+  ) async {
+    final response = await _dioClient.post<Map<String, dynamic>>(
+      ApiEndpoints.register,
+      data: {
+        ...data.toJson(),
+        'phone': mobile,
+        'deviceId': await _secureStorage.getDeviceId(),
+        'userType': 'member',
+      },
+    );
+    return _session(response.data);
+  }
+
+  AuthResponseModel _session(Map<String, dynamic>? json) {
     try {
-      return AuthResponseModel.fromJson(response.data ?? const {});
+      return AuthResponseModel.fromJson(json ?? const {});
     } on FormatException catch (e) {
       throw ServerException(message: e.message);
     }
@@ -64,6 +88,11 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       throw const ServerException(message: 'Empty response from whoami.');
     }
     return UserModel.fromJson(data);
+  }
+
+  @override
+  Future<void> setLanguage(String code) async {
+    await _dioClient.put<void>(ApiEndpoints.language, data: {'language': code});
   }
 
   @override

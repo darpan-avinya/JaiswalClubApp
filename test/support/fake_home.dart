@@ -1,5 +1,5 @@
-import '../models/guest_home_model.dart';
-import 'home_data_source.dart';
+import 'package:jaiswal_club/features/home/models/guest_home_model.dart';
+import 'package:jaiswal_club/features/home/repository/home_data_source.dart';
 
 /// Sample content, answered in the chosen language like the API is expected to.
 class HomeMockDataSource implements HomeDataSource {

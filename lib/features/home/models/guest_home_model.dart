@@ -23,19 +23,26 @@ class HomeBanner extends Equatable {
 }
 
 class HomeNotice extends Equatable {
-  const HomeNotice({required this.title, this.date, this.audience = ''});
+  const HomeNotice({
+    required this.title,
+    this.body = '',
+    this.date,
+    this.audience = '',
+  });
 
   factory HomeNotice.fromJson(Map<String, dynamic> json) => HomeNotice(
     title: json['title'] as String? ?? '',
+    body: json['body'] as String? ?? '',
     date: DateTime.tryParse(json['publishedAt'] as String? ?? '')?.toLocal(),
   );
 
   final String title;
+  final String body;
   final DateTime? date;
   final String audience;
 
   @override
-  List<Object?> get props => [title, date, audience];
+  List<Object?> get props => [title, body, date, audience];
 }
 
 class GuestHomeModel extends Equatable {

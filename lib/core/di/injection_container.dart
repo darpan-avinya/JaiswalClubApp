@@ -9,6 +9,8 @@ import '../../features/auth/repository/auth_local_data_source.dart';
 import '../../features/auth/repository/auth_remote_data_source.dart';
 import '../../features/auth/repository/auth_repository.dart';
 import '../../features/auth/repository/auth_repository_impl.dart';
+import '../../features/content/repository/content_data_source.dart';
+import '../../features/content/repository/content_repository.dart';
 import '../../features/home/bloc/guest_home_cubit.dart';
 import '../../features/home/repository/home_data_source.dart';
 import '../../features/home/repository/home_repository.dart';
@@ -103,6 +105,14 @@ Future<void> initDependencies() async {
   );
   sl.registerFactory<GuestHomeCubit>(
     () => GuestHomeCubit(sl<HomeRepository>()),
+  );
+
+  // Feature: Public information
+  sl.registerLazySingleton<ContentDataSource>(
+    () => ContentRemoteDataSource(sl<DioClient>()),
+  );
+  sl.registerLazySingleton<ContentRepository>(
+    () => ContentRepositoryImpl(sl<ContentDataSource>()),
   );
 
   // Feature: Auth

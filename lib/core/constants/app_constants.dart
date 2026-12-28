@@ -12,8 +12,7 @@ abstract final class AppConstants {
   static const Duration receiveTimeout = Duration(seconds: 30);
   static const Duration sendTimeout = Duration(seconds: 30);
 
-  // Shown on splash, contact, menu and settings. Names are data, not UI text.
-  static const String developerName = 'Anant Jaiswal';
+  // Shown with the developer's name, which is in the ARB files.
   static const String developerPhone = '+91 97142 52707';
   static const String developerWebsite = 'www.avinyasoftware.com';
 

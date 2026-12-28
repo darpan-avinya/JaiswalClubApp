@@ -12,6 +12,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     on<AuthOtpSubmitted>(_onAuthOtpSubmitted);
     on<AuthLogoutRequested>(_onAuthLogoutRequested);
     on<AuthSessionExpired>(_onAuthSessionExpired);
+    on<AuthAccountDeleted>((event, emit) => emit(const AuthUnauthenticated()));
     on<AuthUserUpdated>((event, emit) => emit(AuthAuthenticated(event.user)));
     on<AuthRefreshRequested>(_onAuthRefreshRequested);
     // A failure is not shown: it is sent again at the next sign-in or start.

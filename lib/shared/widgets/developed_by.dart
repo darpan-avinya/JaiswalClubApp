@@ -18,7 +18,7 @@ class DevelopedBy extends StatelessWidget {
       children: [
         Text(AppLocalizations.of(context).developedBy, style: muted),
         Text(
-          AppConstants.developerName,
+          AppLocalizations.of(context).developerName,
           style: theme.textTheme.titleMedium?.copyWith(
             color: theme.colorScheme.primary,
           ),

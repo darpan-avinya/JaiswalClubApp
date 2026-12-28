@@ -47,6 +47,11 @@ final class AuthLogoutRequested extends AuthEvent {
   const AuthLogoutRequested();
 }
 
+/// The account is gone and the saved session with it; no logout call is made.
+final class AuthAccountDeleted extends AuthEvent {
+  const AuthAccountDeleted();
+}
+
 /// Dispatched when an API call returns 401 Unauthorized.
 final class AuthSessionExpired extends AuthEvent {
   const AuthSessionExpired();

@@ -1,9 +1,9 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/localization/failure_message.dart';
+import '../../../core/localization/format_date.dart';
 import '../../../core/router/route_names.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../shared/widgets/app_error_view.dart';
@@ -106,7 +106,6 @@ class GuestHomeScreen extends StatelessWidget {
       ),
       page(Icons.play_circle_outline, l10n.tileVideos, '/videos'),
       page(Icons.call_outlined, l10n.tileContact, '/contact'),
-      page(Icons.favorite_outline, l10n.tileBiodata, '/non-member/fee'),
     ];
   }
 }
@@ -121,25 +120,109 @@ class _LatestNotice extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final date = notice.date;
     final details = [
-      if (date != null)
-        DateFormat.yMMMd(Localizations.localeOf(context).toLanguageTag())
-            .format(date),
+      if (date != null) formatDate(context, date),
       if (notice.audience.isNotEmpty) notice.audience,
     ].join(' · ');
+
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const SizedBox(height: 16),
-        Text(l10n.latestNotice, style: Theme.of(context).textTheme.titleMedium),
-        const SizedBox(height: 4),
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                l10n.latestNotice,
+                style: theme.textTheme.titleMedium,
+              ),
+            ),
+            TextButton(
+              onPressed: () => context.go(RouteNames.guestNotices),
+              child: Text(l10n.viewAll),
+            ),
+          ],
+        ),
         Card(
-          child: ListTile(
-            leading: const Icon(Icons.campaign_outlined),
-            title: Text(notice.title),
-            subtitle: Text(details),
-            trailing: const Icon(Icons.chevron_right),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
             onTap: () => context.push('/notices/detail'),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                // A tinted head sets the notice apart from the menu above.
+                ColoredBox(
+                  color: colors.primaryContainer,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 10,
+                    ),
+                    child: Row(
+                      children: [
+                        Icon(
+                          Icons.campaign_outlined,
+                          color: colors.onPrimaryContainer,
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            details,
+                            style: theme.textTheme.labelLarge?.copyWith(
+                              color: colors.onPrimaryContainer,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        notice.title,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      if (notice.body.isNotEmpty) ...[
+                        const SizedBox(height: 6),
+                        Text(
+                          notice.body,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.bodySmall,
+                        ),
+                      ],
+                      const SizedBox(height: 10),
+                      Row(
+                        children: [
+                          Text(
+                            l10n.readMore,
+                            style: theme.textTheme.labelLarge?.copyWith(
+                              color: colors.primary,
+                            ),
+                          ),
+                          const SizedBox(width: 4),
+                          Icon(
+                            Icons.arrow_forward,
+                            size: 18,
+                            color: colors.primary,
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ],

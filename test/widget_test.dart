@@ -24,10 +24,10 @@ void main() {
     );
 
     expect(find.text('જાયસ્વાલ ક્લબ'), findsOneWidget);
-    expect(find.text('Anant Jaiswal'), findsOneWidget);
+    expect(find.text('અનંત જાયસ્વાલ'), findsOneWidget);
     expect(find.byType(AppLoader), findsNothing);
     final middle = tester.getCenter(find.byType(Scaffold)).dx;
     expect(tester.getCenter(find.byType(Image)).dx, closeTo(middle, 1));
-    expect(tester.getCenter(find.text('Anant Jaiswal')).dx, closeTo(middle, 1));
+    expect(tester.getCenter(find.text('અનંત જાયસ્વાલ')).dx, closeTo(middle, 1));
   });
 }

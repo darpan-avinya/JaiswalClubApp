@@ -15,6 +15,10 @@ abstract final class RouteNames {
   static const String matrimony = '/matrimony';
   static const String memberEvents = '/my-events';
   static const String menu = '/menu';
+
+  // The guest tabs' screens, opened from the member menu.
+  static const String memberNotices = '/menu/notices';
+  static const String memberGallery = '/menu/gallery';
   static const String register = '/register';
   static const String myProfile = '/profile';
   static const String editProfile = '/profile/edit';

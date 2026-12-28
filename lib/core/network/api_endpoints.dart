@@ -9,9 +9,16 @@ abstract final class ApiEndpoints {
   static const String whoAmI = '/mobile/v1/auth/whoami';
   static const String logout = '/mobile/v1/auth/logout';
   static const String language = '/mobile/v1/auth/language';
+  static const String deleteAccount = '/mobile/v1/auth/delete-account';
 
   // Public content
   static const String home = '/api/v1/home';
+  static const String notices = '/api/v1/notices';
+  static const String trusteeMessages = '/api/v1/trustee-messages';
+  static const String albums = '/api/v1/gallery-albums';
+  static const String videos = '/api/v1/videos';
+  static const String officeBearers = '/api/v1/office-bearers';
+  static const String contact = '/api/v1/contact-info';
 
   // Member profile and the lists of its form
   static const String myProfile = '/api/v1/members/me';

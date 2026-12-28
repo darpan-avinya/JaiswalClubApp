@@ -5,10 +5,12 @@ import 'package:jaiswal_club/core/localization/locale_cubit.dart';
 import 'package:jaiswal_club/core/network/network_info.dart';
 import 'package:jaiswal_club/features/auth/repository/auth_local_data_source.dart';
 import 'package:jaiswal_club/features/auth/repository/auth_remote_data_source.dart';
+import 'package:jaiswal_club/features/content/repository/content_data_source.dart';
 import 'package:jaiswal_club/features/home/repository/home_data_source.dart';
 import 'package:jaiswal_club/features/profile/repository/profile_data_source.dart';
 
 import 'fake_auth.dart';
+import 'fake_content.dart';
 import 'fake_home.dart';
 import 'fake_network.dart';
 import 'fake_profile.dart';
@@ -27,6 +29,11 @@ Future<void> initTestDependencies({AuthRemoteDataSource? auth}) async {
   await replace<AuthRemoteDataSource>(() => auth ?? AuthMockDataSource());
   await replace<ProfileDataSource>(
     () => ProfileMockDataSource(sl<AuthLocalDataSource>()),
+  );
+  await replace<ContentDataSource>(
+    () => ContentMockDataSource(
+      () => GetIt.instance<LocaleCubit>().state?.languageCode,
+    ),
   );
   await replace<HomeDataSource>(
     () => HomeMockDataSource(

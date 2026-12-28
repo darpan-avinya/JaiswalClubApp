@@ -134,21 +134,6 @@ class AppLocalizationsGu extends AppLocalizations {
   String get screenNoticesDetail => 'નોટિસ વિગત';
 
   @override
-  String get screenTrustee => 'ટ્રસ્ટીનો સંદેશ';
-
-  @override
-  String get screenOfficeBearers => 'પદાધિકારી યાદી';
-
-  @override
-  String get screenGalleryPhotos => 'આલ્બમના ફોટા';
-
-  @override
-  String get screenVideos => 'વિડિયો';
-
-  @override
-  String get screenContact => 'સંપર્ક';
-
-  @override
   String get screenEventsFilter => 'ઇવેન્ટ ફિલ્ટર';
 
   @override
@@ -349,9 +334,6 @@ class AppLocalizationsGu extends AppLocalizations {
 
   @override
   String get tileContact => 'સંપર્ક';
-
-  @override
-  String get tileBiodata => 'ફક્ત બાયોડેટા';
 
   @override
   String get latestNotice => 'તાજી નોટિસ';
@@ -576,4 +558,124 @@ class AppLocalizationsGu extends AppLocalizations {
 
   @override
   String get stillPending => 'હજી મંજૂરી મળી નથી. થોડી વાર પછી તપાસજો.';
+
+  @override
+  String get noNotices => 'હજી કોઈ નોટિસ નથી.';
+
+  @override
+  String get noTrusteeMessage => 'હજી કોઈ સંદેશ નથી.';
+
+  @override
+  String get noOfficeBearers => 'હજી કોઈ હોદ્દેદાર નથી.';
+
+  @override
+  String get noAlbums => 'હજી કોઈ આલ્બમ નથી.';
+
+  @override
+  String get noPhotos => 'હજી કોઈ ફોટો નથી.';
+
+  @override
+  String get noVideos => 'હજી કોઈ વીડિયો નથી.';
+
+  @override
+  String get noContact => 'સંપર્કની વિગત હજી ઉપલબ્ધ નથી.';
+
+  @override
+  String get tapToOpen => 'ખોલવા માટે દબાવો';
+
+  @override
+  String get filterAll => 'બધા';
+
+  @override
+  String get levelNational => 'રાષ્ટ્રીય';
+
+  @override
+  String get loginForPhone => 'ફોન માટે લૉગિન કરો';
+
+  @override
+  String get call => 'કૉલ કરો';
+
+  @override
+  String get photoViewerHint =>
+      'ફોટો મોટો જોવા દબાવો. સ્વાઇપ અને ઝૂમ કરી શકાય.';
+
+  @override
+  String get opensInYouTube => 'YouTube માં ખુલશે';
+
+  @override
+  String get officeAddress => 'ઓફિસનું સરનામું';
+
+  @override
+  String get phone => 'ફોન';
+
+  @override
+  String get officeHours => 'ઓફિસનો સમય';
+
+  @override
+  String get facebook => 'Facebook';
+
+  @override
+  String get instagram => 'Instagram';
+
+  @override
+  String get youtube => 'YouTube';
+
+  @override
+  String get whatsApp => 'WhatsApp';
+
+  @override
+  String photoCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ફોટા',
+      one: '1 ફોટો',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get attachment => 'જોડાણ';
+
+  @override
+  String get cannotOpen => 'આ ખોલી શકાયું નહીં.';
+
+  @override
+  String get viewAll => 'બધી જુઓ';
+
+  @override
+  String get readMore => 'વધુ વાંચો';
+
+  @override
+  String get opensInVimeo => 'Vimeo માં ખુલશે';
+
+  @override
+  String get opensInBrowser => 'બ્રાઉઝરમાં ખુલશે';
+
+  @override
+  String get openMap => 'નકશો ખોલો';
+
+  @override
+  String get developerName => 'અનંત જાયસ્વાલ';
+
+  @override
+  String get deleteAccountQuestion => 'તમારું એકાઉન્ટ કાઢી નાખવું છે?';
+
+  @override
+  String get deleteAccountWarning =>
+      'તમારી પ્રોફાઇલ, ફોટો, ઇમેઇલ અને અપલોડ કરેલી ફાઇલો કાયમ માટે કાઢી નાખવામાં આવશે, અને દરેક ફોનમાંથી લોગઆઉટ થશે. આ પાછું ફેરવી શકાશે નહીં.';
+
+  @override
+  String get deleteAccountRecords =>
+      'ક્લબ તમારું નામ અને મોબાઇલ નંબર હજી પણ જોઈ શકશે. કાયદા મુજબ જરૂરી હોય ત્યાં ચુકવણી અને દાનના રેકોર્ડ રાખવામાં આવી શકે.';
+
+  @override
+  String get deleteAccountFinal =>
+      'તમારું એકાઉન્ટ હમણાં કાઢી નાખવામાં આવશે. આ પાછું ફેરવી શકાશે નહીં.';
+
+  @override
+  String get deletePermanently => 'કાઢી નાખો';
+
+  @override
+  String get accountDeleted => 'તમારું એકાઉન્ટ કાઢી નાખ્યું છે.';
 }

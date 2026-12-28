@@ -21,6 +21,9 @@ abstract class AuthRemoteDataSource {
   /// The server writes notifications in this language: `en`, `hi` or `gu`.
   Future<void> setLanguage(String code);
   Future<void> logout();
+
+  /// Erases the account and signs out every phone.
+  Future<void> deleteAccount();
 }
 
 class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
@@ -98,5 +101,10 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   @override
   Future<void> logout() async {
     await _dioClient.post<void>(ApiEndpoints.logout);
+  }
+
+  @override
+  Future<void> deleteAccount() async {
+    await _dioClient.post<void>(ApiEndpoints.deleteAccount);
   }
 }

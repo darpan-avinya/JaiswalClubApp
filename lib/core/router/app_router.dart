@@ -5,10 +5,22 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../features/auth/bloc/auth_bloc.dart';
+import '../../features/auth/bloc/delete_account_cubit.dart';
+import '../../features/auth/repository/auth_repository.dart';
+import '../../features/auth/screens/delete_account_screen.dart';
 import '../../features/auth/bloc/auth_state.dart';
 import '../../features/auth/screens/login_screen.dart';
 import '../../features/auth/screens/splash_screen.dart';
 import '../../features/auth/widgets/logout_button.dart';
+import '../../features/content/models/content_models.dart';
+import '../../features/content/screens/album_photos_screen.dart';
+import '../../features/content/screens/contact_screen.dart';
+import '../../features/content/screens/gallery_screen.dart';
+import '../../features/content/screens/notice_detail_screen.dart';
+import '../../features/content/screens/notices_screen.dart';
+import '../../features/content/screens/office_bearers_screen.dart';
+import '../../features/content/screens/trustee_screen.dart';
+import '../../features/content/screens/videos_screen.dart';
 import '../../features/home/bloc/guest_home_cubit.dart';
 import '../../features/home/screens/guest_home_screen.dart';
 import '../../features/home/screens/member_home_screen.dart';
@@ -85,8 +97,50 @@ abstract final class AppRouter {
             child: const ProfileFormScreen(),
           ),
         ),
+        GoRoute(
+          path: '/settings/delete-account',
+          builder: (context, state) => BlocProvider(
+            create: (_) => DeleteAccountCubit(sl<AuthRepository>()),
+            child: const DeleteAccountScreen(),
+          ),
+        ),
         _guestShell(),
         _memberShell(),
+        // Public information. Details get the tapped item as `extra`.
+        GoRoute(
+          path: RouteNames.memberNotices,
+          builder: (context, state) => const NoticesScreen(),
+        ),
+        GoRoute(
+          path: RouteNames.memberGallery,
+          builder: (context, state) => const GalleryScreen(),
+        ),
+        GoRoute(
+          path: '/notices/detail',
+          builder: (context, state) =>
+              NoticeDetailScreen(notice: state.extra as Notice?),
+        ),
+        GoRoute(
+          path: '/gallery/photos',
+          builder: (context, state) =>
+              AlbumPhotosScreen(album: state.extra as Album?),
+        ),
+        GoRoute(
+          path: '/trustee',
+          builder: (context, state) => const TrusteeScreen(),
+        ),
+        GoRoute(
+          path: '/office-bearers',
+          builder: (context, state) => const OfficeBearersScreen(),
+        ),
+        GoRoute(
+          path: '/videos',
+          builder: (context, state) => const VideosScreen(),
+        ),
+        GoRoute(
+          path: '/contact',
+          builder: (context, state) => const ContactScreen(),
+        ),
         for (final screen in pendingScreens)
           GoRoute(
             path: screen.path,
@@ -139,6 +193,7 @@ abstract final class AppRouter {
       RouteNames.menu: Access.matrimony,
       RouteNames.myProfile: Access.matrimony,
       RouteNames.editProfile: Access.matrimony,
+      '/settings/delete-account': Access.matrimony,
     };
     for (final screen in pendingScreens) {
       if (screen.path == location) return screen.access;
@@ -166,8 +221,22 @@ abstract final class AppRouter {
             ),
           ],
         ),
-        _tab(RouteNames.guestNotices, (l) => l.navNotices, ['/notices/detail']),
-        _tab(RouteNames.guestGallery, (l) => l.navGallery, ['/gallery/photos']),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: RouteNames.guestNotices,
+              builder: (context, state) => const NoticesScreen(),
+            ),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: RouteNames.guestGallery,
+              builder: (context, state) => const GalleryScreen(),
+            ),
+          ],
+        ),
         _tab(RouteNames.guestEvents, (l) => l.navEvents, [
           '/events/filter',
           '/events/detail',
@@ -228,6 +297,12 @@ abstract final class AppRouter {
         ]),
         _tab(RouteNames.menu, (l) => l.navMenu, [
           '/profile',
+          RouteNames.memberNotices,
+          RouteNames.memberGallery,
+          '/trustee',
+          '/office-bearers',
+          '/videos',
+          '/contact',
           '/directory',
           '/notifications',
           '/donation',
@@ -248,6 +323,13 @@ abstract final class AppRouter {
     return switch (path) {
       RouteNames.language => l.language,
       '/profile' => l.profile,
+      RouteNames.memberNotices => l.navNotices,
+      RouteNames.memberGallery => l.navGallery,
+      '/trustee' => l.tileTrustee,
+      '/office-bearers' => l.tileOfficeBearers,
+      '/videos' => l.tileVideos,
+      '/contact' => l.tileContact,
+      '/settings/delete-account' => l.screenSettingsDeleteAccount,
       '/directory' => l.moduleDirectory,
       '/notifications' => l.moduleNotifications,
       '/donation' => l.moduleDonation,

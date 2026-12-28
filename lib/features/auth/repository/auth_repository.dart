@@ -25,4 +25,7 @@ abstract class AuthRepository {
   Future<Result<void>> setLanguage(String code);
 
   Future<Result<void>> logout();
+
+  /// The saved session is removed only when the server has deleted.
+  Future<Result<void>> deleteAccount();
 }

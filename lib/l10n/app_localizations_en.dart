@@ -135,21 +135,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get screenNoticesDetail => 'Notice Detail';
 
   @override
-  String get screenTrustee => 'Trustee Message';
-
-  @override
-  String get screenOfficeBearers => 'Office-bearer List';
-
-  @override
-  String get screenGalleryPhotos => 'Album Photos';
-
-  @override
-  String get screenVideos => 'Video Links';
-
-  @override
-  String get screenContact => 'Contact Us';
-
-  @override
   String get screenEventsFilter => 'Event Filter';
 
   @override
@@ -351,9 +336,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tileContact => 'Contact Us';
-
-  @override
-  String get tileBiodata => 'Biodata Only';
 
   @override
   String get latestNotice => 'Latest Notice';
@@ -581,4 +563,124 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stillPending => 'Not approved yet. Please try again later.';
+
+  @override
+  String get noNotices => 'No notices yet.';
+
+  @override
+  String get noTrusteeMessage => 'No message yet.';
+
+  @override
+  String get noOfficeBearers => 'No office bearers to show yet.';
+
+  @override
+  String get noAlbums => 'No albums yet.';
+
+  @override
+  String get noPhotos => 'No photos yet.';
+
+  @override
+  String get noVideos => 'No videos yet.';
+
+  @override
+  String get noContact => 'Contact details are not available yet.';
+
+  @override
+  String get tapToOpen => 'Tap to open';
+
+  @override
+  String get filterAll => 'All';
+
+  @override
+  String get levelNational => 'National';
+
+  @override
+  String get loginForPhone => 'Login for phone';
+
+  @override
+  String get call => 'Call';
+
+  @override
+  String get photoViewerHint =>
+      'Tap a photo for full screen. Swipe and pinch to zoom.';
+
+  @override
+  String get opensInYouTube => 'Opens in YouTube';
+
+  @override
+  String get officeAddress => 'Office address';
+
+  @override
+  String get phone => 'Phone';
+
+  @override
+  String get officeHours => 'Office hours';
+
+  @override
+  String get facebook => 'Facebook';
+
+  @override
+  String get instagram => 'Instagram';
+
+  @override
+  String get youtube => 'YouTube';
+
+  @override
+  String get whatsApp => 'WhatsApp';
+
+  @override
+  String photoCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count photos',
+      one: '1 photo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get attachment => 'Attachment';
+
+  @override
+  String get cannotOpen => 'Could not open this.';
+
+  @override
+  String get viewAll => 'View all';
+
+  @override
+  String get readMore => 'Read more';
+
+  @override
+  String get opensInVimeo => 'Opens in Vimeo';
+
+  @override
+  String get opensInBrowser => 'Opens in browser';
+
+  @override
+  String get openMap => 'Open map';
+
+  @override
+  String get developerName => 'Anant Jaiswal';
+
+  @override
+  String get deleteAccountQuestion => 'Delete your account?';
+
+  @override
+  String get deleteAccountWarning =>
+      'Your profile, photo, email and uploaded files will be permanently removed, and every phone will be signed out. This cannot be undone.';
+
+  @override
+  String get deleteAccountRecords =>
+      'The club can still see your name and mobile number. Payment and donation records may be kept where the law requires it.';
+
+  @override
+  String get deleteAccountFinal =>
+      'Your account will be deleted now. This cannot be undone.';
+
+  @override
+  String get deletePermanently => 'Delete';
+
+  @override
+  String get accountDeleted => 'Your account has been deleted.';
 }

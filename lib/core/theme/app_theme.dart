@@ -63,6 +63,8 @@ abstract final class AppTheme {
       ),
       cardTheme: CardThemeData(
         elevation: 0,
+        // Cards line up with pictures and buttons above and below them.
+        margin: const EdgeInsets.symmetric(vertical: 4),
         color: colorScheme.surface,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
@@ -87,6 +89,7 @@ abstract final class AppTheme {
           borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
         ),
       ),
+      chipTheme: const ChipThemeData(shape: StadiumBorder()),
       popupMenuTheme: PopupMenuThemeData(
         color: colorScheme.surface,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),

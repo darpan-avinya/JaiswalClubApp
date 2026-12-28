@@ -15,42 +15,6 @@ class PendingScreen {
 
 final List<PendingScreen> pendingScreens = [
   PendingScreen(
-    '/notices/detail',
-    (l) => l.screenNoticesDetail,
-    (l) => l.modulePublic,
-    Access.public,
-  ),
-  PendingScreen(
-    '/trustee',
-    (l) => l.screenTrustee,
-    (l) => l.modulePublic,
-    Access.public,
-  ),
-  PendingScreen(
-    '/office-bearers',
-    (l) => l.screenOfficeBearers,
-    (l) => l.modulePublic,
-    Access.public,
-  ),
-  PendingScreen(
-    '/gallery/photos',
-    (l) => l.screenGalleryPhotos,
-    (l) => l.modulePublic,
-    Access.public,
-  ),
-  PendingScreen(
-    '/videos',
-    (l) => l.screenVideos,
-    (l) => l.modulePublic,
-    Access.public,
-  ),
-  PendingScreen(
-    '/contact',
-    (l) => l.screenContact,
-    (l) => l.modulePublic,
-    Access.public,
-  ),
-  PendingScreen(
     '/events/filter',
     (l) => l.screenEventsFilter,
     (l) => l.navEvents,
@@ -72,12 +36,6 @@ final List<PendingScreen> pendingScreens = [
     '/settings',
     (l) => l.screenSettings,
     (l) => l.moduleAuth,
-    Access.matrimony,
-  ),
-  PendingScreen(
-    '/settings/delete-account',
-    (l) => l.screenSettingsDeleteAccount,
-    (l) => l.moduleSettings,
     Access.matrimony,
   ),
   PendingScreen(

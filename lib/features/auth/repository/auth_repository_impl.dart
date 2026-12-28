@@ -50,6 +50,12 @@ class AuthRepositoryImpl implements AuthRepository {
   Future<Result<void>> setLanguage(String code) =>
       _online(() => _remoteDataSource.setLanguage(code));
 
+  @override
+  Future<Result<void>> deleteAccount() => _online(() async {
+    await _remoteDataSource.deleteAccount();
+    await _localDataSource.clearSession();
+  });
+
   Future<Result<T>> _online<T>(Future<T> Function() action) async {
     if (!await _networkInfo.isConnected) {
       return const ErrorResult(NetworkFailure(message: ''));

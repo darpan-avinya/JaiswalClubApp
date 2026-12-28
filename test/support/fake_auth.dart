@@ -87,4 +87,9 @@ class AuthMockDataSource implements AuthRemoteDataSource {
 
   @override
   Future<void> logout() async {}
+
+  bool deleted = false;
+
+  @override
+  Future<void> deleteAccount() async => deleted = true;
 }

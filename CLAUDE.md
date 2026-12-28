@@ -38,6 +38,7 @@ assets/images/                 લોગો
 
 - **State:** Bloc/Cubit. **Navigation:** go_router. **DI:** get_it (`sl`).
 - **Data flow:** Screen → Bloc → Repository (abstract) → DataSource (Remote અને Mock). Screen માંથી સીધો API call નહીં.
+- **Pagination (ફરજિયાત):** API `page` / `pageSize` આપે તે દરેક list માં pagination implement કરવું (`core/pagination/paged.dart`, `PagedCubit` / `PagedContentView`, `AppLoadMore`). બધું એક સાથે ન માંગવું.
 - **Data:** App માં બધો data API માંથી જ. `lib/` માં mock કે sample data ન મૂકવો. API ન હોય ત્યાં screen ખાલી / "coming soon" રાખવી. Test માટે નકલી data source `test/support/` માં (`initTestDependencies()`).
 - **API log:** debug build માં `ApiLogInterceptor` URL, request, response પૂરેપૂરા છાપે છે (token, OTP, phone પણ; development માટે). Release build કંઈ છાપતી નથી.
 - **Widget import:** `package:material_ui/material_ui.dart` (`package:flutter/material.dart` નહીં).
@@ -46,7 +47,7 @@ assets/images/                 લોગો
   - Screen માં સીધું લખાણ નહીં. પહેલાં `app_en.arb`, `app_gu.arb`, `app_hi.arb` માં ઉમેરવું, `flutter gen-l10n` ચલાવવું, પછી `AppLocalizations.of(context)` વાપરવું.
   - Error: Bloc state માં `Failure` રાખવી, UI માં `failureMessage()` થી બતાવવી. API ને `Accept-Language` header જાય છે.
   - તારીખ, સમય અને રકમ `intl` થી પસંદ કરેલી ભાષા મુજબ format કરવી.
-  - અપવાદ ફક્ત: ભાષા પસંદગીમાં ભાષાના પોતાના નામ, અને API/યુઝરનો data (નામ, નોટિસ વગેરે).
+  - અપવાદ ફક્ત: ભાષા પસંદગીમાં ભાષાના પોતાના નામ, અને API/યુઝરનો data (નામ, નોટિસ વગેરે). આપણે code માં લખેલાં નામ (જેમ કે developer નું નામ) પણ ભાષા મુજબ, ARB માંથી.
   - `test/core/localization_test.dart` આ તપાસે છે. એને બંધ કે ઢીલો કરવો નહીં.
 - **Common UI (ફરજિયાત):** એક જ પ્રકારની વસ્તુ આખી app માં એક જ widget થી બનાવવી. Screen માં પોતાનો અલગ snackbar, dialog, popup કે bottomsheet ન બનાવવો.
   - Snackbar: `AppSnackBar.show(context, message, type: ...)` (floating). રંગ: `info` ઘેરો (સામાન્ય સૂચના), `success` લીલો (કામ થઈ ગયું), `warning` કેસરી (ધ્યાન આપો), `error` લાલ (ભૂલ / નિષ્ફળ).
@@ -57,7 +58,7 @@ assets/images/                 લોગો
   - Button હંમેશા pill (સંપૂર્ણ ગોળ) આકારના. આકાર અને ઊંચાઈ theme માંથી આવે છે; screen માં `shape` કે `minimumSize` ન આપવા.
   - Button, text field, loading, error: `shared/widgets` ના `AppButton`, `AppTextField`, `AppLoadingIndicator`, `AppErrorView`.
   - Loader: હંમેશા `AppLoader` / `AppLoadingIndicator` (`loading_animation_widget`); કાચું `CircularProgressIndicator` નહીં.
-  - Shimmer: દર્પણ કહે તે જગ્યાએ `AppShimmer`, જે લોડ થાય છે તેના જ size નું (હાલ: banner). બાકી બધે loader.
+  - Shimmer: દર્પણ કહે તે જગ્યાએ `AppShimmer`, જે લોડ થાય છે તેના જ size નું (હાલ: banner, gallery album, album ના photo, server ની છબીઓ, map). બાકી બધે loader.
   - નવી screen અને કોઈ pattern બે જગ્યાએ વપરાય તો પહેલાં `shared/widgets` માં common widget બનાવવો. ખૂણા, અંતર અને રંગ theme માં બદલવા, screen માં નહીં.
   - `test/shared_widgets_test.dart` કાચા `SnackBar` / `showDialog` / `showModalBottomSheet` પકડે છે. એને ઢીલો ન કરવો.
   - Bottom tabs વાળી નવી shell માં `BackToHomeScope` વાપરવો (બીજી tab પરથી back = Home; Home પર બે વાર back = બહાર).

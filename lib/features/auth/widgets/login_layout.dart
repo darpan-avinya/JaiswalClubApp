@@ -1,7 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../core/constants/app_constants.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../l10n/app_localizations.dart';
 import 'login_rings.dart';
@@ -128,7 +127,7 @@ class LoginLayout extends StatelessWidget {
                                 const Spacer(),
                                 const SizedBox(height: 12),
                                 Text(
-                                  l.developedByName(AppConstants.developerName),
+                                  l.developedByName(l.developerName),
                                   textAlign: TextAlign.center,
                                   style: theme.textTheme.bodySmall?.copyWith(
                                     color: theme.colorScheme.outline,

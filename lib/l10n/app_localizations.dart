@@ -340,36 +340,6 @@ abstract class AppLocalizations {
   /// **'Notice Detail'**
   String get screenNoticesDetail;
 
-  /// No description provided for @screenTrustee.
-  ///
-  /// In en, this message translates to:
-  /// **'Trustee Message'**
-  String get screenTrustee;
-
-  /// No description provided for @screenOfficeBearers.
-  ///
-  /// In en, this message translates to:
-  /// **'Office-bearer List'**
-  String get screenOfficeBearers;
-
-  /// No description provided for @screenGalleryPhotos.
-  ///
-  /// In en, this message translates to:
-  /// **'Album Photos'**
-  String get screenGalleryPhotos;
-
-  /// No description provided for @screenVideos.
-  ///
-  /// In en, this message translates to:
-  /// **'Video Links'**
-  String get screenVideos;
-
-  /// No description provided for @screenContact.
-  ///
-  /// In en, this message translates to:
-  /// **'Contact Us'**
-  String get screenContact;
-
   /// No description provided for @screenEventsFilter.
   ///
   /// In en, this message translates to:
@@ -765,12 +735,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Contact Us'**
   String get tileContact;
-
-  /// No description provided for @tileBiodata.
-  ///
-  /// In en, this message translates to:
-  /// **'Biodata Only'**
-  String get tileBiodata;
 
   /// No description provided for @latestNotice.
   ///
@@ -1203,6 +1167,222 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not approved yet. Please try again later.'**
   String get stillPending;
+
+  /// No description provided for @noNotices.
+  ///
+  /// In en, this message translates to:
+  /// **'No notices yet.'**
+  String get noNotices;
+
+  /// No description provided for @noTrusteeMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'No message yet.'**
+  String get noTrusteeMessage;
+
+  /// No description provided for @noOfficeBearers.
+  ///
+  /// In en, this message translates to:
+  /// **'No office bearers to show yet.'**
+  String get noOfficeBearers;
+
+  /// No description provided for @noAlbums.
+  ///
+  /// In en, this message translates to:
+  /// **'No albums yet.'**
+  String get noAlbums;
+
+  /// No description provided for @noPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'No photos yet.'**
+  String get noPhotos;
+
+  /// No description provided for @noVideos.
+  ///
+  /// In en, this message translates to:
+  /// **'No videos yet.'**
+  String get noVideos;
+
+  /// No description provided for @noContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact details are not available yet.'**
+  String get noContact;
+
+  /// No description provided for @tapToOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to open'**
+  String get tapToOpen;
+
+  /// No description provided for @filterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get filterAll;
+
+  /// No description provided for @levelNational.
+  ///
+  /// In en, this message translates to:
+  /// **'National'**
+  String get levelNational;
+
+  /// No description provided for @loginForPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Login for phone'**
+  String get loginForPhone;
+
+  /// No description provided for @call.
+  ///
+  /// In en, this message translates to:
+  /// **'Call'**
+  String get call;
+
+  /// No description provided for @photoViewerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a photo for full screen. Swipe and pinch to zoom.'**
+  String get photoViewerHint;
+
+  /// No description provided for @opensInYouTube.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens in YouTube'**
+  String get opensInYouTube;
+
+  /// No description provided for @officeAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Office address'**
+  String get officeAddress;
+
+  /// No description provided for @phone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get phone;
+
+  /// No description provided for @officeHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Office hours'**
+  String get officeHours;
+
+  /// No description provided for @facebook.
+  ///
+  /// In en, this message translates to:
+  /// **'Facebook'**
+  String get facebook;
+
+  /// No description provided for @instagram.
+  ///
+  /// In en, this message translates to:
+  /// **'Instagram'**
+  String get instagram;
+
+  /// No description provided for @youtube.
+  ///
+  /// In en, this message translates to:
+  /// **'YouTube'**
+  String get youtube;
+
+  /// No description provided for @whatsApp.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp'**
+  String get whatsApp;
+
+  /// No description provided for @photoCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 photo} other{{count} photos}}'**
+  String photoCount(int count);
+
+  /// No description provided for @attachment.
+  ///
+  /// In en, this message translates to:
+  /// **'Attachment'**
+  String get attachment;
+
+  /// No description provided for @cannotOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open this.'**
+  String get cannotOpen;
+
+  /// No description provided for @viewAll.
+  ///
+  /// In en, this message translates to:
+  /// **'View all'**
+  String get viewAll;
+
+  /// No description provided for @readMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Read more'**
+  String get readMore;
+
+  /// No description provided for @opensInVimeo.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens in Vimeo'**
+  String get opensInVimeo;
+
+  /// No description provided for @opensInBrowser.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens in browser'**
+  String get opensInBrowser;
+
+  /// No description provided for @openMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Open map'**
+  String get openMap;
+
+  /// No description provided for @developerName.
+  ///
+  /// In en, this message translates to:
+  /// **'Anant Jaiswal'**
+  String get developerName;
+
+  /// No description provided for @deleteAccountQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete your account?'**
+  String get deleteAccountQuestion;
+
+  /// No description provided for @deleteAccountWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile, photo, email and uploaded files will be permanently removed, and every phone will be signed out. This cannot be undone.'**
+  String get deleteAccountWarning;
+
+  /// No description provided for @deleteAccountRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'The club can still see your name and mobile number. Payment and donation records may be kept where the law requires it.'**
+  String get deleteAccountRecords;
+
+  /// No description provided for @deleteAccountFinal.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account will be deleted now. This cannot be undone.'**
+  String get deleteAccountFinal;
+
+  /// No description provided for @deletePermanently.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get deletePermanently;
+
+  /// No description provided for @accountDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account has been deleted.'**
+  String get accountDeleted;
 }
 
 class _AppLocalizationsDelegate

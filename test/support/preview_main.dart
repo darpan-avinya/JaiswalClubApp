@@ -6,8 +6,10 @@ import 'package:jaiswal_club/app.dart';
 import 'package:jaiswal_club/core/di/injection_container.dart';
 import 'package:jaiswal_club/core/localization/locale_cubit.dart';
 import 'package:jaiswal_club/features/content/repository/content_data_source.dart';
+import 'package:jaiswal_club/features/membership/repository/membership_data_source.dart';
 
 import 'fake_content.dart';
+import 'fake_membership.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -16,5 +18,7 @@ Future<void> main() async {
   sl.registerLazySingleton<ContentDataSource>(
     () => ContentMockDataSource(() => sl<LocaleCubit>().state?.languageCode),
   );
+  await sl.unregister<MembershipDataSource>();
+  sl.registerLazySingleton<MembershipDataSource>(MembershipMockDataSource.new);
   runApp(const JaiswalClubApp());
 }

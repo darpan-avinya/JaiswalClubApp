@@ -132,7 +132,7 @@ void main() {
     await tester.pumpAndSettle();
 
     await tap(find.text('Menu'));
-    await tap(find.text('Profile'));
+    await tap(find.text('View profile'));
     expect(find.text('Asha Jaiswal'), findsOneWidget);
     // No photo: the first letters of the name stand for it.
     expect(find.text('AJ'), findsOneWidget);

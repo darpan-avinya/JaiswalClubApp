@@ -11,7 +11,6 @@ import '../../features/auth/screens/delete_account_screen.dart';
 import '../../features/auth/bloc/auth_state.dart';
 import '../../features/auth/screens/login_screen.dart';
 import '../../features/auth/screens/splash_screen.dart';
-import '../../features/auth/widgets/logout_button.dart';
 import '../../features/content/models/content_models.dart';
 import '../../features/content/screens/album_photos_screen.dart';
 import '../../features/content/screens/contact_screen.dart';
@@ -24,11 +23,22 @@ import '../../features/content/screens/videos_screen.dart';
 import '../../features/home/bloc/guest_home_cubit.dart';
 import '../../features/home/screens/guest_home_screen.dart';
 import '../../features/home/screens/member_home_screen.dart';
+import '../../features/home/screens/menu_screen.dart';
 import '../../features/language/screens/language_screen.dart';
+import '../../features/membership/bloc/payment_cubit.dart';
+import '../../features/membership/models/membership.dart';
+import '../../features/membership/repository/membership_repository.dart';
+import '../../features/membership/screens/membership_status_screen.dart';
+import '../../features/membership/screens/payment_result_screen.dart';
+import '../../features/membership/screens/payment_screen.dart';
+import '../../features/membership/screens/plans_screen.dart';
 import '../../features/placeholder/screens/placeholder_screen.dart';
 import '../../features/profile/bloc/profile_form_cubit.dart';
+import '../../features/profile/repository/profile_repository.dart';
 import '../../features/profile/screens/profile_form_screen.dart';
 import '../../features/profile/screens/profile_screen.dart';
+import '../../features/settings/bloc/phone_privacy_cubit.dart';
+import '../../features/settings/screens/settings_screen.dart';
 import '../../features/shell/tab_shell.dart';
 import '../../features/startup/bloc/startup_cubit.dart';
 import '../../l10n/app_localizations.dart';
@@ -98,11 +108,41 @@ abstract final class AppRouter {
           ),
         ),
         GoRoute(
+          path: '/settings',
+          builder: (context, state) => BlocProvider(
+            create: (_) => PhonePrivacyCubit(sl<ProfileRepository>()),
+            child: const SettingsScreen(),
+          ),
+        ),
+        GoRoute(
           path: '/settings/delete-account',
           builder: (context, state) => BlocProvider(
             create: (_) => DeleteAccountCubit(sl<AuthRepository>()),
             child: const DeleteAccountScreen(),
           ),
+        ),
+        GoRoute(
+          path: RouteNames.membershipPlans,
+          builder: (context, state) => const PlansScreen(),
+        ),
+        GoRoute(
+          path: RouteNames.membershipPay,
+          builder: (context, state) => BlocProvider(
+            create: (_) => PaymentCubit(sl<MembershipRepository>()),
+            child: const PaymentScreen(),
+          ),
+        ),
+        GoRoute(
+          path: RouteNames.membershipResult,
+          // Only reachable right after sending a payment.
+          redirect: (context, state) =>
+              state.extra is Membership ? null : RouteNames.membershipStatus,
+          builder: (context, state) =>
+              PaymentResultScreen(membership: state.extra! as Membership),
+        ),
+        GoRoute(
+          path: RouteNames.membershipStatus,
+          builder: (context, state) => const MembershipStatusScreen(),
         ),
         _guestShell(),
         _memberShell(),
@@ -184,7 +224,7 @@ abstract final class AppRouter {
     return user == null ? RouteNames.login : home;
   }
 
-  @visibleForTesting
+  /// Also used by screens to hide what the user may not open.
   static Access accessFor(String location) {
     const tabs = {
       RouteNames.memberHome: Access.member,
@@ -193,6 +233,10 @@ abstract final class AppRouter {
       RouteNames.menu: Access.matrimony,
       RouteNames.myProfile: Access.matrimony,
       RouteNames.editProfile: Access.matrimony,
+      RouteNames.membershipPay: Access.matrimony,
+      RouteNames.membershipResult: Access.matrimony,
+      RouteNames.membershipStatus: Access.matrimony,
+      '/settings': Access.matrimony,
       '/settings/delete-account': Access.matrimony,
     };
     for (final screen in pendingScreens) {
@@ -256,6 +300,8 @@ abstract final class AppRouter {
         return TabShell(
           shell: shell,
           homeIndex: nonMember ? 1 : 0,
+          // Home and Events are for members.
+          visibleTabs: nonMember ? const [1, 3] : null,
           destinations: [
             NavigationDestination(
               icon: const Icon(Icons.home_outlined),
@@ -281,7 +327,12 @@ abstract final class AppRouter {
           routes: [
             GoRoute(
               path: RouteNames.memberHome,
-              builder: (context, state) => const MemberHomeScreen(),
+              builder: (context, state) => BlocProvider<GuestHomeCubit>(
+                // A new language means new content from the server.
+                key: ValueKey(Localizations.localeOf(context)),
+                create: (_) => sl<GuestHomeCubit>()..load(),
+                child: const MemberHomeScreen(),
+              ),
             ),
           ],
         ),
@@ -295,58 +346,24 @@ abstract final class AppRouter {
           '/my-events/feedback',
           '/my-events/week',
         ]),
-        _tab(RouteNames.menu, (l) => l.navMenu, [
-          '/profile',
-          RouteNames.memberNotices,
-          RouteNames.memberGallery,
-          '/trustee',
-          '/office-bearers',
-          '/videos',
-          '/contact',
-          '/directory',
-          '/notifications',
-          '/donation',
-          '/feedback',
-          '/benefits',
-          '/reports',
-          '/campaigns',
-          '/settings',
-          '/settings/delete-account',
-          RouteNames.language,
-        ], logout: true),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: RouteNames.menu,
+              builder: (context, state) => const MenuScreen(),
+            ),
+          ],
+        ),
       ],
     );
   }
 
-  /// Label of a link to [path]. Menu entries use the module name.
-  static String _linkLabel(AppLocalizations l, String path) {
-    return switch (path) {
-      RouteNames.language => l.language,
-      '/profile' => l.profile,
-      RouteNames.memberNotices => l.navNotices,
-      RouteNames.memberGallery => l.navGallery,
-      '/trustee' => l.tileTrustee,
-      '/office-bearers' => l.tileOfficeBearers,
-      '/videos' => l.tileVideos,
-      '/contact' => l.tileContact,
-      '/settings/delete-account' => l.screenSettingsDeleteAccount,
-      '/directory' => l.moduleDirectory,
-      '/notifications' => l.moduleNotifications,
-      '/donation' => l.moduleDonation,
-      '/feedback' => l.moduleFeedback,
-      '/benefits' => l.moduleBenefits,
-      '/reports' => l.moduleReports,
-      '/campaigns' => l.moduleCampaigns,
-      _ => pendingScreens.firstWhere((s) => s.path == path).name(l),
-    };
-  }
-
+  /// A tab that is not built yet: its title and links to its screens.
   static StatefulShellBranch _tab(
     String path,
     String Function(AppLocalizations) title,
-    List<String> paths, {
-    bool logout = false,
-  }) {
+    List<String> paths,
+  ) {
     return StatefulShellBranch(
       routes: [
         GoRoute(
@@ -355,8 +372,10 @@ abstract final class AppRouter {
             final l = AppLocalizations.of(context);
             return PlaceholderScreen(
               title: title(l),
-              links: {for (final p in paths) _linkLabel(l, p): p},
-              actions: [if (logout) const LogoutButton()],
+              links: {
+                for (final p in paths)
+                  pendingScreens.firstWhere((s) => s.path == p).name(l): p,
+              },
             );
           },
         ),

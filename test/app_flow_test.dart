@@ -117,17 +117,16 @@ void main() {
     expect(find.text('ચકાસો'), findsOneWidget);
     await tester.enterText(find.byType(TextFormField), '1234');
     await tap(find.byType(FilledButton));
-    expect(find.text('સ્વાગત છે, Sample Member'), findsOneWidget);
+    expect(find.byIcon(Icons.notifications_outlined), findsOneWidget);
 
     // Members: back also returns to the home tab first.
-    // Member Home has the same logout button, and it asks too.
-    await tap(find.byIcon(Icons.logout));
-    expect(find.text('શું તમે ખરેખર લૉગઆઉટ કરવા માંગો છો?'), findsOneWidget);
-    await tap(find.text('રદ કરો'));
+    // Logout lives in Menu and Settings; Home has the notification bell.
+    expect(find.byIcon(Icons.logout), findsNothing);
+    expect(find.byIcon(Icons.notifications_outlined), findsOneWidget);
 
     await tap(find.text('મેનુ'));
     await back();
-    expect(find.text('સ્વાગત છે, Sample Member'), findsOneWidget);
+    expect(find.byIcon(Icons.notifications_outlined), findsOneWidget);
 
     await tap(find.text('મેનુ'));
     // Logout asks first; cancel keeps the user signed in.

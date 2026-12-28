@@ -8,32 +8,33 @@ import '../../../shared/widgets/app_bottom_sheet.dart';
 import '../bloc/auth_bloc.dart';
 import '../bloc/auth_event.dart';
 
+/// Asks, then signs out. Used by every logout control.
+Future<void> confirmLogout(BuildContext context) async {
+  final l = AppLocalizations.of(context);
+  final confirmed = await showAppConfirmSheet(
+    context,
+    icon: Icons.logout,
+    title: l.logout,
+    message: l.logoutConfirmMessage,
+    confirmLabel: l.logout,
+    destructive: true,
+  );
+  if (!confirmed || !context.mounted) return;
+  final bloc = context.read<AuthBloc>();
+  context.go(RouteNames.guestHome);
+  bloc.add(const AuthLogoutRequested());
+}
+
 /// Logout icon for an app bar. Always asks before signing out.
 class LogoutButton extends StatelessWidget {
   const LogoutButton({super.key});
-
-  Future<void> _logout(BuildContext context) async {
-    final l = AppLocalizations.of(context);
-    final confirmed = await showAppConfirmSheet(
-      context,
-      icon: Icons.logout,
-      title: l.logout,
-      message: l.logoutConfirmMessage,
-      confirmLabel: l.logout,
-      destructive: true,
-    );
-    if (!confirmed || !context.mounted) return;
-    final bloc = context.read<AuthBloc>();
-    context.go(RouteNames.guestHome);
-    bloc.add(const AuthLogoutRequested());
-  }
 
   @override
   Widget build(BuildContext context) {
     return IconButton(
       tooltip: AppLocalizations.of(context).logout,
       icon: const Icon(Icons.logout),
-      onPressed: () => _logout(context),
+      onPressed: () => confirmLogout(context),
     );
   }
 }

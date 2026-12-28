@@ -683,4 +683,141 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get accountDeleted => 'Your account has been deleted.';
+
+  @override
+  String get noMembershipDetails => 'Membership details are not available yet.';
+
+  @override
+  String get becomeMemberTitle => 'Become a Member';
+
+  @override
+  String get memberBenefitsLine => 'Directory, events, matrimony and more';
+
+  @override
+  String get lifetimeMembership => 'Lifetime Membership';
+
+  @override
+  String get allMemberFeatures => 'All member features';
+
+  @override
+  String get choosePlan => 'Choose';
+
+  @override
+  String get alreadyMember => 'You are already a member.';
+
+  @override
+  String get paymentWaitingNote =>
+      'Your payment is waiting for the office to confirm it.';
+
+  @override
+  String get paymentsClosed =>
+      'Membership payments are not being accepted right now.';
+
+  @override
+  String get planLabel => 'Plan';
+
+  @override
+  String get nameLabel => 'Name';
+
+  @override
+  String get totalLabel => 'Total';
+
+  @override
+  String payStepOne(String amount) {
+    return '1. Pay $amount to this UPI ID';
+  }
+
+  @override
+  String get upiIdLabel => 'UPI ID';
+
+  @override
+  String get copy => 'Copy';
+
+  @override
+  String get upiCopied => 'UPI ID copied.';
+
+  @override
+  String get payStepTwo => '2. Enter the payment details';
+
+  @override
+  String get methodUpi => 'UPI';
+
+  @override
+  String get methodCard => 'Card';
+
+  @override
+  String get methodNetBanking => 'Net Banking';
+
+  @override
+  String get transactionNumber => 'Transaction number';
+
+  @override
+  String get transactionRequired => 'Enter the transaction number';
+
+  @override
+  String get submitPayment => 'Submit';
+
+  @override
+  String get officeConfirmsNote =>
+      'Your membership starts after the office confirms the money has arrived.';
+
+  @override
+  String get paymentSentTitle => 'Payment details sent';
+
+  @override
+  String get viewStatus => 'View status';
+
+  @override
+  String get goHome => 'Go to Home';
+
+  @override
+  String get lifetimeMember => 'Lifetime Member';
+
+  @override
+  String get notMemberYet => 'You are not a member yet';
+
+  @override
+  String get paymentWaiting => 'Waiting for confirmation';
+
+  @override
+  String get paymentConfirmed => 'Confirmed';
+
+  @override
+  String get paymentNotReceived => 'Payment not received';
+
+  @override
+  String get receiptNumber => 'Receipt no.';
+
+  @override
+  String get amountLabel => 'Amount';
+
+  @override
+  String get paidByLabel => 'Paid by';
+
+  @override
+  String get dateLabel => 'Date';
+
+  @override
+  String get statusLabel => 'Status';
+
+  @override
+  String get viewProfile => 'View profile';
+
+  @override
+  String get privacy => 'Privacy';
+
+  @override
+  String get pushNotifications => 'Push notifications';
+
+  @override
+  String get notAvailableYet => 'Not available yet';
+
+  @override
+  String get thisWeek => 'This Week';
+
+  @override
+  String get seeSchedule => 'See schedule';
+
+  @override
+  String get tileBenefits => 'Benefits';
 }

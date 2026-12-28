@@ -1383,6 +1383,270 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your account has been deleted.'**
   String get accountDeleted;
+
+  /// No description provided for @noMembershipDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Membership details are not available yet.'**
+  String get noMembershipDetails;
+
+  /// No description provided for @becomeMemberTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Become a Member'**
+  String get becomeMemberTitle;
+
+  /// No description provided for @memberBenefitsLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Directory, events, matrimony and more'**
+  String get memberBenefitsLine;
+
+  /// No description provided for @lifetimeMembership.
+  ///
+  /// In en, this message translates to:
+  /// **'Lifetime Membership'**
+  String get lifetimeMembership;
+
+  /// No description provided for @allMemberFeatures.
+  ///
+  /// In en, this message translates to:
+  /// **'All member features'**
+  String get allMemberFeatures;
+
+  /// No description provided for @choosePlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose'**
+  String get choosePlan;
+
+  /// No description provided for @alreadyMember.
+  ///
+  /// In en, this message translates to:
+  /// **'You are already a member.'**
+  String get alreadyMember;
+
+  /// No description provided for @paymentWaitingNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Your payment is waiting for the office to confirm it.'**
+  String get paymentWaitingNote;
+
+  /// No description provided for @paymentsClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Membership payments are not being accepted right now.'**
+  String get paymentsClosed;
+
+  /// No description provided for @planLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan'**
+  String get planLabel;
+
+  /// No description provided for @nameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get nameLabel;
+
+  /// No description provided for @totalLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get totalLabel;
+
+  /// No description provided for @payStepOne.
+  ///
+  /// In en, this message translates to:
+  /// **'1. Pay {amount} to this UPI ID'**
+  String payStepOne(String amount);
+
+  /// No description provided for @upiIdLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'UPI ID'**
+  String get upiIdLabel;
+
+  /// No description provided for @copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get copy;
+
+  /// No description provided for @upiCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'UPI ID copied.'**
+  String get upiCopied;
+
+  /// No description provided for @payStepTwo.
+  ///
+  /// In en, this message translates to:
+  /// **'2. Enter the payment details'**
+  String get payStepTwo;
+
+  /// No description provided for @methodUpi.
+  ///
+  /// In en, this message translates to:
+  /// **'UPI'**
+  String get methodUpi;
+
+  /// No description provided for @methodCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Card'**
+  String get methodCard;
+
+  /// No description provided for @methodNetBanking.
+  ///
+  /// In en, this message translates to:
+  /// **'Net Banking'**
+  String get methodNetBanking;
+
+  /// No description provided for @transactionNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Transaction number'**
+  String get transactionNumber;
+
+  /// No description provided for @transactionRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the transaction number'**
+  String get transactionRequired;
+
+  /// No description provided for @submitPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit'**
+  String get submitPayment;
+
+  /// No description provided for @officeConfirmsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Your membership starts after the office confirms the money has arrived.'**
+  String get officeConfirmsNote;
+
+  /// No description provided for @paymentSentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment details sent'**
+  String get paymentSentTitle;
+
+  /// No description provided for @viewStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'View status'**
+  String get viewStatus;
+
+  /// No description provided for @goHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Home'**
+  String get goHome;
+
+  /// No description provided for @lifetimeMember.
+  ///
+  /// In en, this message translates to:
+  /// **'Lifetime Member'**
+  String get lifetimeMember;
+
+  /// No description provided for @notMemberYet.
+  ///
+  /// In en, this message translates to:
+  /// **'You are not a member yet'**
+  String get notMemberYet;
+
+  /// No description provided for @paymentWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for confirmation'**
+  String get paymentWaiting;
+
+  /// No description provided for @paymentConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed'**
+  String get paymentConfirmed;
+
+  /// No description provided for @paymentNotReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment not received'**
+  String get paymentNotReceived;
+
+  /// No description provided for @receiptNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt no.'**
+  String get receiptNumber;
+
+  /// No description provided for @amountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get amountLabel;
+
+  /// No description provided for @paidByLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid by'**
+  String get paidByLabel;
+
+  /// No description provided for @dateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get dateLabel;
+
+  /// No description provided for @statusLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get statusLabel;
+
+  /// No description provided for @viewProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'View profile'**
+  String get viewProfile;
+
+  /// No description provided for @privacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy'**
+  String get privacy;
+
+  /// No description provided for @pushNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Push notifications'**
+  String get pushNotifications;
+
+  /// No description provided for @notAvailableYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not available yet'**
+  String get notAvailableYet;
+
+  /// No description provided for @thisWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'This Week'**
+  String get thisWeek;
+
+  /// No description provided for @seeSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'See schedule'**
+  String get seeSchedule;
+
+  /// No description provided for @tileBenefits.
+  ///
+  /// In en, this message translates to:
+  /// **'Benefits'**
+  String get tileBenefits;
 }
 
 class _AppLocalizationsDelegate

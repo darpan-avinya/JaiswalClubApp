@@ -10,6 +10,7 @@ class TabShell extends StatelessWidget {
     required this.shell,
     required this.destinations,
     this.homeIndex = 0,
+    this.visibleTabs,
   });
 
   final StatefulNavigationShell shell;
@@ -18,18 +19,27 @@ class TabShell extends StatelessWidget {
   /// Tab that the back button returns to.
   final int homeIndex;
 
+  /// Branches to offer, for users who may not open all of them. `null` shows
+  /// every tab. [destinations] has one entry per branch.
+  final List<int>? visibleTabs;
+
   @override
   Widget build(BuildContext context) {
+    final tabs =
+        visibleTabs ?? [for (var i = 0; i < destinations.length; i++) i];
+    final selected = tabs.indexOf(shell.currentIndex);
     return BackToHomeScope(
       shell: shell,
       homeIndex: homeIndex,
       child: Scaffold(
         body: shell,
         bottomNavigationBar: NavigationBar(
-          selectedIndex: shell.currentIndex,
-          destinations: destinations,
-          onDestinationSelected: (i) =>
-              shell.goBranch(i, initialLocation: i == shell.currentIndex),
+          selectedIndex: selected < 0 ? 0 : selected,
+          destinations: [for (final i in tabs) destinations[i]],
+          onDestinationSelected: (i) => shell.goBranch(
+            tabs[i],
+            initialLocation: tabs[i] == shell.currentIndex,
+          ),
         ),
       ),
     );

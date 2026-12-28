@@ -11,7 +11,7 @@ class LanguageScreen extends StatelessWidget {
   const LanguageScreen({super.key});
 
   // A language's own name and badge stay the same in every UI language.
-  static const _languages = [
+  static const languages = [
     (code: 'gu', badge: 'ગુ', name: 'ગુજરાતી'),
     (code: 'hi', badge: 'हि', name: 'हिन्दी'),
     (code: 'en', badge: 'En', name: 'English'),
@@ -44,7 +44,7 @@ class LanguageScreen extends StatelessWidget {
               style: Theme.of(context).textTheme.titleLarge,
             ),
             const SizedBox(height: 16),
-            for (final language in _languages)
+            for (final language in languages)
               Card(
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(16),

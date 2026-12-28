@@ -678,4 +678,141 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get accountDeleted => 'आपका खाता हटा दिया गया है।';
+
+  @override
+  String get noMembershipDetails => 'सदस्यता की जानकारी अभी उपलब्ध नहीं है।';
+
+  @override
+  String get becomeMemberTitle => 'सदस्य बनें';
+
+  @override
+  String get memberBenefitsLine => 'डायरेक्टरी, कार्यक्रम, वैवाहिक और बहुत कुछ';
+
+  @override
+  String get lifetimeMembership => 'आजीवन सदस्यता';
+
+  @override
+  String get allMemberFeatures => 'सदस्यों की सभी सुविधाएँ';
+
+  @override
+  String get choosePlan => 'चुनें';
+
+  @override
+  String get alreadyMember => 'आप पहले से सदस्य हैं।';
+
+  @override
+  String get paymentWaitingNote =>
+      'आपका भुगतान कार्यालय की पुष्टि की प्रतीक्षा में है।';
+
+  @override
+  String get paymentsClosed =>
+      'अभी सदस्यता का भुगतान स्वीकार नहीं किया जा रहा है।';
+
+  @override
+  String get planLabel => 'प्लान';
+
+  @override
+  String get nameLabel => 'नाम';
+
+  @override
+  String get totalLabel => 'कुल';
+
+  @override
+  String payStepOne(String amount) {
+    return '1. इस UPI ID पर $amount भेजें';
+  }
+
+  @override
+  String get upiIdLabel => 'UPI ID';
+
+  @override
+  String get copy => 'कॉपी करें';
+
+  @override
+  String get upiCopied => 'UPI ID कॉपी हो गया।';
+
+  @override
+  String get payStepTwo => '2. भुगतान की जानकारी भरें';
+
+  @override
+  String get methodUpi => 'UPI';
+
+  @override
+  String get methodCard => 'कार्ड';
+
+  @override
+  String get methodNetBanking => 'नेट बैंकिंग';
+
+  @override
+  String get transactionNumber => 'ट्रांज़ैक्शन नंबर';
+
+  @override
+  String get transactionRequired => 'ट्रांज़ैक्शन नंबर भरें';
+
+  @override
+  String get submitPayment => 'भेजें';
+
+  @override
+  String get officeConfirmsNote =>
+      'कार्यालय द्वारा पैसे मिलने की पुष्टि के बाद आपकी सदस्यता शुरू होगी।';
+
+  @override
+  String get paymentSentTitle => 'भुगतान की जानकारी भेज दी गई';
+
+  @override
+  String get viewStatus => 'स्थिति देखें';
+
+  @override
+  String get goHome => 'होम पर जाएँ';
+
+  @override
+  String get lifetimeMember => 'आजीवन सदस्य';
+
+  @override
+  String get notMemberYet => 'आप अभी सदस्य नहीं हैं';
+
+  @override
+  String get paymentWaiting => 'पुष्टि बाकी';
+
+  @override
+  String get paymentConfirmed => 'पुष्टि हो गई';
+
+  @override
+  String get paymentNotReceived => 'भुगतान नहीं मिला';
+
+  @override
+  String get receiptNumber => 'रसीद नंबर';
+
+  @override
+  String get amountLabel => 'राशि';
+
+  @override
+  String get paidByLabel => 'भुगतान का तरीका';
+
+  @override
+  String get dateLabel => 'तारीख';
+
+  @override
+  String get statusLabel => 'स्थिति';
+
+  @override
+  String get viewProfile => 'प्रोफ़ाइल देखें';
+
+  @override
+  String get privacy => 'गोपनीयता';
+
+  @override
+  String get pushNotifications => 'पुश नोटिफ़िकेशन';
+
+  @override
+  String get notAvailableYet => 'अभी उपलब्ध नहीं है';
+
+  @override
+  String get thisWeek => 'इस सप्ताह';
+
+  @override
+  String get seeSchedule => 'कार्यक्रम देखें';
+
+  @override
+  String get tileBenefits => 'लाभ';
 }

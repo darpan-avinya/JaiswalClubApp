@@ -7,11 +7,13 @@ import 'package:jaiswal_club/features/auth/repository/auth_local_data_source.dar
 import 'package:jaiswal_club/features/auth/repository/auth_remote_data_source.dart';
 import 'package:jaiswal_club/features/content/repository/content_data_source.dart';
 import 'package:jaiswal_club/features/home/repository/home_data_source.dart';
+import 'package:jaiswal_club/features/membership/repository/membership_data_source.dart';
 import 'package:jaiswal_club/features/profile/repository/profile_data_source.dart';
 
 import 'fake_auth.dart';
 import 'fake_content.dart';
 import 'fake_home.dart';
+import 'fake_membership.dart';
 import 'fake_network.dart';
 import 'fake_profile.dart';
 
@@ -35,6 +37,7 @@ Future<void> initTestDependencies({AuthRemoteDataSource? auth}) async {
       () => GetIt.instance<LocaleCubit>().state?.languageCode,
     ),
   );
+  await replace<MembershipDataSource>(MembershipMockDataSource.new);
   await replace<HomeDataSource>(
     () => HomeMockDataSource(
       () => GetIt.instance<LocaleCubit>().state?.languageCode,

@@ -14,6 +14,8 @@ import '../../features/content/repository/content_repository.dart';
 import '../../features/home/bloc/guest_home_cubit.dart';
 import '../../features/home/repository/home_data_source.dart';
 import '../../features/home/repository/home_repository.dart';
+import '../../features/membership/repository/membership_data_source.dart';
+import '../../features/membership/repository/membership_repository.dart';
 import '../../features/startup/bloc/startup_cubit.dart';
 import '../../features/startup/repository/version_data_source.dart';
 import '../../features/startup/repository/version_repository.dart';
@@ -113,6 +115,14 @@ Future<void> initDependencies() async {
   );
   sl.registerLazySingleton<ContentRepository>(
     () => ContentRepositoryImpl(sl<ContentDataSource>()),
+  );
+
+  // Feature: Membership
+  sl.registerLazySingleton<MembershipDataSource>(
+    UnconnectedMembershipDataSource.new,
+  );
+  sl.registerLazySingleton<MembershipRepository>(
+    () => MembershipRepositoryImpl(sl<MembershipDataSource>()),
   );
 
   // Feature: Auth

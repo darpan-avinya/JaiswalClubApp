@@ -33,40 +33,10 @@ final List<PendingScreen> pendingScreens = [
     Access.public,
   ),
   PendingScreen(
-    '/settings',
-    (l) => l.screenSettings,
-    (l) => l.moduleAuth,
-    Access.matrimony,
-  ),
-  PendingScreen(
-    '/membership/plans',
-    (l) => l.screenMembershipPlans,
-    (l) => l.moduleMembership,
-    Access.public,
-  ),
-  PendingScreen(
     '/non-member/fee',
     (l) => l.screenNonMemberFee,
     (l) => l.moduleMembership,
     Access.public,
-  ),
-  PendingScreen(
-    '/membership/pay',
-    (l) => l.screenMembershipPay,
-    (l) => l.moduleMembership,
-    Access.matrimony,
-  ),
-  PendingScreen(
-    '/membership/result',
-    (l) => l.screenMembershipResult,
-    (l) => l.moduleMembership,
-    Access.matrimony,
-  ),
-  PendingScreen(
-    '/membership/status',
-    (l) => l.screenMembershipStatus,
-    (l) => l.moduleMembership,
-    Access.matrimony,
   ),
   PendingScreen(
     '/non-member/access',

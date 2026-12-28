@@ -2,15 +2,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../core/localization/failure_message.dart';
 import '../../../core/localization/format_date.dart';
 import '../../../core/router/route_names.dart';
 import '../../../l10n/app_localizations.dart';
-import '../../../shared/widgets/app_error_view.dart';
-import '../../../shared/widgets/app_shimmer.dart';
 import '../bloc/guest_home_cubit.dart';
 import '../models/guest_home_model.dart';
-import '../widgets/banner_slider.dart';
+import '../widgets/home_banners.dart';
 import '../widgets/quick_menu.dart';
 
 /// Public landing screen: banners, shortcuts and the latest notice.
@@ -45,22 +42,7 @@ class GuestHomeScreen extends StatelessWidget {
           padding: const EdgeInsets.all(16),
           children: [
             // Only the server content waits; shortcuts always work.
-            BlocBuilder<GuestHomeCubit, GuestHomeState>(
-              builder: (context, state) => switch (state) {
-                GuestHomeLoading() => AppShimmer(
-                  height: BannerSlider.heightOf(context),
-                  borderRadius: BannerSlider.radius,
-                ),
-                GuestHomeFailure(:final failure) => AppErrorView(
-                  message: failureMessage(l10n, failure),
-                  onRetry: () => context.read<GuestHomeCubit>().load(),
-                ),
-                GuestHomeLoaded(:final data) =>
-                  data.banners.isEmpty
-                      ? const SizedBox.shrink()
-                      : BannerSlider(banners: data.banners),
-              },
-            ),
+            const HomeBanners(),
             const SizedBox(height: 12),
             FilledButton(
               style: FilledButton.styleFrom(

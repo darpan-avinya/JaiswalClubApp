@@ -23,4 +23,7 @@ abstract final class RouteNames {
   static const String myProfile = '/profile';
   static const String editProfile = '/profile/edit';
   static const String membershipStatus = '/membership/status';
+  static const String membershipPlans = '/membership/plans';
+  static const String membershipPay = '/membership/pay';
+  static const String membershipResult = '/membership/result';
 }

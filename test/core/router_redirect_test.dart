@@ -22,7 +22,7 @@ void main() {
   const guest = AuthUnauthenticated();
   final member = AuthAuthenticated(user());
   final nonMember = AuthAuthenticated(user(type: UserType.nonMember));
-  final officer = AuthAuthenticated(user(permissions: ['reports.view']));
+  final officer = AuthAuthenticated(user(permissions: ['Reports.View']));
 
   test('splash goes to language first, then to the right home', () {
     expect(go(guest, '/', hasLanguage: false), '/language');

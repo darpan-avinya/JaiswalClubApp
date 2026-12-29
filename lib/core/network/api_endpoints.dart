@@ -18,7 +18,11 @@ abstract final class ApiEndpoints {
   static const String albums = '/api/v1/gallery-albums';
   static const String videos = '/api/v1/videos';
   static const String officeBearers = '/api/v1/office-bearers';
+  static const String officeBearerCities = '/api/v1/office-bearers/cities';
   static const String contact = '/api/v1/contact-info';
+
+  /// Needs the token of an approved member.
+  static const String benefits = '/api/v1/benefits';
 
   // Member profile and the lists of its form
   static const String myProfile = '/api/v1/members/me';
@@ -27,6 +31,7 @@ abstract final class ApiEndpoints {
   static const String cities = '/api/v1/cities';
   static const String educations = '/api/v1/educations';
   static const String professions = '/api/v1/professions';
+  static const String wings = '/api/v1/wings';
 
   // Not in the API yet: the temporary member dashboard uses it.
   static const String dashboardSummary = '/api/v1/dashboard/summary';

@@ -93,7 +93,7 @@ void main() {
     expect(find.byType(AppDateField), findsOneWidget);
     expect(find.text('+91 7777777777'), findsOneWidget);
     await tap(find.widgetWithText(FilledButton, 'Register'));
-    expect(find.text('Required'), findsNWidgets(6));
+    expect(find.text('Required'), findsNWidgets(7));
     // The button stays clear of the navigation buttons.
     final register = find.widgetWithText(FilledButton, 'Register');
     await tester.ensureVisible(register);
@@ -116,7 +116,8 @@ void main() {
     await choose('Gender *', 'Female');
     await choose('State *', 'Gujarat');
     await choose('City *', 'Surat');
-    expect(find.byType(AppSelectField<int>), findsNWidgets(4));
+    await choose('Group *', 'Women');
+    expect(find.byType(AppSelectField<int>), findsNWidgets(5));
     await tap(find.widgetWithText(FilledButton, 'Register'));
 
     expect(find.textContaining('Waiting for admin approval'), findsOneWidget);

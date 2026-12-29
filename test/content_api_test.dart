@@ -3,7 +3,9 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:jaiswal_club/core/constants/app_constants.dart';
 import 'package:jaiswal_club/core/network/dio_client.dart';
+import 'package:jaiswal_club/features/benefits/repository/benefits_data_source.dart';
 import 'package:jaiswal_club/features/content/models/content_models.dart';
+import 'package:jaiswal_club/features/directory/repository/directory_data_source.dart';
 import 'package:jaiswal_club/features/content/repository/content_data_source.dart';
 
 /// Answers with the `data` of the examples in the API guide.
@@ -144,5 +146,83 @@ void main() {
     expect(contact.facebook, 'https://facebook.com/club');
     expect(contact.youtube, '');
     expect((contact.phone, contact.alternatePhone), ('+91 79 1234 5678', ''));
+  });
+
+  test('reads benefits, with the optional date left out', () async {
+    final source = BenefitsRemoteDataSource(
+      _Client({
+        '/api/v1/benefits': <String, dynamic>{
+          'items': [
+            {
+              'id': 1,
+              'title': 'Health check-up',
+              'details': 'Discount at the clinic.\nShow your membership.',
+              'validUntil': '2027-03-31',
+              'discount': '20%',
+              'contactPhone': '0261 245 0000',
+              'image': file('image/png'),
+              'area': {'level': 'City', 'city': 'Surat', 'state': 'Gujarat'},
+            },
+            {'id': 2, 'title': 'Coaching', 'details': null, 'validUntil': null},
+          ],
+          'page': 1,
+          'pageSize': 2,
+          'totalCount': 3,
+        },
+      }),
+    );
+
+    final result = await source.getBenefits(1);
+    expect(result.hasMore, isTrue);
+    final [first, second] = result.items;
+    expect(first.summary, 'Discount at the clinic.');
+    expect(first.description, contains('Show your membership.'));
+    expect(first.validTill, DateTime(2027, 3, 31));
+    expect(first.discount, '20%');
+    expect(first.phone, '0261 245 0000');
+    expect(first.imageUrl, full);
+    expect(
+      [first.city, first.state, first.allIndia],
+      ['Surat', 'Gujarat', false],
+    );
+    expect(second.summary, isEmpty);
+    expect(second.validTill, isNull);
+  });
+
+  test('reads the directory cities and office bearers', () async {
+    final source = DirectoryRemoteDataSource(
+      _Client({
+        '/api/v1/office-bearers/cities': <dynamic>[
+          {
+            'cityId': 59,
+            'city': 'Surat',
+            'count': 2,
+            'image': {'url': '/api/v1/files/surat'},
+          },
+          {'cityId': 29, 'city': 'Ahmedabad', 'count': 1},
+        ],
+        '/api/v1/office-bearers': page([
+          {
+            'id': 1,
+            'name': 'Asha',
+            'title': 'President',
+            'team': 'Leaders',
+            'phone': null,
+            'showPhone': true,
+            'area': {'level': 'National', 'city': null, 'state': null},
+          },
+        ]),
+      }),
+    );
+
+    final cities = await source.getCities('sur', 1);
+    final city = cities.items.single;
+    expect([city.id, city.name], ['59', 'Surat']);
+    expect(city.imageUrl, endsWith('/api/v1/files/surat'));
+    final officer = (await source.search('asha', 1)).items.single;
+    expect(
+      [officer.role, officer.city, officer.phone],
+      ['President', '', null],
+    );
   });
 }

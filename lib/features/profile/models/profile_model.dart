@@ -18,6 +18,8 @@ class ProfileModel extends Equatable {
     this.professionId,
     this.profession,
     this.group,
+    this.wingId,
+    this.wing,
     this.hidePhoneNumber = false,
     this.image,
   });
@@ -40,6 +42,10 @@ class ProfileModel extends Equatable {
 
   /// `women`, `youth` or `elder`, set by the server.
   final String? group;
+
+  /// The wing the member chose, and its name as the server wrote it.
+  final int? wingId;
+  final String? wing;
   final bool hidePhoneNumber;
 
   /// Path of the private photo; needs the token to load.
@@ -61,6 +67,8 @@ class ProfileModel extends Equatable {
       professionId: (json['professionId'] as num?)?.toInt(),
       profession: json['profession'] as String?,
       group: json['group'] as String?,
+      wingId: (json['wingId'] as num?)?.toInt(),
+      wing: json['wing'] as String?,
       hidePhoneNumber: json['hidePhoneNumber'] as bool? ?? false,
       image: json['image'] as String?,
     );
@@ -81,6 +89,8 @@ class ProfileModel extends Equatable {
     'professionId': professionId,
     'profession': profession,
     'group': group,
+    'wingId': wingId,
+    'wing': wing,
     'hidePhoneNumber': hidePhoneNumber,
     'image': image,
   };
@@ -107,6 +117,8 @@ class ProfileModel extends Equatable {
     professionId,
     profession,
     group,
+    wingId,
+    wing,
     hidePhoneNumber,
     image,
   ];

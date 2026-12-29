@@ -14,6 +14,7 @@ abstract class ProfileDataSource {
   Future<List<LookupItem>> cities(int stateId);
   Future<List<LookupItem>> educations();
   Future<List<LookupItem>> professions();
+  Future<List<LookupItem>> wings();
   Future<UserModel> saveProfile(ProfileFormData data);
   Future<UserModel> uploadPhoto(String path);
   Future<Uint8List> photo(String path);
@@ -44,6 +45,9 @@ class ProfileRemoteDataSource implements ProfileDataSource {
 
   @override
   Future<List<LookupItem>> professions() => _list(ApiEndpoints.professions);
+
+  @override
+  Future<List<LookupItem>> wings() => _list(ApiEndpoints.wings);
 
   @override
   Future<UserModel> saveProfile(ProfileFormData data) async {

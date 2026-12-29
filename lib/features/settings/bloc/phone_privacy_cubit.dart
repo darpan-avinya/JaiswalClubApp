@@ -32,11 +32,12 @@ class PhonePrivacyCubit extends Cubit<PhonePrivacyState> {
   static ProfileFormData? formFor(UserModel user, {required bool hide}) {
     final p = user.profile;
     if (p == null) return null;
-    final ProfileModel(:dateOfBirth, :gender, :stateId, :cityId) = p;
+    final ProfileModel(:dateOfBirth, :gender, :stateId, :cityId, :wingId) = p;
     if (dateOfBirth == null ||
         gender == null ||
         stateId == null ||
-        cityId == null) {
+        cityId == null ||
+        wingId == null) {
       return null;
     }
     return ProfileFormData(
@@ -46,6 +47,7 @@ class PhonePrivacyCubit extends Cubit<PhonePrivacyState> {
       gender: gender,
       stateId: stateId,
       cityId: cityId,
+      wingId: wingId,
       email: user.email,
       address: p.address,
       educationId: p.educationId,

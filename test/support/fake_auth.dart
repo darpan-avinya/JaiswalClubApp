@@ -27,7 +27,7 @@ class AuthMockDataSource implements AuthRemoteDataSource {
     mobile: mobile,
     type: mobile == nonMemberMobile ? UserType.nonMember : UserType.member,
     role: mobile == officerMobile ? 'President' : null,
-    permissions: mobile == officerMobile ? const ['reports.view'] : const [],
+    permissions: mobile == officerMobile ? const ['Reports.View'] : const [],
     status: 'active',
     email: 'member@example.com',
     profile: ProfileMockDataSource.profileFrom(
@@ -38,6 +38,7 @@ class AuthMockDataSource implements AuthRemoteDataSource {
         gender: 'male',
         stateId: 7,
         cityId: 2,
+        wingId: 2,
         address: '12, Station Road',
         educationId: 1,
         professionId: 1,

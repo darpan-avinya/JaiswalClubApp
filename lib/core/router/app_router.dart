@@ -11,6 +11,9 @@ import '../../features/auth/screens/delete_account_screen.dart';
 import '../../features/auth/bloc/auth_state.dart';
 import '../../features/auth/screens/login_screen.dart';
 import '../../features/auth/screens/splash_screen.dart';
+import '../../features/benefits/models/benefit.dart';
+import '../../features/benefits/screens/benefit_detail_screen.dart';
+import '../../features/benefits/screens/benefits_screen.dart';
 import '../../features/content/models/content_models.dart';
 import '../../features/content/screens/album_photos_screen.dart';
 import '../../features/content/screens/contact_screen.dart';
@@ -20,11 +23,18 @@ import '../../features/content/screens/notices_screen.dart';
 import '../../features/content/screens/office_bearers_screen.dart';
 import '../../features/content/screens/trustee_screen.dart';
 import '../../features/content/screens/videos_screen.dart';
+import '../../features/directory/models/directory_models.dart';
+import '../../features/directory/screens/directory_city_screen.dart';
+import '../../features/directory/screens/directory_screen.dart';
+import '../../features/directory/screens/directory_search_screen.dart';
+import '../../features/directory/screens/officer_profile_screen.dart';
+import '../../features/events/screens/events_screen.dart';
 import '../../features/home/bloc/guest_home_cubit.dart';
 import '../../features/home/screens/guest_home_screen.dart';
 import '../../features/home/screens/member_home_screen.dart';
 import '../../features/home/screens/menu_screen.dart';
 import '../../features/language/screens/language_screen.dart';
+import '../../features/matrimony/screens/matrimony_screen.dart';
 import '../../features/membership/bloc/payment_cubit.dart';
 import '../../features/membership/models/membership.dart';
 import '../../features/membership/repository/membership_repository.dart';
@@ -106,6 +116,35 @@ abstract final class AppRouter {
             create: (_) => sl<ProfileFormCubit>(),
             child: const ProfileFormScreen(),
           ),
+        ),
+        GoRoute(
+          path: '/directory',
+          builder: (context, state) => const DirectoryScreen(),
+        ),
+        GoRoute(
+          path: '/directory/city',
+          builder: (context, state) => DirectoryCityScreen(
+            city: state.extra as DirectoryCity?,
+            art: int.tryParse(state.uri.queryParameters['art'] ?? '') ?? 0,
+          ),
+        ),
+        GoRoute(
+          path: '/directory/officer',
+          builder: (context, state) =>
+              OfficerProfileScreen(officer: state.extra as DirectoryOfficer?),
+        ),
+        GoRoute(
+          path: '/directory/search',
+          builder: (context, state) => const DirectorySearchScreen(),
+        ),
+        GoRoute(
+          path: '/benefits',
+          builder: (context, state) => const BenefitsScreen(),
+        ),
+        GoRoute(
+          path: '/benefits/detail',
+          builder: (context, state) =>
+              BenefitDetailScreen(benefit: state.extra as Benefit?),
         ),
         GoRoute(
           path: '/settings',
@@ -236,6 +275,12 @@ abstract final class AppRouter {
       RouteNames.membershipPay: Access.matrimony,
       RouteNames.membershipResult: Access.matrimony,
       RouteNames.membershipStatus: Access.matrimony,
+      '/directory': Access.member,
+      '/directory/city': Access.member,
+      '/directory/officer': Access.member,
+      '/directory/search': Access.member,
+      '/benefits': Access.approvedMember,
+      '/benefits/detail': Access.approvedMember,
       '/settings': Access.matrimony,
       '/settings/delete-account': Access.matrimony,
     };
@@ -281,11 +326,14 @@ abstract final class AppRouter {
             ),
           ],
         ),
-        _tab(RouteNames.guestEvents, (l) => l.navEvents, [
-          '/events/filter',
-          '/events/detail',
-          '/events/photos',
-        ]),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: RouteNames.guestEvents,
+              builder: (context, state) => const EventsScreen(),
+            ),
+          ],
+        ),
       ],
     );
   }
@@ -336,16 +384,22 @@ abstract final class AppRouter {
             ),
           ],
         ),
-        _tab(RouteNames.matrimony, (l) => l.navMatrimony, [
-          for (final s in pendingScreens)
-            if (s.path.startsWith('/matrimony/')) s.path,
-        ]),
-        _tab(RouteNames.memberEvents, (l) => l.navEvents, [
-          '/events/detail',
-          '/my-events/rsvp',
-          '/my-events/feedback',
-          '/my-events/week',
-        ]),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: RouteNames.matrimony,
+              builder: (context, state) => const MatrimonyScreen(),
+            ),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: RouteNames.memberEvents,
+              builder: (context, state) => const EventsScreen(),
+            ),
+          ],
+        ),
         StatefulShellBranch(
           routes: [
             GoRoute(
@@ -353,31 +407,6 @@ abstract final class AppRouter {
               builder: (context, state) => const MenuScreen(),
             ),
           ],
-        ),
-      ],
-    );
-  }
-
-  /// A tab that is not built yet: its title and links to its screens.
-  static StatefulShellBranch _tab(
-    String path,
-    String Function(AppLocalizations) title,
-    List<String> paths,
-  ) {
-    return StatefulShellBranch(
-      routes: [
-        GoRoute(
-          path: path,
-          builder: (context, state) {
-            final l = AppLocalizations.of(context);
-            return PlaceholderScreen(
-              title: title(l),
-              links: {
-                for (final p in paths)
-                  pendingScreens.firstWhere((s) => s.path == p).name(l): p,
-              },
-            );
-          },
         ),
       ],
     );

@@ -51,6 +51,7 @@ class _ProfileFormScreenState extends State<ProfileFormScreen> {
   int? _cityId;
   int? _educationId;
   int? _professionId;
+  int? _wingId;
   bool _hidePhone = false;
   String? _photo;
   late final UserModel? _user;
@@ -75,6 +76,7 @@ class _ProfileFormScreenState extends State<ProfileFormScreen> {
     _cityId = profile?.cityId;
     _educationId = profile?.educationId;
     _professionId = profile?.professionId;
+    _wingId = profile?.wingId;
     _hidePhone = profile?.hidePhoneNumber ?? false;
     context.read<ProfileFormCubit>().load(stateId: _stateId);
   }
@@ -141,6 +143,7 @@ class _ProfileFormScreenState extends State<ProfileFormScreen> {
         gender: _gender!,
         stateId: _stateId!,
         cityId: _cityId!,
+        wingId: _wingId!,
         address: optional(_address),
         educationId: _educationId,
         professionId: _professionId,
@@ -382,15 +385,13 @@ class _ProfileFormScreenState extends State<ProfileFormScreen> {
                     ),
                   ),
                   gap,
-                  AppFieldFrame(
+                  AppSelectField<int>(
                     label: l.groupLabel,
-                    child: InputDecorator(
-                      decoration: const InputDecoration(enabled: false),
-                      child: Text(
-                        groupLabel(l, _user?.profile?.group) ?? l.groupAuto,
-                        style: Theme.of(context).textTheme.bodyLarge,
-                      ),
-                    ),
+                    options: [for (final w in lookups.wings) (w.id, w.name)],
+                    value: _wingId,
+                    isRequired: true,
+                    enabled: !saving,
+                    onChanged: (v) => setState(() => _wingId = v),
                   ),
                   gap,
                   Card(

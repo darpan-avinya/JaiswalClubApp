@@ -23,8 +23,9 @@ abstract final class AppTheme {
     return _buildTheme(
       colorScheme: colorScheme,
       scaffoldBackgroundColor: palette.background,
-      barColor: palette.bar,
-      onBarColor: palette.onBar,
+      // The deep green bar of the Home design, on every screen.
+      barColor: palette.header,
+      onBarColor: palette.onHeader,
     );
   }
 
@@ -56,7 +57,7 @@ abstract final class AppTheme {
       appBarTheme: AppBarTheme(
         centerTitle: false,
         elevation: 0,
-        scrolledUnderElevation: 1,
+        scrolledUnderElevation: 0,
         backgroundColor: barColor ?? colorScheme.surface,
         foregroundColor: onBarColor ?? colorScheme.onSurface,
         surfaceTintColor: Colors.transparent,
@@ -131,7 +132,10 @@ abstract final class AppTheme {
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
-        style: OutlinedButton.styleFrom(shape: const StadiumBorder()),
+        style: OutlinedButton.styleFrom(
+          minimumSize: const Size(64, 52),
+          shape: const StadiumBorder(),
+        ),
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(shape: const StadiumBorder()),

@@ -129,12 +129,9 @@ void main() {
       ('Videos', 'Trustee address'),
       ('Contact Us', 'office@example.com'),
     ]) {
-      await tester.scrollUntilVisible(
-        find.widgetWithText(ListTile, link),
-        100,
-        scrollable: find.byType(Scrollable).first,
-      );
-      await tap(tester, find.widgetWithText(ListTile, link));
+      await tester.ensureVisible(find.text(link));
+      await tester.pumpAndSettle();
+      await tap(tester, find.text(link));
       expect(find.textContaining(shown), findsWidgets, reason: link);
       await tap(tester, find.byType(BackButton));
     }

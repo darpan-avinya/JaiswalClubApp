@@ -11,9 +11,12 @@ class SecureStorageService {
 
   final FlutterSecureStorage _storage;
 
-  Future<void> saveAccessToken(String token) async {
+  /// [expiresAt] is the server's `tokenExpiresAt`, when it gave one.
+  Future<void> saveAccessToken(String token, {String? expiresAt}) async {
     try {
       await _storage.write(key: AppConstants.accessTokenKey, value: token);
+      // Writing null removes the time of the token before.
+      await _storage.write(key: AppConstants.tokenExpiryKey, value: expiresAt);
     } catch (e) {
       throw CacheException(message: 'Failed to save access token: $e');
     }
@@ -24,6 +27,15 @@ class SecureStorageService {
       return await _storage.read(key: AppConstants.accessTokenKey);
     } catch (e) {
       throw CacheException(message: 'Failed to read access token: $e');
+    }
+  }
+
+  Future<DateTime?> getTokenExpiry() async {
+    try {
+      final saved = await _storage.read(key: AppConstants.tokenExpiryKey);
+      return DateTime.tryParse(saved ?? '');
+    } catch (e) {
+      throw CacheException(message: 'Failed to read token expiry: $e');
     }
   }
 
@@ -69,6 +81,7 @@ class SecureStorageService {
   Future<void> clearTokens() async {
     try {
       await _storage.delete(key: AppConstants.accessTokenKey);
+      await _storage.delete(key: AppConstants.tokenExpiryKey);
       await _storage.delete(key: AppConstants.refreshTokenKey);
     } catch (e) {
       throw CacheException(message: 'Failed to clear tokens: $e');

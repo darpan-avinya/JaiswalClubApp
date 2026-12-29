@@ -204,13 +204,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get screenMyEventsWeek => 'My RSVPs / Weekly Strip';
 
   @override
-  String get screenDirectory => 'City Grid';
-
-  @override
-  String get screenDirectoryCity => 'City Detail';
-
-  @override
-  String get screenDirectoryOfficer => 'Officer Profile';
+  String get screenDirectoryOfficer => 'Member Profile';
 
   @override
   String get screenDirectorySearch => 'Directory Search';
@@ -244,9 +238,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get screenFeedbackMine => 'My Feedback';
-
-  @override
-  String get screenBenefits => 'Benefits List';
 
   @override
   String get screenBenefitsDetail => 'Benefit Detail';
@@ -501,9 +492,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get groupLabel => 'Group';
-
-  @override
-  String get groupAuto => 'Your group is set automatically.';
 
   @override
   String get groupWomen => 'Women';
@@ -816,8 +804,152 @@ class AppLocalizationsEn extends AppLocalizations {
   String get thisWeek => 'This Week';
 
   @override
-  String get seeSchedule => 'See schedule';
+  String get tileBenefits => 'Benefits';
 
   @override
-  String get tileBenefits => 'Benefits';
+  String get noBenefits => 'No benefits yet.';
+
+  @override
+  String get discount => 'Discount';
+
+  @override
+  String get validTill => 'Valid till';
+
+  @override
+  String get directorySearchHint => 'Name, city or post';
+
+  @override
+  String get noCities => 'No cities to show yet.';
+
+  @override
+  String get nothingFound => 'Nothing found.';
+
+  @override
+  String get searchCity => 'Search city';
+
+  @override
+  String get clearSearch => 'Clear';
+
+  @override
+  String get searchOfficers => 'Search office bearers';
+
+  @override
+  String get areaLabel => 'Area';
+
+  @override
+  String get allIndia => 'All India';
+
+  @override
+  String get teamLeaders => 'Leaders';
+
+  @override
+  String get teamEventsFinance => 'Events & Finance';
+
+  @override
+  String get homeGreeting => 'Jai Shree Krishna 🙏';
+
+  @override
+  String get welcomeGuest => 'Welcome, Guest';
+
+  @override
+  String get eventsThisWeek => 'Events this week';
+
+  @override
+  String get sampleEventCareer => 'Youth Career Meet';
+
+  @override
+  String get sampleEventWedding => 'Samuh Vivah Committee';
+
+  @override
+  String get sampleEventWomen => 'Mahila Milan';
+
+  @override
+  String get sampleCitySurat => 'Surat';
+
+  @override
+  String get sampleCityAhmedabad => 'Ahmedabad';
+
+  @override
+  String get sampleCityVadodara => 'Vadodara';
+
+  @override
+  String get sampleGroupYouth => 'Youth';
+
+  @override
+  String get sampleGroupCommittee => 'Committee';
+
+  @override
+  String get sampleGroupWomen => 'Women';
+
+  @override
+  String get matrimonySubtitle => 'Find a match';
+
+  @override
+  String get eventsSubtitle => 'See what is coming up';
+
+  @override
+  String get matrimonyHeroTitle => 'Find the right match';
+
+  @override
+  String get matrimonyHeroSubtitle => 'Within our own community';
+
+  @override
+  String get searchBiodata => 'Search Biodata';
+
+  @override
+  String get searchBiodataHint => 'City, age, education, income';
+
+  @override
+  String get myChildrenBiodata => 'My Children\'s Biodata';
+
+  @override
+  String biodataAdded(int count) {
+    return '$count added';
+  }
+
+  @override
+  String biodataSaved(int count) {
+    return '$count saved';
+  }
+
+  @override
+  String get myStatus => 'My status';
+
+  @override
+  String ageAndCity(int age, String city) {
+    return '$age yrs · $city';
+  }
+
+  @override
+  String get biodataApproved => 'Approved';
+
+  @override
+  String get biodataPending => 'Pending';
+
+  @override
+  String get sampleDaughterName => 'Riya Jaiswal';
+
+  @override
+  String get sampleSonName => 'Karan Jaiswal';
+
+  @override
+  String get upcomingEvents => 'Upcoming';
+
+  @override
+  String get previousEvents => 'Previous';
+
+  @override
+  String get noEvents => 'No events.';
+
+  @override
+  String get menuCommunity => 'Community';
+
+  @override
+  String get menuUpdates => 'Updates';
+
+  @override
+  String get menuSupport => 'Support';
+
+  @override
+  String get menuAccount => 'My account';
 }

@@ -105,30 +105,6 @@ final List<PendingScreen> pendingScreens = [
     Access.member,
   ),
   PendingScreen(
-    '/directory',
-    (l) => l.screenDirectory,
-    (l) => l.moduleDirectory,
-    Access.member,
-  ),
-  PendingScreen(
-    '/directory/city',
-    (l) => l.screenDirectoryCity,
-    (l) => l.moduleDirectory,
-    Access.member,
-  ),
-  PendingScreen(
-    '/directory/officer',
-    (l) => l.screenDirectoryOfficer,
-    (l) => l.moduleDirectory,
-    Access.member,
-  ),
-  PendingScreen(
-    '/directory/search',
-    (l) => l.screenDirectorySearch,
-    (l) => l.moduleDirectory,
-    Access.member,
-  ),
-  PendingScreen(
     '/notifications',
     (l) => l.screenNotifications,
     (l) => l.moduleNotifications,
@@ -186,18 +162,6 @@ final List<PendingScreen> pendingScreens = [
     '/feedback/mine',
     (l) => l.screenFeedbackMine,
     (l) => l.moduleFeedback,
-    Access.member,
-  ),
-  PendingScreen(
-    '/benefits',
-    (l) => l.screenBenefits,
-    (l) => l.moduleBenefits,
-    Access.member,
-  ),
-  PendingScreen(
-    '/benefits/detail',
-    (l) => l.screenBenefitsDetail,
-    (l) => l.moduleBenefits,
     Access.member,
   ),
   PendingScreen(

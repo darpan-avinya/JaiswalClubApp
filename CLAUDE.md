@@ -56,6 +56,8 @@ assets/images/                 લોગો
   - બીજી કોઈ bottomsheet: `showAppBottomSheet()`.
   - Popup menu: `PopupMenuButton` ચાલે, દેખાવ theme (`popupMenuTheme`) થી જ; screen માં style ન બદલવી.
   - Button હંમેશા pill (સંપૂર્ણ ગોળ) આકારના. આકાર અને ઊંચાઈ theme માંથી આવે છે; screen માં `shape` કે `minimumSize` ન આપવા.
+  - Search box: હંમેશા `AppSearchField`; કાચું search `TextField` નહીં.
+  - WhatsApp: બધે `WhatsAppIcon` (svg); message icon નહીં.
   - Button, text field, loading, error: `shared/widgets` ના `AppButton`, `AppTextField`, `AppLoadingIndicator`, `AppErrorView`.
   - Loader: હંમેશા `AppLoader` / `AppLoadingIndicator` (`loading_animation_widget`); કાચું `CircularProgressIndicator` નહીં.
   - Shimmer: દર્પણ કહે તે જગ્યાએ `AppShimmer`, જે લોડ થાય છે તેના જ size નું (હાલ: banner, gallery album, album ના photo, server ની છબીઓ, map). બાકી બધે loader.
@@ -79,7 +81,7 @@ assets/images/                 લોગો
 | --------------- | ------------------------------------------------------------------- |
 | Guest           | Public screens, Events (RSVP અને Feedback સિવાય)            |
 | Paid non-member | Public + Matrimony, Profile                                         |
-| Member          | બધું (Reports ફક્ત `reports.view` permission હોય તો) |
+| Member          | બધું (Reports ફક્ત `Reports.View` permission હોય તો; Benefits ફક્ત approved member ને) |
 
 ## 6. ચલાવવા માટે
 

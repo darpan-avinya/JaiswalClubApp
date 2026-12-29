@@ -6,6 +6,7 @@ class AppListCard extends StatelessWidget {
     super.key,
     required this.title,
     this.subtitle,
+    this.subtitleMaxLines,
     this.icon,
     this.leading,
     this.trailing = const Icon(Icons.chevron_right),
@@ -14,6 +15,9 @@ class AppListCard extends StatelessWidget {
 
   final String title;
   final String? subtitle;
+
+  /// Cuts a long [subtitle] short.
+  final int? subtitleMaxLines;
 
   /// Used when there is no [leading] widget.
   final IconData? icon;
@@ -35,7 +39,15 @@ class AppListCard extends StatelessWidget {
               child: Icon(icon),
             ),
         title: Text(title),
-        subtitle: subtitle == null ? null : Text(subtitle!),
+        subtitle: subtitle == null
+            ? null
+            : Text(
+                subtitle!,
+                maxLines: subtitleMaxLines,
+                overflow: subtitleMaxLines == null
+                    ? null
+                    : TextOverflow.ellipsis,
+              ),
         trailing: trailing,
         onTap: onTap,
       ),

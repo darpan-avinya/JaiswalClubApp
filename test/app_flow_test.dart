@@ -104,7 +104,13 @@ void main() {
 
     // Guest: events are open without login.
     await tap(find.text('ઇવેન્ટ'));
-    await tap(find.text('ઇવેન્ટ વિગત'));
+    // Sunday's event is never in the past.
+    await tester.scrollUntilVisible(
+      find.text('મહિલા મિલન'),
+      200,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await tap(find.text('મહિલા મિલન'));
     expect(find.text('ઇવેન્ટ વિગત'), findsOneWidget);
     await tap(find.byType(BackButton));
 

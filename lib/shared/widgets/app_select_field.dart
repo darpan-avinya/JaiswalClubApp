@@ -5,6 +5,7 @@ import 'app_loading_indicator.dart';
 import '../../l10n/app_localizations.dart';
 import 'app_bottom_sheet.dart';
 import 'app_field_frame.dart';
+import 'app_search_field.dart';
 
 /// A form field that picks one of [options] from a bottom sheet.
 class AppSelectField<T> extends StatelessWidget {
@@ -46,13 +47,9 @@ class AppSelectField<T> extends StatelessWidget {
       title: label,
       fill: searchable,
       header: searchable
-          ? TextField(
+          ? AppSearchField(
+              hintText: l.search,
               onChanged: (v) => query.value = v,
-              textInputAction: TextInputAction.search,
-              decoration: InputDecoration(
-                hintText: l.search,
-                prefixIcon: const Icon(Icons.search),
-              ),
             )
           : null,
       builder: (context) => ValueListenableBuilder(

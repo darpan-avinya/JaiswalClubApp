@@ -4,13 +4,16 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/localization/format_date.dart';
 import '../../../core/router/route_names.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../../l10n/app_localizations.dart';
 import '../bloc/guest_home_cubit.dart';
 import '../models/guest_home_model.dart';
 import '../widgets/home_banners.dart';
+import '../widgets/home_top.dart';
 import '../widgets/quick_menu.dart';
+import '../widgets/week_card.dart';
 
-/// Public landing screen: banners, shortcuts and the latest notice.
+/// Public landing screen: shortcuts, banners, this week and the latest notice.
 class GuestHomeScreen extends StatelessWidget {
   const GuestHomeScreen({super.key});
 
@@ -20,50 +23,67 @@ class GuestHomeScreen extends StatelessWidget {
     final colors = Theme.of(context).colorScheme;
 
     return Scaffold(
-      appBar: AppBar(
-        title: Row(
-          children: [
-            Image.asset('assets/images/logo.png', height: 34),
-            const SizedBox(width: 10),
-            Flexible(child: Text(l10n.appName)),
-          ],
+      backgroundColor: AppColors.active.header,
+      appBar: HomeAppBar(
+        leading: CircleAvatar(
+          radius: 23,
+          backgroundColor: colors.surface,
+          child: Image.asset('assets/images/logo.png', height: 40),
         ),
-        actions: [
-          IconButton(
-            tooltip: l10n.language,
-            icon: const Icon(Icons.translate),
-            onPressed: () => context.push(RouteNames.language),
-          ),
-        ],
+        greeting: l10n.homeGreeting,
+        title: l10n.welcomeGuest,
+        actionIcon: Icons.translate,
+        actionTooltip: l10n.language,
+        onAction: () => context.push(RouteNames.language),
       ),
-      body: RefreshIndicator(
-        onRefresh: () => context.read<GuestHomeCubit>().load(),
-        child: ListView(
-          padding: const EdgeInsets.all(16),
-          children: [
-            // Only the server content waits; shortcuts always work.
-            const HomeBanners(),
-            const SizedBox(height: 12),
-            FilledButton(
-              style: FilledButton.styleFrom(
-                backgroundColor: colors.secondary,
-                foregroundColor: colors.onSecondary,
+      body: HomeBody(
+        child: RefreshIndicator(
+          onRefresh: () => context.read<GuestHomeCubit>().load(),
+          child: ListView(
+            padding: const EdgeInsets.only(bottom: 24),
+            children: [
+              HomeShortcuts(
+                items: _shortcuts(context, l10n),
+                // No matrimony without login, so events lead.
+                featureColors: AppColors.events,
+                featureInk: AppColors.onEvents,
+                featureSubtitle: l10n.eventsSubtitle,
               ),
-              onPressed: () => context.push(RouteNames.login),
-              child: Text(l10n.becomeMember),
-            ),
-            const SizedBox(height: 16),
-            QuickMenu(items: _shortcuts(context, l10n)),
-            BlocBuilder<GuestHomeCubit, GuestHomeState>(
-              builder: (context, state) => switch (state) {
-                GuestHomeLoaded(
-                  data: GuestHomeModel(latestNotice: final notice?),
-                ) =>
-                  _LatestNotice(notice: notice),
-                _ => const SizedBox.shrink(),
-              },
-            ),
-          ],
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    FilledButton(
+                      style: FilledButton.styleFrom(
+                        backgroundColor: colors.secondary,
+                        foregroundColor: colors.onSecondary,
+                      ),
+                      onPressed: () => context.push(RouteNames.login),
+                      child: Text(l10n.becomeMember),
+                    ),
+                    const SizedBox(height: 16),
+                    // Only the server content waits; shortcuts always work.
+                    const HomeBanners(),
+                    const SizedBox(height: 8),
+                    WeekCard(
+                      onSeeAll: () => context.go(RouteNames.guestEvents),
+                      onEvent: () => context.push('/events/detail'),
+                    ),
+                    BlocBuilder<GuestHomeCubit, GuestHomeState>(
+                      builder: (context, state) => switch (state) {
+                        GuestHomeLoaded(
+                          data: GuestHomeModel(latestNotice: final notice?),
+                        ) =>
+                          _LatestNotice(notice: notice),
+                        _ => const SizedBox.shrink(),
+                      },
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -79,8 +99,8 @@ class GuestHomeScreen extends StatelessWidget {
     return [
       tab(Icons.event_outlined, l10n.navEvents, RouteNames.guestEvents),
       tab(Icons.campaign_outlined, l10n.navNotices, RouteNames.guestNotices),
-      page(Icons.record_voice_over_outlined, l10n.tileTrustee, '/trustee'),
       page(Icons.groups_outlined, l10n.tileOfficeBearers, '/office-bearers'),
+      page(Icons.record_voice_over_outlined, l10n.tileTrustee, '/trustee'),
       tab(
         Icons.photo_library_outlined,
         l10n.navGallery,

@@ -61,6 +61,7 @@ void main() {
     gender: 'female',
     stateId: 7,
     cityId: 1,
+    wingId: 1,
   );
   const storage = SecureStorageService(FlutterSecureStorage());
   var expired = 0;
@@ -117,6 +118,39 @@ void main() {
     final response = await dio.get<Map<String, dynamic>>('/x');
     expect(response.data, {'a': 2});
     expect(expired, 0);
+  });
+
+  test('an expired token is renewed before it is sent', () async {
+    await storage.saveAccessToken('old', expiresAt: '2020-01-01T00:00:00Z');
+    var renewals = 0;
+    final server = _Server((_) => ok({'a': 1}));
+    final dio = client(
+      server,
+      renew: () async {
+        renewals++;
+        await storage.saveAccessToken('new', expiresAt: '2099-01-01T00:00:00Z');
+        return 'new';
+      },
+    );
+    await (
+      dio.get<Map<String, dynamic>>('/x'),
+      dio.get<Map<String, dynamic>>('/y'),
+    ).wait;
+    expect(renewals, 1);
+    expect(server.requests.map((r) => r.headers['Authorization']), [
+      'Bearer new',
+      'Bearer new',
+    ]);
+  });
+
+  test('a token still valid is sent as it is', () async {
+    await storage.saveAccessToken('old', expiresAt: '2099-01-01T00:00:00Z');
+    final server = _Server((_) => ok({'a': 1}));
+    await client(
+      server,
+      renew: () async => throw StateError('must not renew'),
+    ).get<Map<String, dynamic>>('/x');
+    expect(server.requests.single.headers['Authorization'], 'Bearer old');
   });
 
   test('signs out only when the token cannot be renewed', () async {

@@ -5,7 +5,9 @@ import '../storage/secure_storage_service.dart';
 /// Callback invoked when the session cannot be renewed.
 typedef OnUnauthorizedCallback = void Function();
 
-/// Adds the bearer token. When the token is rejected, gets a new one once and
+/// Adds the bearer token. An expired one is renewed first, because some
+/// endpoints do not reject it but quietly answer as for a guest (phone numbers
+/// come back empty). When the token is rejected, gets a new one once and
 /// repeats the request.
 class AuthInterceptor extends Interceptor {
   AuthInterceptor({
@@ -29,12 +31,44 @@ class AuthInterceptor extends Interceptor {
   /// Shared, so that requests failing together sign in only once.
   Future<String?>? _renewing;
 
+  /// Stops a phone with a wrong clock from renewing before every request.
+  DateTime? _renewedEarly;
+
+  /// One renewal for all the requests that ask at the same time.
+  Future<String?> _renew() =>
+      _renewing ??= _renewToken().whenComplete(() => _renewing = null);
+
+  Future<bool> _expired() async {
+    final expiry = await _secureStorage.getTokenExpiry();
+    final now = DateTime.now();
+    final last = _renewedEarly;
+    if (last != null && now.difference(last) < const Duration(minutes: 1)) {
+      return false;
+    }
+    // A little early, so it does not expire on the way.
+    return expiry != null &&
+        now.add(const Duration(seconds: 30)).isAfter(expiry);
+  }
+
   @override
   Future<void> onRequest(
     RequestOptions options,
     RequestInterceptorHandler handler,
   ) async {
-    final token = await _secureStorage.getAccessToken();
+    var token = await _secureStorage.getAccessToken();
+    if (token != null && token.isNotEmpty && await _expired()) {
+      try {
+        token = await _renew();
+        if (token == null) {
+          await _secureStorage.clearTokens();
+          onUnauthorized?.call();
+        } else {
+          _renewedEarly = DateTime.now();
+        }
+      } on Exception {
+        // Offline, for example: the old token goes, and fails as it would.
+      }
+    }
     if (token != null && token.isNotEmpty) {
       options.headers['Authorization'] = 'Bearer $token';
     }
@@ -67,9 +101,7 @@ class AuthInterceptor extends Interceptor {
       token =
           saved != null && request.headers['Authorization'] != 'Bearer $saved'
           ? saved
-          : await (_renewing ??= _renewToken().whenComplete(
-              () => _renewing = null,
-            ));
+          : await _renew();
     } on Exception {
       return handler.next(err);
     }

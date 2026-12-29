@@ -28,6 +28,15 @@ class ProfileMockDataSource implements ProfileDataSource {
     LookupItem(2, 'Service'),
   ];
 
+  static const _wings = [
+    LookupItem(1, 'Women'),
+    LookupItem(2, 'Youth'),
+    LookupItem(3, 'Elder'),
+  ];
+
+  @override
+  Future<List<LookupItem>> wings() async => _wings;
+
   @override
   Future<List<LookupItem>> states() async => _states;
 
@@ -60,6 +69,8 @@ class ProfileMockDataSource implements ProfileDataSource {
       professionId: data.professionId,
       profession: name(_professions, data.professionId),
       group: data.gender == 'female' ? 'women' : 'youth',
+      wingId: data.wingId,
+      wing: name(_wings, data.wingId),
       hidePhoneNumber: data.hidePhoneNumber,
       image: image,
     );

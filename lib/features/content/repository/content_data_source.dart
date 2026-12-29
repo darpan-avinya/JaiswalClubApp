@@ -2,10 +2,11 @@ import 'dart:async';
 
 import 'package:dio/dio.dart';
 
-import '../../../core/constants/app_constants.dart';
 import '../../../core/error/exceptions.dart';
 import '../../../core/network/api_endpoints.dart';
 import '../../../core/network/dio_client.dart';
+import '../../../core/network/file_url.dart';
+import '../../../core/network/get_page.dart';
 import '../../../core/pagination/paged.dart';
 import '../models/content_models.dart';
 import 'video_links.dart';
@@ -46,35 +47,11 @@ class ContentRemoteDataSource implements ContentDataSource {
     return data;
   }
 
-  /// One page of a list, each item read by [read].
   Future<Paged<T>> _list<T>(
     String path,
     int page,
     FutureOr<T> Function(_Json) read,
-  ) async {
-    final response = await _client.get<_Json>(
-      path,
-      queryParameters: {'page': page, 'pageSize': pageSize},
-    );
-    final data = response.data;
-    final items = data?['items'] as List<dynamic>?;
-    if (items == null) throw const ServerException(message: '');
-    // The server may give fewer than asked; its own size counts.
-    final size = data!['pageSize'] as int? ?? pageSize;
-    final total = data['totalCount'] as int? ?? 0;
-    return Paged(
-      await Future.wait([
-        for (final json in items.cast<_Json>()) Future.value(read(json)),
-      ]),
-      hasMore: items.isNotEmpty && page * size < total,
-    );
-  }
-
-  /// File paths in the API are relative to the server.
-  static String? _fileUrl(Object? file) {
-    final path = (file as _Json?)?['url'] as String?;
-    return path == null ? null : '${AppConstants.baseUrl}$path';
-  }
+  ) => getPage(_client, path, page, read);
 
   static String _text(_Json json, String key) => json[key] as String? ?? '';
 
@@ -85,7 +62,7 @@ class ContentRemoteDataSource implements ContentDataSource {
   // A notice has one attachment: a picture is shown, a PDF is offered to open.
   Notice _notice(_Json json) {
     final file = json['attachment'] as _Json?;
-    final url = _fileUrl(file);
+    final url = fileUrl(file);
     final isImage = (file?['contentType'] as String?)?.startsWith('image/');
     return Notice(
       title: _text(json, 'title'),
@@ -105,7 +82,7 @@ class ContentRemoteDataSource implements ContentDataSource {
       title: _text(json, 'title'),
       designation: _text(json, 'designation'),
       message: _text(json, 'message'),
-      photoUrl: _fileUrl(json['photo']),
+      photoUrl: fileUrl(json['photo']),
     ),
   );
 
@@ -129,7 +106,7 @@ class ContentRemoteDataSource implements ContentDataSource {
       city: city.isEmpty ? _text(area, 'state') : city,
       sharesPhone: shares,
       phone: shares && phone.isNotEmpty ? phone : null,
-      photoUrl: _fileUrl(json['photo']),
+      photoUrl: fileUrl(json['photo']),
     );
   }
 
@@ -141,7 +118,7 @@ class ContentRemoteDataSource implements ContentDataSource {
       id: '${json['id']}',
       title: _text(json, 'title'),
       photoCount: json['photoCount'] as int? ?? 0,
-      coverUrl: _fileUrl(json['cover']),
+      coverUrl: fileUrl(json['cover']),
     ),
   );
 
@@ -150,7 +127,7 @@ class ContentRemoteDataSource implements ContentDataSource {
     final album = await _object('${ApiEndpoints.albums}/$albumId');
     return [
       for (final photo in album['photos'] as List<dynamic>? ?? const [])
-        GalleryPhoto(url: _fileUrl((photo as _Json)['image'])),
+        GalleryPhoto(url: fileUrl((photo as _Json)['image'])),
     ];
   }
 

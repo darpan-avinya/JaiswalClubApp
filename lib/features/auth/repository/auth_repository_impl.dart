@@ -72,7 +72,10 @@ class AuthRepositoryImpl implements AuthRepository {
     if (refreshToken != null) {
       await _localDataSource.saveRefreshToken(refreshToken);
     }
-    await _localDataSource.saveToken(session.accessToken);
+    await _localDataSource.saveToken(
+      session.accessToken,
+      expiresAt: session.expiresAt,
+    );
     await _localDataSource.saveUser(session.user);
     return session.user;
   }

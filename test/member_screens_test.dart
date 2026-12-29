@@ -61,7 +61,7 @@ void main() {
     // Only for office bearers.
     expect(find.text('Reports'), findsNothing);
     expect(find.text('This Week'), findsOneWidget);
-    await tap(tester, find.text('See schedule'));
+    await tap(tester, find.text('View all').first);
     expect(find.byType(BackButton), findsOneWidget);
   });
 
@@ -79,11 +79,16 @@ void main() {
     expect(tester.widget<NavigationBar>(bar).destinations, hasLength(2));
     await tap(tester, find.text('Menu'));
     expect(tester.widget<NavigationBar>(bar).selectedIndex, 1);
+    // The tab bar has some of the same words, so only the menu is searched.
+    Finder inMenu(String entry) => find.descendant(
+      of: find.byType(SingleChildScrollView),
+      matching: find.text(entry),
+    );
     for (final entry in ['Matrimony', 'Notices', 'Membership', 'Settings']) {
-      expect(find.widgetWithText(ListTile, entry), findsOneWidget);
+      expect(inMenu(entry), findsOneWidget);
     }
     for (final entry in ['Directory', 'Events', 'Donation', 'Feedback']) {
-      expect(find.widgetWithText(ListTile, entry), findsNothing);
+      expect(inMenu(entry), findsNothing);
     }
   });
 

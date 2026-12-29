@@ -7,11 +7,15 @@ class AppAvatar extends StatelessWidget {
     required this.name,
     this.imageUrl,
     this.radius = 22,
+    this.gold = false,
   });
 
   final String name;
   final String? imageUrl;
   final double radius;
+
+  /// The yellow circle of the Home design, on a raised card.
+  final bool gold;
 
   @override
   Widget build(BuildContext context) {
@@ -21,8 +25,8 @@ class AppAvatar extends StatelessWidget {
     final initial = name.trim().characters.take(1).toString().toUpperCase();
     return CircleAvatar(
       radius: radius,
-      backgroundColor: colors.primaryContainer,
-      foregroundColor: colors.onPrimaryContainer,
+      backgroundColor: gold ? colors.secondary : colors.primaryContainer,
+      foregroundColor: gold ? colors.onSecondary : colors.onPrimaryContainer,
       foregroundImage: url == null ? null : NetworkImage(url),
       child: Text(initial, style: TextStyle(fontSize: radius * 0.8)),
     );

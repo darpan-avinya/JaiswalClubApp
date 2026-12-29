@@ -14,6 +14,7 @@ typedef ProfileLookups = ({
   List<LookupItem> states,
   List<LookupItem> educations,
   List<LookupItem> professions,
+  List<LookupItem> wings,
 });
 
 abstract class ProfileRepository {
@@ -49,12 +50,18 @@ class ProfileRepositoryImpl implements ProfileRepository {
 
   @override
   Future<Result<ProfileLookups>> lookups() => _guard(() async {
-    final (states, educations, professions) = await (
+    final (states, educations, professions, wings) = await (
       _source.states(),
       _source.educations(),
       _source.professions(),
+      _source.wings(),
     ).wait;
-    return (states: states, educations: educations, professions: professions);
+    return (
+      states: states,
+      educations: educations,
+      professions: professions,
+      wings: wings,
+    );
   });
 
   @override

@@ -16,14 +16,19 @@ import 'content_view.dart';
 class PagedContentView<T> extends StatelessWidget {
   const PagedContentView({
     super.key,
-    required this.load,
+    this.load,
+    this.page,
     required this.builder,
     required this.emptyMessage,
     required this.emptyIcon,
     this.loading,
-  });
+  }) : assert((load == null) != (page == null));
 
-  final Future<Result<Paged<T>>> Function(ContentRepository, int page) load;
+  /// Reads one page of public information. Give this or [page].
+  final Future<Result<Paged<T>>> Function(ContentRepository, int page)? load;
+
+  /// Reads one page from anywhere else.
+  final Future<Result<Paged<T>>> Function(int page)? page;
 
   /// The widgets for everything loaded so far. [hasMore] says that there is
   /// still something on the server.
@@ -37,8 +42,9 @@ class PagedContentView<T> extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ContentView<PagedList<T>>(
-      create: () =>
-          PagedCubit<T>((page) => load(sl<ContentRepository>(), page)),
+      create: () => PagedCubit<T>(
+        page ?? (number) => load!(sl<ContentRepository>(), number),
+      ),
       isEmpty: (list) => list.items.isEmpty && !list.hasMore,
       emptyMessage: emptyMessage,
       emptyIcon: emptyIcon,

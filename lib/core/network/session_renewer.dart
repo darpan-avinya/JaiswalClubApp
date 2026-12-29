@@ -43,7 +43,10 @@ class SessionRenewer {
       if (token == null || next == null) return null;
       // First the one that cannot be asked for again.
       await _secureStorage.saveRefreshToken(next);
-      await _secureStorage.saveAccessToken(token);
+      await _secureStorage.saveAccessToken(
+        token,
+        expiresAt: data?['tokenExpiresAt'] as String?,
+      );
       return token;
     } on DioException catch (e) {
       // Expired or signed out (401), or blocked (403). Anything else may work

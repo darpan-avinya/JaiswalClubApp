@@ -11,6 +11,7 @@ class ProfileFormData extends Equatable {
     required this.gender,
     required this.stateId,
     required this.cityId,
+    required this.wingId,
     this.email,
     this.address,
     this.educationId,
@@ -24,6 +25,9 @@ class ProfileFormData extends Equatable {
   final String gender;
   final int stateId;
   final int cityId;
+
+  /// Women, Youth or Elder, from the server's list.
+  final int wingId;
   final String? email;
   final String? address;
   final int? educationId;
@@ -39,6 +43,7 @@ class ProfileFormData extends Equatable {
     'gender': gender,
     'stateId': stateId,
     'cityId': cityId,
+    'wingId': wingId,
     'address': address,
     'educationId': educationId,
     'professionId': professionId,

@@ -2,11 +2,12 @@ import 'package:material_ui/material_ui.dart';
 
 typedef QuickMenuItem = ({IconData icon, String label, VoidCallback onTap});
 
-/// Four-column grid of shortcuts. Rows grow to fit long translated labels.
+/// Grid of shortcuts, four to a row unless [columns] says otherwise. Rows grow to fit long translated labels.
 class QuickMenu extends StatelessWidget {
-  const QuickMenu({super.key, required this.items});
+  const QuickMenu({super.key, required this.items, this.columns = 4});
 
   final List<QuickMenuItem> items;
+  final int columns;
 
   @override
   Widget build(BuildContext context) {
@@ -19,7 +20,7 @@ class QuickMenu extends StatelessWidget {
         children: [
           for (final item in items)
             SizedBox(
-              width: box.maxWidth / 4,
+              width: box.maxWidth / columns,
               child: InkWell(
                 borderRadius: BorderRadius.circular(16),
                 onTap: item.onTap,

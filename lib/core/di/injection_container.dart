@@ -9,12 +9,17 @@ import '../../features/auth/repository/auth_local_data_source.dart';
 import '../../features/auth/repository/auth_remote_data_source.dart';
 import '../../features/auth/repository/auth_repository.dart';
 import '../../features/auth/repository/auth_repository_impl.dart';
+import '../../features/benefits/repository/benefits_data_source.dart';
+import '../../features/benefits/repository/benefits_repository.dart';
 import '../../features/content/repository/content_data_source.dart';
 import '../../features/content/repository/content_repository.dart';
+import '../../features/directory/repository/directory_data_source.dart';
+import '../../features/directory/repository/directory_repository.dart';
 import '../../features/home/bloc/guest_home_cubit.dart';
 import '../../features/home/repository/home_data_source.dart';
 import '../../features/home/repository/home_repository.dart';
 import '../../features/membership/repository/membership_data_source.dart';
+import '../../features/membership/repository/sample_membership_data_source.dart';
 import '../../features/membership/repository/membership_repository.dart';
 import '../../features/startup/bloc/startup_cubit.dart';
 import '../../features/startup/repository/version_data_source.dart';
@@ -119,10 +124,26 @@ Future<void> initDependencies() async {
 
   // Feature: Membership
   sl.registerLazySingleton<MembershipDataSource>(
-    UnconnectedMembershipDataSource.new,
+    () => SampleMembershipDataSource(sl<AuthLocalDataSource>()),
   );
   sl.registerLazySingleton<MembershipRepository>(
     () => MembershipRepositoryImpl(sl<MembershipDataSource>()),
+  );
+
+  // Feature: Benefits
+  sl.registerLazySingleton<BenefitsDataSource>(
+    () => BenefitsRemoteDataSource(sl<DioClient>()),
+  );
+  sl.registerLazySingleton<BenefitsRepository>(
+    () => BenefitsRepositoryImpl(sl<BenefitsDataSource>()),
+  );
+
+  // Feature: Directory
+  sl.registerLazySingleton<DirectoryDataSource>(
+    () => DirectoryRemoteDataSource(sl<DioClient>()),
+  );
+  sl.registerLazySingleton<DirectoryRepository>(
+    () => DirectoryRepositoryImpl(sl<DirectoryDataSource>()),
   );
 
   // Feature: Auth

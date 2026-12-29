@@ -36,7 +36,7 @@ void main() {
 
     final user = (result as Success<UserModel?>).data;
     expect(user?.mobile, '9999999999');
-    expect(user?.permissions, ['reports.view']);
+    expect(user?.permissions, ['Reports.View']);
     expect(user?.type, UserType.member);
   });
 }

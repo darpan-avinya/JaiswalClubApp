@@ -54,7 +54,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             (l.address, p?.address),
             (l.education, p?.education),
             (l.profession, p?.profession),
-            (l.groupLabel, groupLabel(l, p?.group)),
+            (l.groupLabel, p?.wing ?? groupLabel(l, p?.group)),
           ];
           return SafeArea(
             top: false,

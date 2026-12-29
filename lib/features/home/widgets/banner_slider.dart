@@ -14,9 +14,9 @@ class BannerSlider extends StatefulWidget {
 
   /// Grows with the system font size so large text is not cut off.
   static double heightOf(BuildContext context) =>
-      MediaQuery.textScalerOf(context).scale(1) * 40 + 100;
+      MediaQuery.textScalerOf(context).scale(1) * 40 + 110;
 
-  static const radius = BorderRadius.all(Radius.circular(18));
+  static const radius = BorderRadius.all(Radius.circular(24));
 
   @override
   State<BannerSlider> createState() => _BannerSliderState();
@@ -65,11 +65,11 @@ class _BannerSliderState extends State<BannerSlider> {
     final colors = Theme.of(context).colorScheme;
     final height = BannerSlider.heightOf(context);
 
-    return Column(
-      children: [
-        SizedBox(
-          height: height,
-          child: PageView(
+    return SizedBox(
+      height: height,
+      child: Stack(
+        children: [
+          PageView(
             controller: _controller,
             onPageChanged: (page) {
               setState(() => _page = page);
@@ -77,26 +77,29 @@ class _BannerSliderState extends State<BannerSlider> {
             },
             children: [for (final b in widget.banners) _Banner(banner: b)],
           ),
-        ),
-        if (widget.banners.length > 1) ...[
-          const SizedBox(height: 8),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              for (var i = 0; i < widget.banners.length; i++)
-                Container(
-                  width: i == _page ? 18 : 7,
-                  height: 7,
-                  margin: const EdgeInsets.symmetric(horizontal: 3),
-                  decoration: BoxDecoration(
-                    color: i == _page ? colors.primary : colors.outlineVariant,
-                    borderRadius: BorderRadius.circular(4),
-                  ),
-                ),
-            ],
-          ),
+          if (widget.banners.length > 1)
+            Positioned(
+              left: 16,
+              bottom: 12,
+              child: Row(
+                children: [
+                  for (var i = 0; i < widget.banners.length; i++)
+                    Container(
+                      width: i == _page ? 18 : 6,
+                      height: 6,
+                      margin: const EdgeInsets.only(right: 4),
+                      decoration: BoxDecoration(
+                        color: colors.onPrimary.withValues(
+                          alpha: i == _page ? 1 : 0.5,
+                        ),
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                    ),
+                ],
+              ),
+            ),
         ],
-      ],
+      ),
     );
   }
 }
@@ -154,16 +157,16 @@ class _Banner extends StatelessWidget {
           children: [
             // Decorative ring from the approved design.
             Positioned(
-              right: -34,
-              top: -34,
+              right: -50,
+              bottom: -50,
               child: Container(
-                width: 120,
-                height: 120,
+                width: 150,
+                height: 150,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   border: Border.all(
                     color: colors.secondary.withValues(alpha: 0.55),
-                    width: 16,
+                    width: 20,
                   ),
                 ),
               ),

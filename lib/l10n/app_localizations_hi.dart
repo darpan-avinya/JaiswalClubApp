@@ -203,13 +203,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get screenMyEventsWeek => 'मेरे कार्यक्रम';
 
   @override
-  String get screenDirectory => 'शहर';
-
-  @override
-  String get screenDirectoryCity => 'शहर विवरण';
-
-  @override
-  String get screenDirectoryOfficer => 'पदाधिकारी प्रोफ़ाइल';
+  String get screenDirectoryOfficer => 'सदस्य प्रोफ़ाइल';
 
   @override
   String get screenDirectorySearch => 'निर्देशिका खोज';
@@ -243,9 +237,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get screenFeedbackMine => 'मेरे सुझाव';
-
-  @override
-  String get screenBenefits => 'लाभ सूची';
 
   @override
   String get screenBenefitsDetail => 'लाभ विवरण';
@@ -496,9 +487,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get groupLabel => 'समूह';
-
-  @override
-  String get groupAuto => 'आपका समूह अपने-आप तय होता है।';
 
   @override
   String get groupWomen => 'महिला';
@@ -811,8 +799,152 @@ class AppLocalizationsHi extends AppLocalizations {
   String get thisWeek => 'इस सप्ताह';
 
   @override
-  String get seeSchedule => 'कार्यक्रम देखें';
+  String get tileBenefits => 'लाभ';
 
   @override
-  String get tileBenefits => 'लाभ';
+  String get noBenefits => 'अभी कोई लाभ नहीं है।';
+
+  @override
+  String get discount => 'छूट';
+
+  @override
+  String get validTill => 'कब तक मान्य';
+
+  @override
+  String get directorySearchHint => 'नाम, शहर या पद';
+
+  @override
+  String get noCities => 'अभी कोई शहर नहीं है।';
+
+  @override
+  String get nothingFound => 'कुछ नहीं मिला।';
+
+  @override
+  String get searchCity => 'शहर खोजें';
+
+  @override
+  String get clearSearch => 'साफ़ करें';
+
+  @override
+  String get searchOfficers => 'पदाधिकारी खोजें';
+
+  @override
+  String get areaLabel => 'क्षेत्र';
+
+  @override
+  String get allIndia => 'पूरा भारत';
+
+  @override
+  String get teamLeaders => 'पदाधिकारी';
+
+  @override
+  String get teamEventsFinance => 'कार्यक्रम और वित्त';
+
+  @override
+  String get homeGreeting => 'जय श्री कृष्ण 🙏';
+
+  @override
+  String get welcomeGuest => 'स्वागत है, अतिथि';
+
+  @override
+  String get eventsThisWeek => 'इस सप्ताह के कार्यक्रम';
+
+  @override
+  String get sampleEventCareer => 'युवा करियर मिलन';
+
+  @override
+  String get sampleEventWedding => 'सामूहिक विवाह समिति';
+
+  @override
+  String get sampleEventWomen => 'महिला मिलन';
+
+  @override
+  String get sampleCitySurat => 'सूरत';
+
+  @override
+  String get sampleCityAhmedabad => 'अहमदाबाद';
+
+  @override
+  String get sampleCityVadodara => 'वडोदरा';
+
+  @override
+  String get sampleGroupYouth => 'युवा';
+
+  @override
+  String get sampleGroupCommittee => 'समिति';
+
+  @override
+  String get sampleGroupWomen => 'महिला';
+
+  @override
+  String get matrimonySubtitle => 'जीवनसाथी खोजें';
+
+  @override
+  String get eventsSubtitle => 'आने वाले कार्यक्रम देखें';
+
+  @override
+  String get matrimonyHeroTitle => 'सही जीवनसाथी खोजें';
+
+  @override
+  String get matrimonyHeroSubtitle => 'अपने ही समाज में';
+
+  @override
+  String get searchBiodata => 'बायोडाटा खोजें';
+
+  @override
+  String get searchBiodataHint => 'शहर, उम्र, शिक्षा, आय';
+
+  @override
+  String get myChildrenBiodata => 'मेरे बच्चों के बायोडाटा';
+
+  @override
+  String biodataAdded(int count) {
+    return '$count जोड़े';
+  }
+
+  @override
+  String biodataSaved(int count) {
+    return '$count सहेजे';
+  }
+
+  @override
+  String get myStatus => 'मेरी स्थिति';
+
+  @override
+  String ageAndCity(int age, String city) {
+    return '$age वर्ष · $city';
+  }
+
+  @override
+  String get biodataApproved => 'स्वीकृत';
+
+  @override
+  String get biodataPending => 'लंबित';
+
+  @override
+  String get sampleDaughterName => 'रिया जायसवाल';
+
+  @override
+  String get sampleSonName => 'करण जायसवाल';
+
+  @override
+  String get upcomingEvents => 'आगामी';
+
+  @override
+  String get previousEvents => 'पिछले';
+
+  @override
+  String get noEvents => 'कोई कार्यक्रम नहीं।';
+
+  @override
+  String get menuCommunity => 'समाज';
+
+  @override
+  String get menuUpdates => 'ताज़ा जानकारी';
+
+  @override
+  String get menuSupport => 'सहयोग';
+
+  @override
+  String get menuAccount => 'मेरा खाता';
 }

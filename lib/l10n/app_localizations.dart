@@ -478,22 +478,10 @@ abstract class AppLocalizations {
   /// **'My RSVPs / Weekly Strip'**
   String get screenMyEventsWeek;
 
-  /// No description provided for @screenDirectory.
-  ///
-  /// In en, this message translates to:
-  /// **'City Grid'**
-  String get screenDirectory;
-
-  /// No description provided for @screenDirectoryCity.
-  ///
-  /// In en, this message translates to:
-  /// **'City Detail'**
-  String get screenDirectoryCity;
-
   /// No description provided for @screenDirectoryOfficer.
   ///
   /// In en, this message translates to:
-  /// **'Officer Profile'**
+  /// **'Member Profile'**
   String get screenDirectoryOfficer;
 
   /// No description provided for @screenDirectorySearch.
@@ -561,12 +549,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'My Feedback'**
   String get screenFeedbackMine;
-
-  /// No description provided for @screenBenefits.
-  ///
-  /// In en, this message translates to:
-  /// **'Benefits List'**
-  String get screenBenefits;
 
   /// No description provided for @screenBenefitsDetail.
   ///
@@ -1053,12 +1035,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Group'**
   String get groupLabel;
-
-  /// No description provided for @groupAuto.
-  ///
-  /// In en, this message translates to:
-  /// **'Your group is set automatically.'**
-  String get groupAuto;
 
   /// No description provided for @groupWomen.
   ///
@@ -1636,17 +1612,293 @@ abstract class AppLocalizations {
   /// **'This Week'**
   String get thisWeek;
 
-  /// No description provided for @seeSchedule.
-  ///
-  /// In en, this message translates to:
-  /// **'See schedule'**
-  String get seeSchedule;
-
   /// No description provided for @tileBenefits.
   ///
   /// In en, this message translates to:
   /// **'Benefits'**
   String get tileBenefits;
+
+  /// No description provided for @noBenefits.
+  ///
+  /// In en, this message translates to:
+  /// **'No benefits yet.'**
+  String get noBenefits;
+
+  /// No description provided for @discount.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount'**
+  String get discount;
+
+  /// No description provided for @validTill.
+  ///
+  /// In en, this message translates to:
+  /// **'Valid till'**
+  String get validTill;
+
+  /// No description provided for @directorySearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Name, city or post'**
+  String get directorySearchHint;
+
+  /// No description provided for @noCities.
+  ///
+  /// In en, this message translates to:
+  /// **'No cities to show yet.'**
+  String get noCities;
+
+  /// No description provided for @nothingFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing found.'**
+  String get nothingFound;
+
+  /// No description provided for @searchCity.
+  ///
+  /// In en, this message translates to:
+  /// **'Search city'**
+  String get searchCity;
+
+  /// No description provided for @clearSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get clearSearch;
+
+  /// No description provided for @searchOfficers.
+  ///
+  /// In en, this message translates to:
+  /// **'Search office bearers'**
+  String get searchOfficers;
+
+  /// No description provided for @areaLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Area'**
+  String get areaLabel;
+
+  /// No description provided for @allIndia.
+  ///
+  /// In en, this message translates to:
+  /// **'All India'**
+  String get allIndia;
+
+  /// No description provided for @teamLeaders.
+  ///
+  /// In en, this message translates to:
+  /// **'Leaders'**
+  String get teamLeaders;
+
+  /// No description provided for @teamEventsFinance.
+  ///
+  /// In en, this message translates to:
+  /// **'Events & Finance'**
+  String get teamEventsFinance;
+
+  /// No description provided for @homeGreeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Jai Shree Krishna 🙏'**
+  String get homeGreeting;
+
+  /// No description provided for @welcomeGuest.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome, Guest'**
+  String get welcomeGuest;
+
+  /// No description provided for @eventsThisWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Events this week'**
+  String get eventsThisWeek;
+
+  /// No description provided for @sampleEventCareer.
+  ///
+  /// In en, this message translates to:
+  /// **'Youth Career Meet'**
+  String get sampleEventCareer;
+
+  /// No description provided for @sampleEventWedding.
+  ///
+  /// In en, this message translates to:
+  /// **'Samuh Vivah Committee'**
+  String get sampleEventWedding;
+
+  /// No description provided for @sampleEventWomen.
+  ///
+  /// In en, this message translates to:
+  /// **'Mahila Milan'**
+  String get sampleEventWomen;
+
+  /// No description provided for @sampleCitySurat.
+  ///
+  /// In en, this message translates to:
+  /// **'Surat'**
+  String get sampleCitySurat;
+
+  /// No description provided for @sampleCityAhmedabad.
+  ///
+  /// In en, this message translates to:
+  /// **'Ahmedabad'**
+  String get sampleCityAhmedabad;
+
+  /// No description provided for @sampleCityVadodara.
+  ///
+  /// In en, this message translates to:
+  /// **'Vadodara'**
+  String get sampleCityVadodara;
+
+  /// No description provided for @sampleGroupYouth.
+  ///
+  /// In en, this message translates to:
+  /// **'Youth'**
+  String get sampleGroupYouth;
+
+  /// No description provided for @sampleGroupCommittee.
+  ///
+  /// In en, this message translates to:
+  /// **'Committee'**
+  String get sampleGroupCommittee;
+
+  /// No description provided for @sampleGroupWomen.
+  ///
+  /// In en, this message translates to:
+  /// **'Women'**
+  String get sampleGroupWomen;
+
+  /// No description provided for @matrimonySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a match'**
+  String get matrimonySubtitle;
+
+  /// No description provided for @eventsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'See what is coming up'**
+  String get eventsSubtitle;
+
+  /// No description provided for @matrimonyHeroTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the right match'**
+  String get matrimonyHeroTitle;
+
+  /// No description provided for @matrimonyHeroSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Within our own community'**
+  String get matrimonyHeroSubtitle;
+
+  /// No description provided for @searchBiodata.
+  ///
+  /// In en, this message translates to:
+  /// **'Search Biodata'**
+  String get searchBiodata;
+
+  /// No description provided for @searchBiodataHint.
+  ///
+  /// In en, this message translates to:
+  /// **'City, age, education, income'**
+  String get searchBiodataHint;
+
+  /// No description provided for @myChildrenBiodata.
+  ///
+  /// In en, this message translates to:
+  /// **'My Children\'s Biodata'**
+  String get myChildrenBiodata;
+
+  /// No description provided for @biodataAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} added'**
+  String biodataAdded(int count);
+
+  /// No description provided for @biodataSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} saved'**
+  String biodataSaved(int count);
+
+  /// No description provided for @myStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'My status'**
+  String get myStatus;
+
+  /// No description provided for @ageAndCity.
+  ///
+  /// In en, this message translates to:
+  /// **'{age} yrs · {city}'**
+  String ageAndCity(int age, String city);
+
+  /// No description provided for @biodataApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get biodataApproved;
+
+  /// No description provided for @biodataPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get biodataPending;
+
+  /// No description provided for @sampleDaughterName.
+  ///
+  /// In en, this message translates to:
+  /// **'Riya Jaiswal'**
+  String get sampleDaughterName;
+
+  /// No description provided for @sampleSonName.
+  ///
+  /// In en, this message translates to:
+  /// **'Karan Jaiswal'**
+  String get sampleSonName;
+
+  /// No description provided for @upcomingEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get upcomingEvents;
+
+  /// No description provided for @previousEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous'**
+  String get previousEvents;
+
+  /// No description provided for @noEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'No events.'**
+  String get noEvents;
+
+  /// No description provided for @menuCommunity.
+  ///
+  /// In en, this message translates to:
+  /// **'Community'**
+  String get menuCommunity;
+
+  /// No description provided for @menuUpdates.
+  ///
+  /// In en, this message translates to:
+  /// **'Updates'**
+  String get menuUpdates;
+
+  /// No description provided for @menuSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Support'**
+  String get menuSupport;
+
+  /// No description provided for @menuAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'My account'**
+  String get menuAccount;
 }
 
 class _AppLocalizationsDelegate
